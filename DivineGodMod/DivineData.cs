@@ -155,7 +155,7 @@ namespace DivineGodMod
                 "Dewa penciptaan; saat summon menghasilkan sepetak tanah."),
 
             new DeityDef("pangu_chinese", "Pangu", "Chinese", "human", DivineAura.None, DivineSummonEffect.Terrain,
-                14000f, 130f, 3.0f, 35f, 2f, 0.20f, 4000f, 12f,
+                14000f, 130f, 3.0f, 35f, 2f, 0.50f, 4000f, 12f,
                 "Pencipta langit dan bumi; ukuran dan health sangat besar."),
 
             new DeityDef("nuwa_chinese", "Nuwa", "Chinese", "human", DivineAura.Vegetation, DivineSummonEffect.Humans,
@@ -179,7 +179,7 @@ namespace DivineGodMod
                 "Pemeliharaan dan avatar; regenerasi penuh saat nyaris mati.", "immortal"),
 
             new DeityDef("azathoth_outer", "Azathoth", "Cthulhu", "human", DivineAura.Madness, DivineSummonEffect.Madness,
-                14000f, 120f, 3.0f, 30f, 1f, 0.18f, 5000f, 15f,
+                14000f, 120f, 3.0f, 30f, 1f, 0.30f, 5000f, 15f,
                 "Dewa buta dan bodoh; unit sekitar menjadi gila.", "immortal"),
 
             new DeityDef("nyarlathotep_outer", "Nyarlathotep", "Cthulhu", "human", DivineAura.Teleport, DivineSummonEffect.Teleport,
@@ -211,7 +211,7 @@ namespace DivineGodMod
                 "Ular berbulu; dewa angin dan pencipta; menumbuhkan tanaman."),
 
             new DeityDef("tiamat_mesopotamian", "Tiamat", "Mesopotamian", "human", DivineAura.None, DivineSummonEffect.Lightning,
-                14000f, 135f, 3.1f, 35f, 2f, 0.18f, 4000f, 12f,
+                14000f, 135f, 3.1f, 35f, 2f, 0.40f, 4000f, 12f,
                 "Ibu naga purba; tubuh raksasa dan nafas badai."),
 
             new DeityDef("sun_wukong_chinese_fiction", "Sun Wukong", "Chinese Fiction", "human", DivineAura.Teleport, DivineSummonEffect.None,
@@ -223,7 +223,7 @@ namespace DivineGodMod
                 "Penguasa Kegelapan; korupsi dan dominasi kehendak.", "immortal"),
 
             new DeityDef("cthulhu_lovecraft", "Cthulhu", "Lovecraft", "human", DivineAura.Madness, DivineSummonEffect.Madness,
-                14000f, 135f, 3.1f, 32f, 2f, 0.16f, 5000f, 15f,
+                14000f, 135f, 3.1f, 32f, 2f, 0.35f, 5000f, 15f,
                 "Pendeta Besar Purba; kehadirannya merusak kewarasan.", "immortal"),
 
             new DeityDef("baron_samedi_vodou", "Baron Samedi", "Vodou", "human", DivineAura.Regeneration, DivineSummonEffect.Undead,
