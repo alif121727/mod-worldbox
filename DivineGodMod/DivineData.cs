@@ -111,7 +111,7 @@ namespace DivineGodMod
                 "Petir dan raja; saat summon menurunkan kilat di sekitar."),
 
             new DeityDef("hades_olympian", "Hades", "Greek", "human", DivineAura.Regeneration, DivineSummonEffect.None,
-                12000f, 110f, 2.8f, 40f, 3f, 0.08f, 3000f, 10f,
+                8000f, 110f, 2.8f, 35f, 3f, 0.08f, 3000f, 10f,
                 "Penguasa bawah dunia; abadi dan afinitas undead.", "immortal"),
 
             new DeityDef("athena_olympian", "Athena", "Greek", "human", DivineAura.Heal, DivineSummonEffect.None,
@@ -135,7 +135,7 @@ namespace DivineGodMod
                 "Dewa matahari; atribut berlipat saat siang."),
 
             new DeityDef("anubis_egyptian", "Anubis", "Egyptian", "skeleton", DivineAura.None, DivineSummonEffect.Undead,
-                7000f, 110f, 2.7f, 25f, 3f, 0.06f, 2000f, 8f,
+                6000f, 90f, 2.4f, 25f, 3f, 0.06f, 2000f, 8f,
                 "Penghakiman kematian; memanggil tulang-belulang saat summon.", "immortal"),
 
             new DeityDef("isis_egyptian", "Isis", "Egyptian", "human", DivineAura.Heal, DivineSummonEffect.None,
@@ -199,7 +199,7 @@ namespace DivineGodMod
                 "Penguasa jalan tipu; efek sihir acak dan teleportasi."),
 
             new DeityDef("jupiter_roman", "Jupiter", "Roman", "human", DivineAura.Lightning, DivineSummonEffect.Lightning,
-                10000f, 140f, 3.2f, 32f, 4f, 0.09f, 2500f, 9f,
+                8000f, 120f, 2.8f, 30f, 4f, 0.09f, 2500f, 9f,
                 "Raja para dewa dan langit; otoritas atas badai dan hukum."),
 
             new DeityDef("perun_slavic", "Perun", "Slavic", "human", DivineAura.Lightning, DivineSummonEffect.Lightning,
@@ -231,7 +231,7 @@ namespace DivineGodMod
                 "Penguasa kematian; membangkitkan dan memanggil yang mati.", "immortal"),
 
             new DeityDef("darth_sidious_starwars", "Darth Sidious", "Star Wars", "human", DivineAura.Madness, DivineSummonEffect.None,
-                5000f, 100f, 2.6f, 15f, 5f, 0.04f, 1500f, 6f,
+                5000f, 85f, 2.5f, 15f, 5f, 0.04f, 1500f, 6f,
                 "Kaisar Sith; manipulasi dan kekuatan gelap."),
 
             new DeityDef("emperor_mankind_warhammer40k", "Emperor of Mankind", "Warhammer 40k", "human", DivineAura.Heal, DivineSummonEffect.None,

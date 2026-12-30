@@ -33,13 +33,13 @@ Tier menentukan besaran `health`, `damage`, `multiplier_damage`, `armor`,
 | # | Dewa | Sistem | Tier | Otoritas |
 |---|------|--------|------|----------|
 | 1 | Zeus | Greek | Utama | Petir dan raja; kilat saat summon |
-| 2 | Hades | Greek | Utama | Bawah dunia; abadi, regenerasi |
+| 2 | Hades | Greek | Kuat | Bawah dunia; abadi, regenerasi |
 | 3 | Athena | Greek | Kuat | Strategi; aura pemulihan sekutu |
 | 4 | Odin | Norse | Utama | Pengetahuan dan perang |
 | 5 | Thor | Norse | Kuat | Petir; kilat saat summon |
 | 6 | Loki | Norse | Menengah | Tipu daya; teleport acak |
 | 7 | Ra | Egyptian | Utama | Matahari; pemulihan saat siang |
-| 8 | Anubis | Egyptian | Kuat | Kematian; memanggil skeleton |
+| 8 | Anubis | Egyptian | Menengah | Kematian; memanggil skeleton |
 | 9 | Isis | Egyptian | Menengah | Sihir; aura penyembuh |
 | 10 | Amaterasu | Japanese | Menengah | Cahaya; aura penyembuh |
 | 11 | Susanoo | Japanese | Kuat | Badai; kilat saat summon |
@@ -55,7 +55,7 @@ Tier menentukan besaran `health`, `damage`, `multiplier_damage`, `armor`,
 | 21 | Melkor | Middle-earth | Utama | Korosi; gelombang kehancuran |
 | 22 | Khorne | Warhammer | Kuat | Darah; regenerasi |
 | 23 | Tzeentch | Warhammer | Khusus | Sihir acak; teleport dan madness |
-| 24 | Jupiter | Roman | Utama | Langit dan hukum; kilat |
+| 24 | Jupiter | Roman | Kuat | Langit dan hukum; kilat |
 | 25 | Perun | Slavic | Kuat | Petir dan perang; kilat |
 | 26 | Quetzalcoatl | Aztec | Menengah | Angin; vegetasi |
 | 27 | Tiamat | Mesopotamian | Utama | Naga purba; tubuh raksasa, kilat |
