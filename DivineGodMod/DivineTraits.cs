@@ -74,6 +74,7 @@ namespace DivineGodMod
             trait.is_mutation_box_allowed = false;
             trait.rate_birth = 0;
             trait.rate_acquire_grow_up = 0;
+            trait.rate_inherit = 0;
             trait.can_be_given = true;
             trait.base_stats = new BaseStats();
             return trait;

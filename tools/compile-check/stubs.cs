@@ -212,6 +212,7 @@ public class ActorTrait : Asset
     public bool is_mutation_box_allowed;
     public int rate_birth;
     public int rate_acquire_grow_up;
+    public int rate_inherit;
     public bool can_be_given;
 }
 
