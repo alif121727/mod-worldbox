@@ -133,10 +133,12 @@ Jumlah yang benar: **1** `divine_core`, **33** trait dewa, **33** power, dan
 │   ├── DivineSummoner.cs         # spawn + efek summon
 │   ├── Locales/en.json           # nama tombol, tooltip, trait
 │   └── icon.png
-└── tools/compile-check/          # harness offline, bukan bagian mod
-    ├── stubs.cs
-    ├── compile-check.sh
-    └── README.md
+└── tools/                        # harness offline, bukan bagian mod
+    ├── compile-check/
+    │   ├── stubs.cs
+    │   ├── compile-check.sh
+    │   └── README.md
+    └── validate.py               # cek jumlah dewa, id, dan key locale
 ```
 
 ## Verifikasi
@@ -146,10 +148,13 @@ Compile-check offline:
 ```bash
 sudo apt-get install -y mono-mcs
 bash tools/compile-check/compile-check.sh
+python3 tools/validate.py
 ```
 
-Hasil terakhir: **0 error**. Harness ini memakai stub API, jadi ia memeriksa
-sintaks dan konsistensi tipe, bukan validitas akhir terhadap assembly game.
+Hasil terakhir: **0 error** pada compile-check dan **OK** pada validasi data
+(33 dewa, 18 label sistem, 136 key locale). Harness ini memakai stub API, jadi
+ia memeriksa sintaks dan konsistensi tipe, bukan validitas akhir terhadap
+assembly game.
 
 Yang belum diuji:
 
