@@ -47,10 +47,10 @@ def main():
     missing = []
     for deity_id, name, mythos_name in deities:
         for key in (
-            "divine_" + deity_id,
-            "divine_" + deity_id + " Description",
+            "trait_divine_" + deity_id,
+            "trait_divine_" + deity_id + "_info",
             "summon_" + deity_id,
-            "summon_" + deity_id + " Description",
+            "summon_" + deity_id + "_description",
         ):
             if key not in locale:
                 missing.append(key)
@@ -60,7 +60,12 @@ def main():
     if missing:
         return fail("missing locale keys: " + ", ".join(missing))
 
-    for key in ("divine_core", "divine_core Description", "divine_gods_tab", "divine_gods_tab_desc"):
+    for key in (
+        "trait_divine_core",
+        "trait_divine_core_info",
+        "divine_gods_tab",
+        "divine_gods_tab_desc",
+    ):
         if key not in locale:
             return fail("missing core locale key: " + key)
 

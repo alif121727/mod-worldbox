@@ -17,7 +17,7 @@ namespace DivineGodMod
                 {
                     GodPower power = new GodPower();
                     power.id = deity.PowerId;
-                    power.name = "Summon " + deity.DisplayName;
+                    power.name = deity.PowerId;
                     power.path_icon = "iconDivineLight";
 
                     string deityId = deity.DeityId;

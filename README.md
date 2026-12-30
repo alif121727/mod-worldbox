@@ -152,7 +152,7 @@ python3 tools/validate.py
 ```
 
 Hasil terakhir: **0 error** pada compile-check dan **OK** pada validasi data
-(33 dewa, 18 label sistem, 136 key locale). Harness ini memakai stub API, jadi
+(33 dewa, 18 label sistem, 169 key locale). Harness ini memakai stub API, jadi
 ia memeriksa sintaks dan konsistensi tipe, bukan validitas akhir terhadap
 assembly game.
 
@@ -197,8 +197,8 @@ Yang belum diuji:
 ## Menambah dewa
 
 1. Tambahkan satu `new DeityDef(...)` di `DivineData.cs`.
-2. Tambahkan entri locale `divine_<id>`, `summon_<id>`, dan deskripsinya di
-   `Locales/en.json`.
+2. Tambahkan entri locale `trait_divine_<id>`, `trait_divine_<id>_info`,
+   `summon_<id>`, dan `summon_<id>_description` di `Locales/en.json`.
 3. Tidak perlu menyentuh `DivineTraits.cs`, `DivinePowers.cs`, atau
    `DivineSummoner.cs`; ketiganya membaca daftar `DivineData.All`.
 4. Jalankan `bash tools/compile-check/compile-check.sh`.
