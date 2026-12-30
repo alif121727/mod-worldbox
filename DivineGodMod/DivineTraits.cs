@@ -84,7 +84,7 @@ namespace DivineGodMod
             switch (aura)
             {
                 case DivineAura.Heal:
-                    trait.action_special_effect = ActionLibrary.healingAuraEffect;
+                    trait.action_special_effect = HealAura;
                     trait.special_effect_interval = 8f;
                     break;
                 case DivineAura.Sun:
@@ -96,7 +96,7 @@ namespace DivineGodMod
                     trait.special_effect_interval = 6f;
                     break;
                 case DivineAura.Destruction:
-                    trait.action_special_effect = ActionLibrary.megaHeartbeat;
+                    trait.action_special_effect = DestructionAura;
                     trait.special_effect_interval = 20f;
                     break;
                 case DivineAura.Vegetation:
@@ -116,6 +116,26 @@ namespace DivineGodMod
                     trait.special_effect_interval = 10f;
                     break;
             }
+        }
+
+        private static bool HealAura(BaseSimObject target, WorldTile tile)
+        {
+            if (tile == null || target == null)
+            {
+                return false;
+            }
+
+            return ActionLibrary.healingAuraEffect(target, tile);
+        }
+
+        private static bool DestructionAura(BaseSimObject target, WorldTile tile)
+        {
+            if (tile == null || target == null)
+            {
+                return false;
+            }
+
+            return ActionLibrary.megaHeartbeat(target, tile);
         }
 
         private static bool VegetationAura(BaseSimObject target, WorldTile tile)
