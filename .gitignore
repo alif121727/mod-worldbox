@@ -1,0 +1,9 @@
+tools/compile-check/bin/
+bin/
+obj/
+*.dll
+*.pdb
+*.user
+.DS_Store
+
+.openhands/
