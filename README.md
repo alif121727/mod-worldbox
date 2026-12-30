@@ -1,5 +1,7 @@
 # mod-worldbox — Divine God Mod
 
+**Download:** [DivineGodMod-1.0.0.zip](https://github.com/alif121727/mod-worldbox/releases/download/v1.0.0/DivineGodMod-1.0.0.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v1.0.0)
+
 Mod **NeoModLoader (NML)** untuk WorldBox yang menambahkan **33 dewa** dari
 mitologi dunia dan fiksi. Setiap dewa adalah unit WorldBox biasa: ia bergerak,
 bertarung, bereproduksi, dan bisa masuk kingdom seperti unit lain. Kekuatannya
