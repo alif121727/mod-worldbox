@@ -13,8 +13,24 @@ namespace DivineGodMod
         protected override void OnModLoad()
         {
             LogInfo("Divine God Mod 1.0.0 loading");
-            DivineTraits.Register();
-            DivinePowers.Register();
+            try
+            {
+                DivineTraits.Register();
+            }
+            catch (Exception e)
+            {
+                LogError("Trait registration failed: " + e.Message);
+            }
+
+            try
+            {
+                DivinePowers.Register();
+            }
+            catch (Exception e)
+            {
+                LogError("Power registration failed: " + e.Message);
+            }
+
             RegisterButtons();
             LogInfo("Divine God Mod loaded: " + DivineData.All.Count + " deities");
         }
@@ -98,16 +114,13 @@ namespace DivineGodMod
                 }
             }
 
-            if (customTab)
+            try
             {
-                try
-                {
-                    tab.UpdateLayout();
-                }
-                catch (Exception e)
-                {
-                    LogWarning("Divine Gods tab layout update failed: " + e.Message);
-                }
+                tab.UpdateLayout();
+            }
+            catch (Exception e)
+            {
+                LogWarning("Powers tab layout update failed: " + e.Message);
             }
 
             _buttonsRegistered = true;

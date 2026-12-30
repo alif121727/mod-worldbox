@@ -136,7 +136,9 @@ namespace DivineGodMod
                 return false;
             }
 
-            return ActionLibrary.megaHeartbeat(target, tile);
+            bool pushed = ActionLibrary.megaHeartbeat(target, tile);
+            ActionLibrary.castLightning(target, null, tile);
+            return pushed;
         }
 
         private static bool VegetationAura(BaseSimObject target, WorldTile tile)
