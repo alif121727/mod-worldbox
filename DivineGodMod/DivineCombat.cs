@@ -322,7 +322,7 @@ namespace DivineGodMod
 
                     if (IsFriendly(actor, other))
                     {
-                        if (Randy.randomChance(0.45f))
+                        if (other.current_tile != null && Randy.randomChance(0.45f))
                         {
                             ActionLibrary.healingAuraEffect(other, other.current_tile);
                         }
@@ -330,7 +330,7 @@ namespace DivineGodMod
                     }
 
                     enemies++;
-                    if (Randy.randomChance(0.40f))
+                    if (other.current_tile != null && Randy.randomChance(0.40f))
                     {
                         ApplyAuthority(actor, deity, other);
                     }
@@ -436,7 +436,10 @@ namespace DivineGodMod
                 // Some support deities have no attack or summon effect. Their
                 // wrath still lands as an authority pressure effect.
                 DivineEffects.ApplyStatus(target, "slow");
-                MapBox.spawnLightningSmall(target.current_tile, 0.18f, actor);
+                if (target.current_tile != null)
+                {
+                    MapBox.spawnLightningSmall(target.current_tile, 0.18f, actor);
+                }
             }
 
             Main.LogInfo("Divine wrath: " + deity.DisplayName + " unleashed "

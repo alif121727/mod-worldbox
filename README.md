@@ -1,6 +1,6 @@
 # mod-worldbox — Divine God Mod
 
-**Download:** [DivineGodMod-2.8.0.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.8.0/DivineGodMod-2.8.0.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.8.0)
+**Download:** [DivineGodMod-2.8.1.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.8.1/DivineGodMod-2.8.1.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.8.1)
 
 Mod **NeoModLoader (NML)** untuk WorldBox yang menambahkan **75 dewa** dari
 mitologi dunia dan fiksi: **46 dewa baik** dan **29 dewa jahat** yang
@@ -14,8 +14,8 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
 - Bahasa: C#
 - Entry point: `NeoModLoader.api.BasicMod<Main>`
 - Nama folder mod: `DivineGodMod`
-- Versi: `2.8.0`
-- GUID: `divine_god_mod_v28_openhand_20261231`
+- Versi: `2.8.1`
+- GUID: `divine_god_mod_v281_openhand_20261231`
 
 ## Fitur
 
@@ -65,7 +65,7 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
   ilahi. Keduanya mendapat trait sementara `divine_duelist`; pemenang
   mendapat `divine_champion`. Efek visual dan pulse duel ditangani sendiri.
 - **Combat Gods 1.0.7 opsional**: folder `CombatGods/` tetap ada di repo
-  sebagai bonus, tetapi tidak disertakan di ZIP utama v2.8.0. Jika dipasang,
+  sebagai bonus, tetapi tidak disertakan di ZIP utama v2.8.1. Jika dipasang,
   `CombatGodsBridge` menambahkan tier dan school Combat Gods di atas sistem
   Divine God. Jika tidak dipasang, seluruh fitur Divine God tetap berjalan.
 - **32 kerajaan mitologis**: setiap dewa otomatis bergabung dengan kerajaan
@@ -233,7 +233,7 @@ python3 tools/validate.py
 
 Hasil validasi data terakhir: **OK** (75 dewa: 46 good + 29 evil; 19
 kelompok mitologi; 32 kerajaan; 409 key locale; 75 ikon). Compile-check
-DivineGodMod v2.8.0, termasuk `DivineCombat.cs`, lulus **0 error**.
+DivineGodMod v2.8.1, termasuk `DivineCombat.cs`, lulus **0 error**.
 Companion Combat Gods tidak dikompilasi oleh harness ini. Harness memakai
 stub API, jadi hasil compile-check bukan validasi akhir terhadap assembly
 game.
