@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using UnityEngine;
 
 namespace DivineGodMod
 {
@@ -49,7 +50,7 @@ namespace DivineGodMod
                 AdoptDragonAssets();
 
                 EnsureSpecies(BaseSpeciesId, "dragon");
-                EnsureSpecies(HybridSpeciesId, "human");
+                EnsureSpecies(HybridSpeciesId, ReptileSourceId());
                 EnsureSpecies(FormId("human"), "human");
                 EnsureSpecies(FormId("elf"), "elf");
                 EnsureSpecies(FormId("orc"), "orc");
@@ -84,7 +85,23 @@ namespace DivineGodMod
                 string elementId = DragonkinVisual.ElementOf(actor);
                 if (!string.IsNullOrEmpty(elementId))
                 {
-                    DivineScreenEffects.AuraPulse(actor, DragonkinVisual.GetAuraColor(elementId));
+                    Color aura = DragonkinVisual.GetAuraColor(elementId);
+                    DragonkinClan.Assign(actor);
+                    DragonkinClanDef clan = DragonkinClan.Of(actor);
+                    if (clan != null)
+                    {
+                        aura = Color.Lerp(aura, clan.Tint(), 0.25f);
+                    }
+                    string rank = DragonkinVisual.RankOf(actor);
+                    if (rank == DragonkinRanks.God)
+                    {
+                        aura = Color.Lerp(aura, Color.white, 0.45f);
+                    }
+                    else if (rank == DragonkinRanks.King)
+                    {
+                        aura = Color.Lerp(aura, Color.white, 0.2f);
+                    }
+                    DivineScreenEffects.AuraPulse(actor, aura);
                 }
 
                 WorldTile current = actor.current_tile != null ? actor.current_tile : tile;
@@ -340,6 +357,19 @@ namespace DivineGodMod
                 index = 0;
             }
             return ids[index];
+        }
+
+        private static string ReptileSourceId()
+        {
+            if (AssetManager.actor_library.get("reptiloid") != null)
+            {
+                return "reptiloid";
+            }
+            if (AssetManager.actor_library.get("snake") != null)
+            {
+                return "snake";
+            }
+            return "human";
         }
 
         private static ActorAsset EnsureSpecies(string formId, string sourceId)

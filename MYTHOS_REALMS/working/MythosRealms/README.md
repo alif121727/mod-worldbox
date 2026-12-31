@@ -5,6 +5,22 @@ guilds with their own halls, blacksmiths forge weapons and armor from mined and 
 quests and rise to Legendary Hero, dungeons appear in the wilds, and kingdoms raise forts, fortresses, castles and
 royal citadels as they grow.
 
+
+## Dragonkin bodies and mounts (v3.7.0)
+- Dragonkin ranks use the hand-drawn Game Of Dragons red-dragon frames (idle, walk, fly, bite attack, death) bundled under
+  `GameResources/actors_special/divine_fallback/`. If those frames cannot be loaded, the mod falls back to the native
+  WorldBox `dragon` animation and finally to the generated sheet.
+- Half-Dragons use the native `reptiloid` humanoid body, then `snake`, then human.
+- Every affinity is applied as a phenotype-style tint over the native frames. Shadow is 70% opaque purple; Void/Black is
+  solid near-black, so the two read differently.
+- Dragon God and Dragon King keep their rank scale and get a brighter aura; the tint is applied per animation state.
+- A lightweight mount bond marks a nearby humanoid as `dragonkin_rider`, gives the Dragonkin `dragonkin_mount`, and makes
+  the Dragonkin retaliate when its rider is attacked. It does not replace WorldBox movement.
+- Every Dragonkin joins one of three clans (Bloodscale, Ironscale, Stonescale); the clan adds a small stat bonus and a
+  subtle scale tint on top of the affinity colour.
+- Evolution keeps the affinity and rank scale, then pulses the rank aura and logs the Half-Dragon to Adult wing-growth beat.
+- Corebox is detected as a soft dependency; its presence only changes the log message, never the load path.
+
 ## Install
 1. Install NeoModLoader (NML) for WorldBox.
 2. Put this folder in `WorldBox/Mods/` (it must contain `mod.json`). NML compiles it when the game starts.

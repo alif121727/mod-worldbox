@@ -538,6 +538,7 @@ namespace DivineGodMod
                 DragonGodSuzerain.Update(dt);
                 DivineScreenEffects.Tick(dt);
                 DivineAmbientEffects.Tick(dt);
+                DragonkinMountManager.Tick(dt);
                 DivineInteractionEffects.Tick(dt);
                 DivineSystemsRegistry.Tick(dt);
                 OuterGodManager.Tick(dt);

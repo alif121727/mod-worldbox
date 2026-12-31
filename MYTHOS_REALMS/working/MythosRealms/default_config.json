@@ -352,6 +352,13 @@
       "IconPath": "ui/Icons/MedievalFantasy/Systems/trade",
       "BoolVal": true,
       "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.dragonkin_mount",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/magic",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
     }
   ]
 }

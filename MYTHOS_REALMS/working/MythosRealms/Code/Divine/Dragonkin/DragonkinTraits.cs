@@ -37,6 +37,11 @@ namespace DivineGodMod
             RegisterExtra(HybridTraitId, 1500f, 25f, 10f, 1f);
             RegisterExtra(FollowerTraitId, 100f, 5f, 1f, 0f);
             RegisterExtra(VassalTraitId, 0f, 0f, 0f, 0f);
+            RegisterExtra(DragonkinMountManager.MountTraitId, 0f, 0f, 10f, 2f);
+            RegisterExtra(DragonkinMountManager.RiderTraitId, 0f, 0f, 0f, 1f);
+            RegisterExtra("dragonkin_clan_bloodscale", 0f, 5f, 0f, 0f);
+            RegisterExtra("dragonkin_clan_ironscale", 0f, 0f, 10f, 0f);
+            RegisterExtra("dragonkin_clan_stonescale", 250f, 0f, 0f, 0f);
             RegisterDragonGodTraits();
             for (int i = 0; i < Broods.All.Count; i++)
             {

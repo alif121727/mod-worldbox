@@ -578,5 +578,7 @@
   "trait_divine_palpatine_starwars": "Divine: Palpatine",
   "trait_divine_palpatine_starwars_info": "Palpatine — kekuatan ilahi.",
   "summon_palpatine_starwars": "Summon Palpatine — Dewa Jahat",
-  "summon_palpatine_starwars_description": "Palpatine — dewa jahat baru."
+  "summon_palpatine_starwars_description": "Palpatine — dewa jahat baru.",
+  "mfe.dragonkin_mount": "Dragonkin mounts",
+  "mfe.dragonkin_mount Description": "Dragonkin can bond with a nearby humanoid rider and retaliate when that rider is attacked."
 }

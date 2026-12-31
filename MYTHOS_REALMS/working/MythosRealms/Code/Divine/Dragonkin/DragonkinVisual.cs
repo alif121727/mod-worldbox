@@ -4,9 +4,10 @@ using UnityEngine;
 namespace DivineGodMod
 {
     /// <summary>
-    /// Rank x element appearance for the sixty Dragonkin powers. DivineForms
-    /// supplies the procedural 32x32 body sheet; this class adds descriptions,
-    /// generated icons, auras, breath colours, and summon/attack/death effects.
+    /// Rank x element appearance for the sixty Dragonkin powers. DragonkinBodies
+    /// supplies the native dragon/reptiloid animation frames and affinity tint;
+    /// this class adds descriptions, generated icons, auras, breath colours,
+    /// and summon/attack/death effects.
     /// </summary>
     public static class DragonkinVisual
     {
@@ -28,17 +29,17 @@ namespace DivineGodMod
             switch (rank.Id)
             {
                 case DragonkinRanks.God:
-                    return "naga 6 m, 4 sayap berlapis, 3 tanduk mahkota, halo ilahi, 4 lengan bercakar";
+                    return "tubuh naga Game Of Dragons berskala 3x, sayap penuh, aura ilahi paling terang";
                 case DragonkinRanks.King:
-                    return "naga 4 m, 2 sayap lebar, 2 tanduk bengkok, jubah sisik kerajaan";
+                    return "tubuh naga Game Of Dragons berskala 2,2x, sayap lebar, aura kerajaan";
                 case DragonkinRanks.Superior:
-                    return "naga 3 m, 2 sayap sedang, 2 tanduk lurus, otot dan bekas luka perang";
+                    return "tubuh naga Game Of Dragons berskala 1,7x, sisik berwarna unsur, aura perang";
                 case DragonkinRanks.Elder:
-                    return "naga 2,5 m, 2 sayap lebar, 2 tanduk melengkung, janggut sisik";
+                    return "tubuh naga Game Of Dragons berskala 1,4x, sayap lebar, aura tua";
                 case DragonkinRanks.Adult:
-                    return "naga 2 m, 2 sayap standar, tanduk pendek, ekor standar";
+                    return "tubuh naga Game Of Dragons berskala 1,2x, tanduk dan ekor standar";
                 default:
-                    return "humanoid 1,8 m, sisik di lengan dan wajah, tanduk kecil, ekor tipis";
+                    return "tubuh reptiloid humanoid, sisik, ekor, dan tanduk kecil";
             }
         }
 

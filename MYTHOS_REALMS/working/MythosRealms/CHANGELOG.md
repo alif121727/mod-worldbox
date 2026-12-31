@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.7.0 — Native-animated Dragonkin bodies
+
+- Replaced the small procedural 32×32 Dragonkin sheets with WorldBox's own animated `dragon` frames for Adult through Dragon God ranks.
+- Half-Dragons now use the native `reptiloid` humanoid body, falling back to `snake` and then human only when those species are unavailable.
+- Added per-element affinity tinting of the native frames, preserving the original silhouette while making Fire, Ice, Shadow, Void, and the other elements visually distinct.
+- Rank attributes still drive visual scale, so Dragon God, King, Superior, Elder, Adult, and Half-Dragon read as different sizes.
+- Added bundled GameOfDragons red-dragon idle, walk, fly, bite-attack, and death frames as the primary dragon body, with native dragon frames as the fallback.
+- Dragonkin shapeshift forms keep their native human/elf/orc/dwarf/snake bodies instead of all sharing one dragon sprite.
+- Added a lightweight mount bond: a nearby humanoid gets `dragonkin_rider`, the Dragonkin gets `dragonkin_mount`, and the Dragonkin retaliates when the rider is attacked.
+- Added Corebox soft-dependency detection and phenotype-tint logging. Void/Black is solid near-black; Shadow is 70% opaque purple.
+- Verified the merged source tree against the real WorldBox publicized assembly with 0 compile errors.
+
 ## 3.6.4 — Real-assembly compile fixes
 
 - Removed `ActorTrait.name` assignments from artifact, blessing, temple, and realm traits; WorldBox 0.51.2 has no such member.

@@ -108,6 +108,7 @@ namespace DivineGodMod
             }
             Main.LogInfo("Dragonkin " + actor.getName() + " evolved: " + rankId + " → " + next
                 + " (kills=" + kills + ", rituals=" + rituals + "). The Dragonkin rejoice.");
+            DragonkinVisualEvolution.OnEvolve(actor, rankId, next, element);
         }
 
         private static string NextRank(string rankId)

@@ -28,6 +28,7 @@ namespace MedievalFantasy
         public const string IdSeaThreats = "mfe.sea_threats";
         public const string IdMythicCreatures = "mfe.mythic_creatures";
         public const string IdCaravans = "mfe.caravans";
+        public const string IdDragonkinMount = "mfe.dragonkin_mount";
 
         // ---- system switches -------------------------------------------------------------
         public const string IdProfessions = "mfe.professions";
@@ -90,6 +91,7 @@ namespace MedievalFantasy
         public static bool SeaThreats { get { return B(IdSeaThreats, true); } }
         public static bool MythicCreatures { get { return B(IdMythicCreatures, true); } }
         public static bool Caravans { get { return B(IdCaravans, true); } }
+        public static bool DragonkinMount { get { return B(IdDragonkinMount, true); } }
 
         /// <summary>Multiplier for common resource production (1.0 = default).</summary>
         public static float ResourceRate { get { return I(IdResourceRate, 100) / 100f; } }

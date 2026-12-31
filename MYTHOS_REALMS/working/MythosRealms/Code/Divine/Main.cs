@@ -55,6 +55,7 @@ namespace DivineGodMod
                 DragonkinTraits.Register();
                 DragonkinManager.Initialize();
                 DragonkinManager.SetNeutralDiplomacy();
+                DragonkinMountManager.Initialize();
                 DivineForms.RegisterDragonkin();
             }
             catch (Exception e)

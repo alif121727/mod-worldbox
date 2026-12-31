@@ -7,9 +7,10 @@ using UnityEngine;
 namespace DivineGodMod
 {
     /// <summary>
-    /// Draws one 32x32 character sheet per deity and per Dragonkin rank/element,
-    /// then exposes it through ActorAsset sprite overrides. The game still runs
-    /// the normal unit AI; only the visual layer is replaced.
+    /// Draws one 32x32 character sheet per deity, then exposes it through
+    /// ActorAsset sprite overrides. Dragonkin use the game's own animated
+    /// dragon/reptiloid frames through DragonkinBodies instead. The game still
+    /// runs the normal unit AI; only the visual layer is replaced.
     /// </summary>
     public static class DivineForms
     {
@@ -128,42 +129,7 @@ namespace DivineGodMod
                 }
             }
 
-            int made = 0;
-            for (int i = 0; i < AssetManager.actor_library.list.Count; i++)
-            {
-                ActorAsset asset = AssetManager.actor_library.list[i];
-                if (asset == null || string.IsNullOrEmpty(asset.id)
-                    || !asset.id.StartsWith("dragonkin", StringComparison.Ordinal))
-                {
-                    continue;
-                }
-                if (asset.has_override_sprite)
-                {
-                    continue;
-                }
-
-                try
-                {
-                    asset.has_override_sprite = true;
-                    asset.get_override_sprite = DragonkinSprite;
-                    asset.has_override_avatar_frames = true;
-                    asset.get_override_avatar_frames = actor => new[] { DragonkinSprite(actor) };
-                    asset.animation_walk_speed = 8f;
-                    asset.need_colored_sprite = false;
-                    asset.use_phenotypes = false;
-                    asset.use_items = false;
-                    asset.use_tool_items = false;
-                    asset.take_items = false;
-                    asset.can_edit_equipment = false;
-                    made++;
-                }
-                catch (Exception e)
-                {
-                    Main.LogWarning("Dragonkin form failed for " + asset.id + ": " + e.Message);
-                }
-            }
-
-            Main.LogInfo("Divine forms ready: " + made + " Dragonkin body sheets");
+            DragonkinBodies.ConfigureAll();
         }
 
         public static string SpeciesFor(DeityDef deity)
@@ -279,6 +245,11 @@ namespace DivineGodMod
                 }
             }
 
+            return DragonSpriteFor(rank, element);
+        }
+
+        internal static Sprite DragonkinFallback(string rank, string element)
+        {
             return DragonSpriteFor(rank, element);
         }
 

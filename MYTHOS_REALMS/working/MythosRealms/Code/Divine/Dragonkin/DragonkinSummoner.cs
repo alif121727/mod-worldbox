@@ -29,8 +29,8 @@ namespace DivineGodMod
             }
 
             string species = rank.Id == DragonkinRanks.Half
-                ? DragonkinManager.FormId("human")
-                : "dragonkin";
+                ? DragonkinManager.HybridSpeciesId
+                : DragonkinManager.BaseSpeciesId;
             Actor actor = Spawn(species, tile);
             if (actor == null && rank.Id != DragonkinRanks.Half)
             {
@@ -93,6 +93,7 @@ namespace DivineGodMod
             {
                 Main.LogWarning("Dragonkin look skipped: " + e.Message);
             }
+            DragonkinClan.Assign(actor);
             DragonkinEvolution.Register(actor);
             DragonkinSuzerain.RegisterVassalKingdom(rank.KingdomId);
             if (rank.Id == DragonkinRanks.God || rank.Id == DragonkinRanks.King)

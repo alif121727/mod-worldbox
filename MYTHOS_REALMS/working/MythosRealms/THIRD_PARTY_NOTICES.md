@@ -23,3 +23,9 @@ This build contains work from two WorldBox mods.
 The integration layer, manifest, merged locale, and build scripts are part of Mythos Realms 3.3.0.
 
 No license text was present in either original archive. This notice records attribution and the owner's permission; it does not replace a formal license chosen by the authors.
+
+## GameOfDragons 0.9.99
+
+- Source: supplied `gameofdragons_v0999.zip`
+- Used as the primary source for red-dragon idle, walk, fly, bite-attack, and death frames; native WorldBox dragon frames are the fallback.
+- No license text was present in the archive. This notice records attribution; it does not replace a formal license chosen by the author.

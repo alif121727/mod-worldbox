@@ -66,7 +66,7 @@ namespace DivineGodMod
             new DragonkinElementDef("light", "Light", "#FFFACD", "#FFFFFF", "#FFD700", "halo, mane bercahaya, sayap cahaya", DivineAttackEffect.Status, "burning", "green_orb"),
             new DragonkinElementDef("poison", "Poison", "#ADFF2F", "#39FF14", "#8B008B", "pustula toksik, asam menetes", DivineAttackEffect.PoisonMist, "poisoned", "green_orb"),
             new DragonkinElementDef("nature", "Nature", "#A0522D", "#228B22", "#FFD700", "mahkota bunga, sulur, daun di tubuh", DivineAttackEffect.Status, "slow", "green_orb"),
-            new DragonkinElementDef("void", "Void", "#5B2C83", "#120018", "#E6C15A", "retakan kehampaan, mata bintang, aura kosmik", DivineAttackEffect.DarkCorruption, "fear", "madness_ball")
+            new DragonkinElementDef("void", "Void / Black", "#5B2C83", "#120018", "#0A0A0A", "hitam pekat, retakan kehampaan, mata bintang, aura kosmik", DivineAttackEffect.DarkCorruption, "fear", "madness_ball")
         };
 
         public static DragonkinElementDef Get(string id)

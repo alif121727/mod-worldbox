@@ -1,19 +1,27 @@
-# Mythos Realms 3.6.4
+# Mythos Realms 3.7.0
 
 This release was prepared by an AI agent (OpenHands) on behalf of the repository owner.
 
 ## Highlights
 
-- **This is the first build checked against the real WorldBox assembly.** The previous release passed only the repository stubs; compiling against `Assembly-CSharp-Publicized.dll` exposed four API mistakes.
-- Removed `ActorTrait.name` assignments from artifact, blessing, temple, and realm traits. WorldBox 0.51.2 has no `name` member on `ActorTrait`.
-- Corrected the Dragon God aid callback to accept `BaseSimObject` from `Actor.attack_target`.
-- Added the missing three-colour `Particle.Color` overload used by summon effects.
-- Kept `ActorAsset.race` access reflection-safe in both the merged mod and the standalone root mod.
-- Verified: 164 merged C# files compile with 0 errors against the publicized game assembly, NML, and Unity 2022.3 references.
+- **Dragonkin no longer use the small procedural 32×32 sheets.** Adult through Dragon God ranks now animate with the
+  hand-drawn red-dragon frames from the supplied Game Of Dragons archive: idle, walk, fly, bite attack, and death.
+- **Half-Dragons use the native `reptiloid` humanoid body**, with `snake` and human as fallbacks.
+- **Affinity tinting** is applied per animation state. Fire, Ice, Lightning, Earth, Wind, Water, Shadow, Light, Poison,
+  Nature, and Void/Black are visually distinct. Shadow is 70% opaque purple; Void/Black is solid near-black.
+- **Rank scale and aura** still separate Dragon God, Dragon King, Superior, Elder, Adult, and Half-Dragon. Dragon God and
+  Dragon King get a brighter aura pulse.
+- **Mount bonds**: a Dragonkin can bond with a nearby humanoid, mark it as `dragonkin_rider`, and retaliate when the rider
+  is attacked. The Dragonkin itself keeps WorldBox movement and combat AI.
+- **Three Dragonkin clans** (Bloodscale, Ironscale, Stonescale) add a small stat bonus and a subtle scale tint.
+- **Visual evolution** keeps the rank scale and adds an aura pulse on promotion, with a dedicated Half-Dragon to Adult
+  wing-growth log line.
+- **Corebox is a soft dependency**: the mod logs whether it is present, but never requires it.
+- **Fallback chain**: Game Of Dragons frames → native WorldBox dragon/reptiloid animation → generated sheet.
 
 ## Install
 
-Extract `MythosRealms-3.6.4.zip` into `WorldBox/Mods` so both folders exist:
+Extract `MythosRealms-3.7.0.zip` into `WorldBox/Mods` so both folders exist:
 
 ```text
 WorldBox/Mods/MythosRealms/mod.json
@@ -24,7 +32,17 @@ Delete `worldbox_Data/StreamingAssets/mods/NML/CompiledMods` after replacing the
 
 ## Verification
 
-- Static checks: 164 C# files, 85 deities, 6,018 assets, 0 errors, 1 tooling warning (tree-sitter not installed).
-- Real-assembly compilation: merged 164-file source tree and standalone mod, 0 errors (15 harmless warnings).
-- Runtime behavior still needs a live WorldBox launch; the compile step now uses the real publicized assembly and NML.
-- Generated forms depend on the game accepting `ActorAsset` sprite overrides for cloned species; if it does not, the original species and the 3.5.1 look remain.
+- Real-assembly compilation: 168 merged C# files, 0 errors against `Assembly-CSharp-Publicized.dll`, `NeoModLoader.dll`,
+  and Unity 2022.3 references (15 harmless warnings).
+- Static checks: 168 C# files, 85 deities, 6,129 assets, 0 errors, 1 tooling warning (tree-sitter not installed).
+- The Game Of Dragons frames are bundled at `GameResources/actors_special/divine_fallback/`; the archive contained no
+  license text, so attribution is recorded in `THIRD_PARTY_NOTICES.md`.
+- Runtime behavior still needs a live WorldBox 0.51.2 launch. The sprite path and texture-readability paths are guarded by
+  try/catch and fall back to native animation if the game rejects them.
+
+## Known limits
+
+- WorldBox applies `get_override_sprite` through the normal renderer; the animation uses simulation time and the actor's
+  movement/attack state. It is not a full prefab state machine, so the fly state appears only when the actor is actually
+  flying.
+- Mount bonds are a lightweight association, not a native rider attachment; the rider is not drawn on the Dragonkin's back.
