@@ -2,7 +2,7 @@
 
 Phase: 3 — Published
 Status: **RELEASED / RUNTIME BLOCKED**
-Last updated: 2026-12-31 (3.0.1 compile fix)
+Last updated: 2027-01-01 (3.1.0 divine presentation and power pass)
 
 ## Completed
 
@@ -35,6 +35,16 @@ Last updated: 2026-12-31 (3.0.1 compile fix)
 - User `Player.log` confirmed `CS1061` at `Code/Divine/DragonkinManager.cs` lines 195, 216, and 352: `ActorAsset` has no `race` in 0.51.2.
 - Removed compile-time `ActorAsset.race` use; added id-based detection and reflection fallback.
 - Rebuilt `MythosRealms-3.0.1.zip`, SHA-256 `18878e1e6d7fd5ff5ac700f0b7b8b8c4b91deec0d209e9830b9312dd12a3fa07`.
+
+## 3.1.0 — Divine presentation and power pass
+
+- Good, Evil, and Neutral tabs replace the binary good/evil split; 18 ambiguous deities moved to Neutral.
+- Each tab groups summons by rank (Supreme God through Demigod).
+- Every summon tooltip now reports rank, alignment, summon effect, attack effect, HP, damage, armor, and speed.
+- Summons without a bespoke effect now create a visible divine arrival shockwave.
+- Divine auras apply pressure on every pulse, with lightning pressure and faster wrath.
+- Sun Wukong now spawns as a scaled human instead of a plain monkey.
+- Tiamat now keeps a dragon form on water and land instead of becoming a snake.
 
 ## Still not verified
 

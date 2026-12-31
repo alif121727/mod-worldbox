@@ -109,7 +109,6 @@ namespace DivineGodMod
                     }
 
                     string group = DivineTabs.GetGroup(deity);
-                    DivineTabs.AddMythosSeparator(tab, group, deity.Mythos);
 
                     PowerButton button = PowerButtonCreator.CreateGodPowerButton(deity.PowerId, icon, tab.transform);
                     if (button == null)
@@ -118,7 +117,7 @@ namespace DivineGodMod
                         continue;
                     }
 
-                    if (DivineTabs.IsCustom(tab))
+                    if (DivineTabs.UsingGroupedLayout && DivineTabs.IsCustom(tab))
                     {
                         tab.AddPowerButton(group, button);
                     }

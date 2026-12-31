@@ -3,39 +3,27 @@ using System.Collections.Generic;
 using NeoModLoader.General;
 using NeoModLoader.General.UI.Tab;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace DivineGodMod
 {
     /// <summary>
-    /// Builds two main tabs first (good and evil), with one layout group per
-    /// mythos inside each tab. If the grouped layout is unavailable, the
-    /// fallback chain keeps every summon button reachable.
+    /// Builds three clearly separated tabs: good, evil, and neutral. Buttons
+    /// are grouped by divine rank inside each tab so power levels are visible
+    /// without a wall of pantheon labels.
     /// </summary>
     public static class DivineTabs
     {
         private const string GoodKey = "good_default";
         private const string EvilKey = "evil_default";
+        private const string NeutralKey = "neutral_default";
         private const string DefaultGroup = "Default";
 
-        private enum TabMode
+        private static readonly string[] RankGroups =
         {
-            None,
-            Grouped,
-            Flat,
-            Single,
-            Vanilla
-        }
+            "Supreme God", "Elder God", "Greater God", "Lesser God", "Demigod"
+        };
 
-        private static readonly Dictionary<string, PowersTab> Tabs = new Dictionary<string, PowersTab>();
-        private static readonly HashSet<PowersTab> CustomTabs = new HashSet<PowersTab>();
-        private static readonly HashSet<string> AddedSeparators = new HashSet<string>();
-        private static PowersTab _goodTab;
-        private static PowersTab _evilTab;
-        private static PowersTab _fallbackTab;
-        private static TabMode _mode;
-        private static bool _groupedLayout;
-        private static bool _initialized;
+        private static readonly string[] AlignmentOrder = { "good", "evil", "neutral" };
 
         public static readonly string[] MythosOrder =
         {
@@ -44,6 +32,23 @@ namespace DivineGodMod
             "Roman", "Slavic", "Aztec", "Mesopotamian", "Chinese Fiction",
             "Vodou", "Star Wars", "Celtic", "Persian"
         };
+
+        private enum TabMode
+        {
+            Grouped,
+            Flat,
+            Vanilla
+        }
+
+        private static readonly Dictionary<string, PowersTab> Tabs = new Dictionary<string, PowersTab>();
+        private static readonly HashSet<PowersTab> CustomTabs = new HashSet<PowersTab>();
+        private static PowersTab _goodTab;
+        private static PowersTab _evilTab;
+        private static PowersTab _neutralTab;
+        private static PowersTab _fallbackTab;
+        private static TabMode _mode;
+        private static bool _groupedLayout;
+        private static bool _initialized;
 
         public static void Initialize(Sprite fallbackIcon)
         {
@@ -63,11 +68,6 @@ namespace DivineGodMod
                 return;
             }
 
-            if (TryNestedTabs(fallbackIcon))
-            {
-                return;
-            }
-
             FallbackToVanillaTab();
         }
 
@@ -77,6 +77,7 @@ namespace DivineGodMod
             {
                 List<string> goodGroups = GroupsFor("good");
                 List<string> evilGroups = GroupsFor("evil");
+                List<string> neutralGroups = GroupsFor("neutral");
                 if (goodGroups.Count == 0 || evilGroups.Count == 0)
                 {
                     return false;
@@ -86,40 +87,43 @@ namespace DivineGodMod
                     "divine_good", "divine_good_tab", "divine_good_tab_desc", icon);
                 PowersTab evil = TabManager.CreateTab(
                     "divine_evil", "divine_evil_tab", "divine_evil_tab_desc", icon);
+                PowersTab neutral = neutralGroups.Count > 0
+                    ? TabManager.CreateTab("divine_neutral", "divine_neutral_tab", "divine_neutral_tab_desc", icon)
+                    : null;
                 if (good == null || evil == null)
                 {
+                    Main.LogWarning("Divine tabs could not be created");
                     return false;
                 }
 
                 _goodTab = good;
                 _evilTab = evil;
+                _neutralTab = neutral;
                 Tabs[GoodKey] = good;
                 Tabs[EvilKey] = evil;
+                if (neutral != null)
+                {
+                    Tabs[NeutralKey] = neutral;
+                }
                 CustomTabs.Add(good);
                 CustomTabs.Add(evil);
+                if (neutral != null)
+                {
+                    CustomTabs.Add(neutral);
+                }
                 _fallbackTab = good;
+
                 bool goodLayout = ApplyGroups(good, goodGroups);
                 bool evilLayout = ApplyGroups(evil, evilGroups);
-                _groupedLayout = goodLayout && evilLayout;
-                if (!_groupedLayout)
-                {
-                    Main.LogWarning("Grouped layout unavailable; falling back to flat tabs");
-                    Tabs.Remove(GoodKey);
-                    Tabs.Remove(EvilKey);
-                    CustomTabs.Remove(good);
-                    CustomTabs.Remove(evil);
-                    _goodTab = null;
-                    _evilTab = null;
-                    return false;
-                }
-
-                _mode = TabMode.Grouped;
-                Main.LogInfo("Tab system: grouped visual (Opsi C)");
+                bool neutralLayout = neutral == null || ApplyGroups(neutral, neutralGroups);
+                _groupedLayout = goodLayout && evilLayout && neutralLayout;
+                _mode = _groupedLayout ? TabMode.Grouped : TabMode.Flat;
+                Main.LogInfo("Tab system: " + (_groupedLayout ? "good/evil/neutral rank groups" : "alignment tabs without rank groups"));
                 return true;
             }
             catch (Exception e)
             {
-                Main.LogWarning("Grouped visual tabs failed: " + e.Message);
+                Main.LogWarning("Divine tab creation failed: " + e.Message);
                 return false;
             }
         }
@@ -142,69 +146,37 @@ namespace DivineGodMod
         {
             try
             {
-                for (int i = 0; i < DivineData.All.Count; i++)
-                {
-                    DeityDef deity = DivineData.All[i];
-                    string key = Key(deity.Alignment, deity.Mythos);
-                    if (Tabs.ContainsKey(key))
-                    {
-                        continue;
-                    }
-
-                    PowersTab tab = TabManager.CreateTab(
-                        "divine_" + key,
-                        "divine_tab_" + key,
-                        "divine_tab_" + key + "_desc",
-                        icon);
-                    if (tab != null)
-                    {
-                        Tabs[key] = tab;
-                        CustomTabs.Add(tab);
-                    }
-                }
-
-                if (Tabs.Count == 0)
+                PowersTab good = TabManager.CreateTab(
+                    "divine_good", "divine_good_tab", "divine_good_tab_desc", icon);
+                PowersTab evil = TabManager.CreateTab(
+                    "divine_evil", "divine_evil_tab", "divine_evil_tab_desc", icon);
+                PowersTab neutral = TabManager.CreateTab(
+                    "divine_neutral", "divine_neutral_tab", "divine_neutral_tab_desc", icon);
+                if (good == null || evil == null || neutral == null)
                 {
                     return false;
                 }
 
-                foreach (KeyValuePair<string, PowersTab> pair in Tabs)
-                {
-                    _fallbackTab = pair.Value;
-                    break;
-                }
+                _goodTab = good;
+                _evilTab = evil;
+                _neutralTab = neutral;
+                Tabs[GoodKey] = good;
+                Tabs[EvilKey] = evil;
+                Tabs[NeutralKey] = neutral;
+                CustomTabs.Add(good);
+                CustomTabs.Add(evil);
+                CustomTabs.Add(neutral);
+                _fallbackTab = good;
 
+                List<string> single = new List<string> { DefaultGroup };
+                _groupedLayout = ApplyGroups(good, single) && ApplyGroups(evil, single) && ApplyGroups(neutral, single);
                 _mode = TabMode.Flat;
-                Main.LogInfo("Tab system: flat per (alignment, mythos), " + Tabs.Count + " tabs");
+                Main.LogInfo("Tab system: flat good/evil/neutral tabs");
                 return true;
             }
             catch (Exception e)
             {
-                Main.LogWarning("Flat tabs failed: " + e.Message);
-                return false;
-            }
-        }
-
-        private static bool TryNestedTabs(Sprite icon)
-        {
-            try
-            {
-                PowersTab tab = TabManager.CreateTab(
-                    "divine_gods", "divine_gods_tab", "divine_gods_tab_desc", icon);
-                if (tab == null)
-                {
-                    return false;
-                }
-
-                _fallbackTab = tab;
-                _mode = TabMode.Single;
-                _groupedLayout = ApplyGroups(tab, AllGroups());
-                Main.LogInfo("Tab system: nested fallback (single tab)");
-                return true;
-            }
-            catch (Exception e)
-            {
-                Main.LogWarning("Single Divine Gods tab failed: " + e.Message);
+                Main.LogWarning("Flat divine tabs failed: " + e.Message);
                 return false;
             }
         }
@@ -254,7 +226,10 @@ namespace DivineGodMod
         {
             if (_mode == TabMode.Grouped)
             {
-                return alignment == "good" ? _goodTab : _evilTab;
+                if (alignment == "good") return _goodTab;
+                if (alignment == "evil") return _evilTab;
+                if (alignment == "neutral") return _neutralTab;
+                return _fallbackTab;
             }
 
             PowersTab tab;
@@ -278,9 +253,11 @@ namespace DivineGodMod
                 return DefaultGroup;
             }
 
-            if (_groupedLayout && (_mode == TabMode.Grouped || _mode == TabMode.Single))
+            if (_groupedLayout)
             {
-                return deity.Mythos;
+                return _mode == TabMode.Grouped
+                    ? DivineCombat.RankName(DivineCombat.RankOf(deity))
+                    : DefaultGroup;
             }
 
             return DefaultGroup;
@@ -293,7 +270,7 @@ namespace DivineGodMod
 
         public static bool UsingGroupedLayout
         {
-            get { return _groupedLayout && (_mode == TabMode.Grouped || _mode == TabMode.Single); }
+            get { return _groupedLayout; }
         }
 
         public static List<DeityDef> SortedDeities()
@@ -301,11 +278,18 @@ namespace DivineGodMod
             List<DeityDef> result = new List<DeityDef>(DivineData.All);
             result.Sort(delegate(DeityDef a, DeityDef b)
             {
-                int ai = MythosIndex(a.Mythos);
-                int bi = MythosIndex(b.Mythos);
-                if (ai != bi)
+                int aa = AlignmentIndex(a.Alignment);
+                int ba = AlignmentIndex(b.Alignment);
+                if (aa != ba)
                 {
-                    return ai.CompareTo(bi);
+                    return aa.CompareTo(ba);
+                }
+
+                int ar = (int)DivineCombat.RankOf(a);
+                int br = (int)DivineCombat.RankOf(b);
+                if (ar != br)
+                {
+                    return br.CompareTo(ar);
                 }
 
                 return string.Compare(a.DisplayName, b.DisplayName, StringComparison.Ordinal);
@@ -313,52 +297,15 @@ namespace DivineGodMod
             return result;
         }
 
-        public static void AddMythosSeparator(PowersTab tab, string group, string mythos)
-        {
-            if (!UsingGroupedLayout || tab == null || string.IsNullOrEmpty(group))
-            {
-                return;
-            }
-
-            string key = tab.name + "|" + group;
-            if (!AddedSeparators.Add(key))
-            {
-                return;
-            }
-
-            try
-            {
-                GameObject go = new GameObject(
-                    "DivineSeparator_" + Slug(group),
-                    typeof(RectTransform),
-                    typeof(CanvasRenderer),
-                    typeof(Text));
-                RectTransform rect = go.GetComponent<RectTransform>();
-                rect.SetParent(tab.transform, false);
-
-                Text label = go.GetComponent<Text>();
-                label.text = "— " + DisplayMythos(mythos) + " —";
-                label.fontSize = 14;
-                label.alignment = TextAnchor.MiddleCenter;
-                label.raycastTarget = false;
-                label.color = new Color(0.95f, 0.9f, 0.65f, 1f);
-                label.font = LoadFont();
-                rect.sizeDelta = new Vector2(Math.Max(64f, label.text.Length * 8f), 24f);
-                tab.PutElement(group, rect, Vector2.zero, true);
-            }
-            catch (Exception e)
-            {
-                Main.LogWarning("Mythos separator failed for " + mythos + ": " + e.Message);
-            }
-        }
-
         public static void UpdateLayouts()
         {
-            UpdateLayout(_goodTab);
-            UpdateLayout(_evilTab);
+            HashSet<PowersTab> seen = new HashSet<PowersTab>();
             foreach (KeyValuePair<string, PowersTab> pair in Tabs)
             {
-                UpdateLayout(pair.Value);
+                if (pair.Value != null && seen.Add(pair.Value))
+                {
+                    UpdateLayout(pair.Value);
+                }
             }
         }
 
@@ -397,50 +344,36 @@ namespace DivineGodMod
             return MythosOrder.Length;
         }
 
+        private static int AlignmentIndex(string alignment)
+        {
+            for (int i = 0; i < AlignmentOrder.Length; i++)
+            {
+                if (string.Equals(AlignmentOrder[i], alignment, StringComparison.OrdinalIgnoreCase))
+                {
+                    return i;
+                }
+            }
+
+            return AlignmentOrder.Length;
+        }
+
         private static List<string> GroupsFor(string alignment)
         {
             List<string> groups = new List<string>();
-            for (int i = 0; i < MythosOrder.Length; i++)
+            for (int i = 0; i < RankGroups.Length; i++)
             {
-                if (DivineData.GetByAlignmentAndMythos(alignment, MythosOrder[i]).Count > 0)
+                for (int j = 0; j < DivineData.All.Count; j++)
                 {
-                    groups.Add(MythosOrder[i]);
+                    DeityDef deity = DivineData.All[j];
+                    if (string.Equals(deity.Alignment, alignment, StringComparison.OrdinalIgnoreCase)
+                        && DivineCombat.RankName(DivineCombat.RankOf(deity)) == RankGroups[i])
+                    {
+                        groups.Add(RankGroups[i]);
+                        break;
+                    }
                 }
             }
             return groups;
-        }
-
-        private static List<string> AllGroups()
-        {
-            List<string> groups = new List<string>();
-            for (int i = 0; i < MythosOrder.Length; i++)
-            {
-                if (DivineData.GetByMythos(MythosOrder[i]).Count > 0)
-                {
-                    groups.Add(MythosOrder[i]);
-                }
-            }
-            return groups;
-        }
-
-        private static string DisplayMythos(string mythos)
-        {
-            if (mythos == "Warhammer")
-            {
-                return "Warhammer Fantasy";
-            }
-
-            return mythos;
-        }
-
-        private static Font LoadFont()
-        {
-            Font font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-            if (font == null)
-            {
-                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            }
-            return font;
         }
 
         private static string Slug(string value)

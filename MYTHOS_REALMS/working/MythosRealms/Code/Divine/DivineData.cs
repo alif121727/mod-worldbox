@@ -117,7 +117,7 @@ namespace DivineGodMod
                 10000.0f, 130.0f, 3.0f, 30.0f, 4.0f, 8.0f,
                 "Petir dan raja; setiap serangan memanggil kilat."),
             new DeityDef(
-                "hades_olympian", "Hades", "Greek", "human", 1.0f, "male", "good", "hades_shadow_grasp", "hades_olympian_summon",
+                "hades_olympian", "Hades", "Greek", "human", 1.0f, "male", "neutral", "hades_shadow_grasp", "hades_olympian_summon",
                 DivineAttackEffect.AreaBlast, DivineSummonEffect.SpawnMinions, "", "arrow",
                 "skeleton", "", false,
                 8000.0f, 110.0f, 2.8f, 35.0f, 3.0f, 7.0f,
@@ -129,7 +129,7 @@ namespace DivineGodMod
                 7000.0f, 90.0f, 2.4f, 30.0f, 3.0f, 7.0f,
                 "Strategi dan kebijaksanaan; melempar tombak ilahi."),
             new DeityDef(
-                "odin_asgard", "Odin", "Norse", "human", 1.0f, "male", "good", "odin_spear_throw", "odin_asgard_summon",
+                "odin_asgard", "Odin", "Norse", "human", 1.0f, "male", "neutral", "odin_spear_throw", "odin_asgard_summon",
                 DivineAttackEffect.Multi, DivineSummonEffect.LightningStorm, "", "arrow",
                 "", "", false,
                 10000.0f, 130.0f, 3.0f, 30.0f, 5.0f, 8.0f,
@@ -141,7 +141,7 @@ namespace DivineGodMod
                 7000.0f, 120.0f, 2.9f, 22.0f, 3.0f, 7.0f,
                 "Dewa petir; palu memanggil badai."),
             new DeityDef(
-                "loki_asgard", "Loki", "Norse", "elf", 1.0f, "male", "evil", "loki_dagger_feint", "loki_asgard_summon",
+                "loki_asgard", "Loki", "Norse", "elf", 1.0f, "male", "neutral", "loki_dagger_feint", "loki_asgard_summon",
                 DivineAttackEffect.Status, DivineSummonEffect.Explosion, "fear", "arrow",
                 "", "", false,
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
@@ -153,7 +153,7 @@ namespace DivineGodMod
                 10000.0f, 145.0f, 3.2f, 30.0f, 4.0f, 8.0f,
                 "Dewa matahari; cahaya membakar area."),
             new DeityDef(
-                "anubis_egyptian", "Anubis", "Egyptian", "human", 1.0f, "male", "good", "anubis_scythe_sweep", "anubis_egyptian_summon",
+                "anubis_egyptian", "Anubis", "Egyptian", "human", 1.0f, "male", "neutral", "anubis_scythe_sweep", "anubis_egyptian_summon",
                 DivineAttackEffect.Status, DivineSummonEffect.SpawnMinions, "death_mark", "bone",
                 "skeleton", "", false,
                 5500.0f, 70.0f, 2.2f, 25.0f, 3.0f, 7.0f,
@@ -171,7 +171,7 @@ namespace DivineGodMod
                 6000.0f, 70.0f, 2.1f, 20.0f, 3.0f, 7.0f,
                 "Dewi matahari; ledakan cahaya dan kehangatan."),
             new DeityDef(
-                "susanoo_shinto", "Susanoo", "Japanese", "human", 1.0f, "male", "good", "susanoo_storm_slash", "susanoo_shinto_summon",
+                "susanoo_shinto", "Susanoo", "Japanese", "human", 1.0f, "male", "neutral", "susanoo_storm_slash", "susanoo_shinto_summon",
                 DivineAttackEffect.Lightning, DivineSummonEffect.LightningStorm, "", "arrow",
                 "", "", false,
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
@@ -207,7 +207,7 @@ namespace DivineGodMod
                 6000.0f, 65.0f, 2.0f, 18.0f, 2.0f, 7.0f,
                 "Penciptaan; meledakkan area dan menumbuhkan tanah."),
             new DeityDef(
-                "shiva_hindu", "Shiva", "Hindu", "human", 1.0f, "male", "good", "shiva_destruction_dance", "shiva_hindu_summon",
+                "shiva_hindu", "Shiva", "Hindu", "human", 1.0f, "male", "neutral", "shiva_destruction_dance", "shiva_hindu_summon",
                 DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "", "fireball",
                 "", "", false,
                 9000.0f, 150.0f, 3.4f, 28.0f, 4.0f, 8.0f,
@@ -267,13 +267,13 @@ namespace DivineGodMod
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
                 "Ular berbulu; angin, proyektil, dan vegetasi."),
             new DeityDef(
-                "tiamat_mesopotamian", "Tiamat", "Mesopotamian", "dragonkin", 2.5f, "female", "evil", "tiamat_dragon_breath", "tiamat_mesopotamian_summon",
+                "tiamat_mesopotamian", "Tiamat", "Mesopotamian", "dragon", 2.5f, "female", "evil", "tiamat_dragon_breath", "tiamat_mesopotamian_summon",
                 DivineAttackEffect.DragonBreath, DivineSummonEffect.DragonRoar, "", "fireball",
                 "human", "divine_tiamat_dragon_form", true,
                 10000.0f, 120.0f, 3.0f, 35.0f, 2.0f, 8.0f,
                 "Ibu naga purba; nafas api, raungan, dan wujud yang berubah.", "immortal"),
             new DeityDef(
-                "sun_wukong_chinese_fiction", "Sun Wukong", "Chinese Fiction", "monkey", 1.0f, "male", "good", "wukong_staff_spin", "sun_wukong_chinese_fiction_summon",
+                "sun_wukong_chinese_fiction", "Sun Wukong", "Chinese Fiction", "human", 1.15f, "male", "good", "wukong_staff_spin", "sun_wukong_chinese_fiction_summon",
                 DivineAttackEffect.Projectile, DivineSummonEffect.Explosion, "", "rock",
                 "", "", false,
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
@@ -291,7 +291,7 @@ namespace DivineGodMod
                 14000.0f, 135.0f, 3.1f, 32.0f, 2.0f, 8.0f,
                 "Pendeta Besar Purba; madness dan kiamat laut.", "immortal"),
             new DeityDef(
-                "baron_samedi_vodou", "Baron Samedi", "Vodou", "human", 1.0f, "male", "good", "baron_samedi_bone_slash", "baron_samedi_vodou_summon",
+                "baron_samedi_vodou", "Baron Samedi", "Vodou", "human", 1.0f, "male", "neutral", "baron_samedi_bone_slash", "baron_samedi_vodou_summon",
                 DivineAttackEffect.Status, DivineSummonEffect.SpawnMinions, "undead", "bone",
                 "skeleton", "", false,
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
@@ -303,7 +303,7 @@ namespace DivineGodMod
                 5000.0f, 85.0f, 2.5f, 15.0f, 5.0f, 6.0f,
                 "Kaisar Sith; kilat gelap dan manipulasi mental."),
             new DeityDef(
-                "emperor_mankind_warhammer40k", "Emperor of Mankind", "Warhammer 40k", "human", 1.0f, "male", "good", "emperor_golden_blade", "emperor_mankind_warhammer40k_summon",
+                "emperor_mankind_warhammer40k", "Emperor of Mankind", "Warhammer 40k", "human", 1.0f, "male", "neutral", "emperor_golden_blade", "emperor_mankind_warhammer40k_summon",
                 DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "", "fireball",
                 "", "", false,
                 12000.0f, 130.0f, 3.0f, 40.0f, 3.0f, 8.0f,
@@ -345,13 +345,13 @@ namespace DivineGodMod
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
                 "Dewi perburuan; panah ilahi."),
             new DeityDef(
-                "ares_greek", "Ares", "Greek", "human", 1.0f, "male", "good", "ares_spear_charge", "ares_greek_summon",
+                "ares_greek", "Ares", "Greek", "human", 1.0f, "male", "neutral", "ares_spear_charge", "ares_greek_summon",
                 DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "", "fireball",
                 "", "", false,
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
                 "Dewa perang; gelombang pertempuran."),
             new DeityDef(
-                "hermes_greek", "Hermes", "Greek", "human", 1.0f, "male", "good", "hermes_wind_dash", "hermes_greek_summon",
+                "hermes_greek", "Hermes", "Greek", "human", 1.0f, "male", "neutral", "hermes_wind_dash", "hermes_greek_summon",
                 DivineAttackEffect.Projectile, DivineSummonEffect.None, "", "arrow",
                 "", "", false,
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
@@ -387,7 +387,7 @@ namespace DivineGodMod
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
                 "Dewa bermata tiga; sinar mata ketiga."),
             new DeityDef(
-                "morrigan_celtic", "Morrigan", "Celtic", "human", 1.0f, "female", "good", "morrigan_crow_swarm", "morrigan_celtic_summon",
+                "morrigan_celtic", "Morrigan", "Celtic", "human", 1.0f, "female", "neutral", "morrigan_crow_swarm", "morrigan_celtic_summon",
                 DivineAttackEffect.Status, DivineSummonEffect.SpawnMinions, "fear", "bone",
                 "fox", "", false,
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
@@ -423,7 +423,7 @@ namespace DivineGodMod
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
                 "Dewa badai; kilat dan badai."),
             new DeityDef(
-                "ishtar_mesopotamian", "Ishtar", "Mesopotamian", "human", 1.0f, "female", "good", "ishtar_star_strike", "ishtar_mesopotamian_summon",
+                "ishtar_mesopotamian", "Ishtar", "Mesopotamian", "human", 1.0f, "female", "neutral", "ishtar_star_strike", "ishtar_mesopotamian_summon",
                 DivineAttackEffect.Status, DivineSummonEffect.None, "charm", "green_orb",
                 "", "", false,
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
@@ -435,7 +435,7 @@ namespace DivineGodMod
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
                 "Dewa matahari; ledakan surya."),
             new DeityDef(
-                "veles_slavic", "Veles", "Slavic", "human", 1.0f, "male", "good", "veles_serpent_bite", "veles_slavic_summon",
+                "veles_slavic", "Veles", "Slavic", "human", 1.0f, "male", "neutral", "veles_serpent_bite", "veles_slavic_summon",
                 DivineAttackEffect.Status, DivineSummonEffect.SpawnMinions, "undead", "bone",
                 "skeleton", "", false,
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
@@ -507,7 +507,7 @@ namespace DivineGodMod
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
                 "Raja Banteng Iblis; kekuatan menghancurkan."),
             new DeityDef(
-                "lu_bu_chinese_fiction", "Lü Bu", "Chinese Fiction", "human", 1.0f, "male", "evil", "lubu_halberd_sweep", "lu_bu_chinese_fiction_summon",
+                "lu_bu_chinese_fiction", "Lü Bu", "Chinese Fiction", "human", 1.0f, "male", "neutral", "lubu_halberd_sweep", "lu_bu_chinese_fiction_summon",
                 DivineAttackEffect.Projectile, DivineSummonEffect.None, "", "arrow",
                 "", "", false,
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
@@ -519,19 +519,19 @@ namespace DivineGodMod
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
                 "Dewa hitam; kutukan dan kegelapan."),
             new DeityDef(
-                "mictlantecuhtli_aztec", "Mictlantecuhtli", "Aztec", "human", 1.0f, "male", "good", "mictlan_bone_claw", "mictlantecuhtli_aztec_summon",
+                "mictlantecuhtli_aztec", "Mictlantecuhtli", "Aztec", "human", 1.0f, "male", "neutral", "mictlan_bone_claw", "mictlantecuhtli_aztec_summon",
                 DivineAttackEffect.AreaBlast, DivineSummonEffect.SpawnMinions, "", "bone",
                 "skeleton", "", false,
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
                 "Penguasa bawah dunia; tulang dan undead.", "immortal"),
             new DeityDef(
-                "hel_norse", "Hel", "Norse", "human", 1.0f, "female", "good", "hel_death_touch", "hel_norse_summon",
+                "hel_norse", "Hel", "Norse", "human", 1.0f, "female", "neutral", "hel_death_touch", "hel_norse_summon",
                 DivineAttackEffect.Status, DivineSummonEffect.SpawnMinions, "undead", "bone",
                 "skeleton", "", false,
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
                 "Ratu kematian; menyedot jiwa dan memanggil undead.", "immortal"),
             new DeityDef(
-                "izanami_shinto", "Izanami", "Japanese", "human", 1.0f, "female", "evil", "izanami_curse_flame", "izanami_shinto_summon",
+                "izanami_shinto", "Izanami", "Japanese", "human", 1.0f, "female", "neutral", "izanami_curse_flame", "izanami_shinto_summon",
                 DivineAttackEffect.AreaBlast, DivineSummonEffect.SpawnMinions, "undead", "bone",
                 "skeleton", "", false,
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
@@ -555,7 +555,7 @@ namespace DivineGodMod
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
                 "Raja oni; api oni dan demon."),
             new DeityDef(
-                "ammit_egyptian", "Ammit", "Egyptian", "human", 1.0f, "female", "good", "ammit_soul_devour", "ammit_egyptian_summon",
+                "ammit_egyptian", "Ammit", "Egyptian", "human", 1.0f, "female", "neutral", "ammit_soul_devour", "ammit_egyptian_summon",
                 DivineAttackEffect.Status, DivineSummonEffect.SpawnMinions, "undead", "bone",
                 "skeleton", "", false,
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,

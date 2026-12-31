@@ -87,27 +87,21 @@ namespace DivineGodMod
 
             if (tile.Type.liquid)
             {
-                species = "snake";
-                formTrait = "divine_tiamat_serpent";
+                species = "dragon";
+                formTrait = "divine_tiamat_dragon_form";
                 terrain = "water";
             }
-            else if (tile.zone != null && tile.zone.city != null)
+            else if (tile.zone != null && tile.zone.city != null && Randy.randomChance(0.25f))
             {
                 species = "human";
                 formTrait = "divine_tiamat_wanderer";
                 terrain = "city";
             }
-            else if (tile.Type.mountains || tile.Type.rocks)
+            else
             {
-                species = "orc";
-                formTrait = "divine_tiamat_golem";
-                terrain = "mountain";
-            }
-            else if (tile.Type.grass)
-            {
-                species = "elf";
-                formTrait = "divine_tiamat_druid";
-                terrain = "forest";
+                species = "dragon";
+                formTrait = "divine_tiamat_dragon_form";
+                terrain = "land";
             }
 
             if (species == null)

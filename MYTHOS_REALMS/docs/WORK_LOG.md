@@ -73,3 +73,14 @@
 - User log: `CS1061` at `DragonkinManager.cs` 195, 216, 352 — `ActorAsset.race` absent in WorldBox 0.51.2.
 - Replaced direct race access with id detection and reflection compatibility.
 - Rebuilt `MythosRealms-3.0.1.zip`; SHA-256 `18878e1e6d7fd5ff5ac700f0b7b8b8c4b91deec0d209e9830b9312dd12a3fa07`.
+
+## 2027-01-01 — 3.1.0 divine presentation and power pass
+
+- User feedback: power tabs messy, powers did not feel divine, good/evil mixed, Wukong spawned as animal monkey, Tiamat became a snake.
+- Added Good, Evil, and Neutral tabs; moved 18 ambiguous deities to Neutral.
+- Switched each tab from 19 mythos groups to 5 rank groups.
+- Removed mythos text separators; added rank/alignment/effect/stat details to all summon tooltips.
+- Added SummonShockwave for deities without a bespoke summon effect.
+- Strengthened aura pressure, lightning, ally healing, and wrath frequency.
+- Wukong now uses a scaled human species; Tiamat uses dragon on water and land.
+- Rebuilt `MythosRealms-3.1.0.zip`; SHA-256 `534b3daf7994cf411672a050f967e2b1e607fbbbaa7751b9fc806d866250f181`.
