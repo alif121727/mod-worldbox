@@ -400,7 +400,8 @@ namespace DivineGodMod
 
         private static void TryWrath(Actor actor, DeityDef deity, State state, WorldTile center, double now)
         {
-            if (now - state.LastWrath < WrathCooldown)
+            float cooldown = Math.Max(20f, WrathCooldown - (int)RankOf(deity) * 3f);
+            if (now - state.LastWrath < cooldown)
             {
                 return;
             }
@@ -469,7 +470,8 @@ namespace DivineGodMod
 
         private static void TryDuel(Actor actor, DeityDef deity, State state, WorldTile center, double now)
         {
-            if (now - state.LastDuel < DuelCooldown || FindDuel(actor.id) != null)
+            float cooldown = Math.Max(30f, DuelCooldown - (int)RankOf(deity) * 2f);
+            if (now - state.LastDuel < cooldown || FindDuel(actor.id) != null)
             {
                 return;
             }
