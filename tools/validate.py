@@ -218,6 +218,10 @@ def main():
     tiamat_source = (ROOT / "DivineGodMod" / "TiamatManager.cs").read_text(encoding="utf-8")
     if "DragonkinManager.ShiftTo" not in tiamat_source:
         return fail("TiamatManager does not use DragonkinManager.ShiftTo")
+    if "hasTrait(DivineData.TiamatId)" in tiamat_source or "hasTrait(DivineData.TiamatId)" in dragonkin_source:
+        return fail("Tiamat is checked with a deity id instead of TiamatTraitId")
+    if "TiamatTraitId" not in source:
+        return fail("DivineData has no TiamatTraitId")
     main_source = (ROOT / "DivineGodMod" / "Main.cs").read_text(encoding="utf-8")
     if "DragonkinManager.Initialize" not in main_source:
         return fail("Main does not initialize DragonkinManager")

@@ -38,7 +38,7 @@ namespace DivineGodMod
             bool usedFallback = false;
             bool traitsOk = actor != null && AddTrait(actor, DivineData.CoreTraitId, deityId);
 
-            if (actor != null && !traitsOk && deity.SpeciesId != "human")
+            if (actor != null && !traitsOk)
             {
                 Main.LogWarning("Species " + deity.SpeciesId + " did not accept divine traits, fallback to human with scale " + deity.Scale);
                 try
@@ -115,9 +115,16 @@ namespace DivineGodMod
                 Main.LogWarning("Failed to name " + deityId + ": " + e.Message);
             }
 
-            if (deity.DeityId == DivineData.TiamatId)
+            try
             {
-                TiamatManager.Register(actor);
+                if (deity.DeityId == DivineData.TiamatId)
+                {
+                    TiamatManager.Register(actor);
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Tiamat registration skipped for " + deityId + ": " + e.Message);
             }
 
             try

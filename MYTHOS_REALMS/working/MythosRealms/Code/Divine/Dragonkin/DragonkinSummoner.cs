@@ -46,6 +46,7 @@ namespace DivineGodMod
                 return null;
             }
 
+            AddTrait(actor, DragonkinManager.TraitId);
             AddTrait(actor, DragonkinTraits.RaceTraitId);
             AddTrait(actor, rank.TraitId(element.Id));
             AddTrait(actor, DragonkinTraits.FireproofTraitId);

@@ -24,6 +24,7 @@ namespace DivineGodMod
                 {
                     return null;
                 }
+                actor.addTrait(DragonkinManager.TraitId);
                 actor.addTrait(DragonkinTraits.RaceTraitId);
                 actor.addTrait(brood.TraitId);
                 DragonkinRankDef adult = DragonkinRanks.Get(DragonkinRanks.Adult);

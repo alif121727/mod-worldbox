@@ -28,8 +28,8 @@ def check_manifest():
     for key in ("name", "GUID", "author", "version", "description", "iconPath"):
         if not data.get(key):
             fail("mod.json missing " + key)
-    if data.get("version") != "3.6.2":
-        fail("mod.json version is not 3.6.2")
+    if data.get("version") != "3.6.3":
+        fail("mod.json version is not 3.6.3")
     if not (ROOT / data.get("iconPath", "")).is_file():
         fail("mod.json iconPath does not exist")
 
@@ -109,6 +109,31 @@ def check_forms(sources):
             fail("DivineForms has no visual for Dragonkin element: " + element)
     if "DragonkinManager.ShiftToDragon" not in tiamat:
         fail("TiamatManager does not use the native dragon form")
+
+    main = sources[ROOT / "Code" / "Divine" / "Main.cs"]
+    traits_at = main.find("DragonkinTraits.Register()")
+    manager_at = main.find("DragonkinManager.Initialize()")
+    if traits_at < 0 or manager_at < 0 or traits_at > manager_at:
+        fail("Dragonkin traits must register before existing dragons are adopted")
+
+    visual = sources[ROOT / "Code" / "Divine" / "Dragonkin" / "DragonkinVisual.cs"]
+    if "DragonkinEvolution.OnKill(attacker, target)" in visual and "if (!target.isAlive())" not in visual:
+        fail("Dragonkin kill counter is not guarded by target death")
+
+    for path in (
+        ROOT / "Code" / "Divine" / "Dragonkin" / "DragonkinSummoner.cs",
+        ROOT / "Code" / "Divine" / "Dragonkin" / "BroodSummoner.cs",
+    ):
+        if "DragonkinManager.TraitId" not in sources[path]:
+            fail("Dragonkin spawn path does not add the shapeshift core: " + path.name)
+
+    tabs = sources[ROOT / "Code" / "Divine" / "DivineTabs.cs"]
+    if "DragonkinRanks.GroupNames()" not in tabs:
+        fail("Dragonkin tab does not use the rank/brood/utility group layout")
+    ranks = sources[ROOT / "Code" / "Divine" / "Dragonkin" / "DragonkinRank.cs"]
+    for group in ("Brood", "Dragonkin Powers"):
+        if '"' + group + '"' not in ranks:
+            fail("Dragonkin group layout is missing group: " + group)
 
 
 def check_locale():

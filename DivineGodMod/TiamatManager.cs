@@ -33,7 +33,7 @@ namespace DivineGodMod
             try
             {
                 Actor actor = target as Actor;
-                if (actor == null || !actor.hasTrait(DivineData.TiamatId))
+                if (actor == null || !actor.hasTrait(DivineData.TiamatTraitId))
                 {
                     return false;
                 }

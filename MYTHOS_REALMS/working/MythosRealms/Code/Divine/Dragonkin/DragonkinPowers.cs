@@ -16,7 +16,7 @@ namespace DivineGodMod
         public string Group;
     }
 
-    /// <summary>Registers sixty summon powers, the two utility powers, and their buttons.</summary>
+    /// <summary>Registers one summon power per rank/element pair, the brood powers, the two utility powers, and their buttons.</summary>
     public static class DragonkinPowers
     {
         public static readonly List<DragonkinPowerDef> All = new List<DragonkinPowerDef>();
@@ -47,7 +47,9 @@ namespace DivineGodMod
             {
                 return DragonkinSummoner.Breed(tile);
             });
-            Main.LogInfo("Dragonkin powers ready: " + All.Count + " entries (66 Dragonkin + 22 Brood) plus 2 utility");
+            Main.LogInfo("Dragonkin powers ready: " + All.Count + " entries ("
+                + (DragonkinRanks.All.Count * DragonkinElements.All.Count) + " Dragonkin + "
+                + Broods.All.Count + " Brood) plus 2 utility");
         }
 
         private static void RegisterOne(DragonkinRankDef rank, DragonkinElementDef element)
@@ -186,7 +188,14 @@ namespace DivineGodMod
                     {
                         continue;
                     }
-                    tab.AddPowerButton(def.Group, button);
+                    if (DivineTabs.UsingGroupedLayout && DivineTabs.IsCustom(tab))
+                    {
+                        tab.AddPowerButton(def.Group, button);
+                    }
+                    else
+                    {
+                        PowerButtonCreator.AddButtonToTab(button, tab);
+                    }
                     attached++;
                 }
                 catch (Exception e)
@@ -197,7 +206,7 @@ namespace DivineGodMod
 
             AttachUtility(tab, ShapeshiftPowerId, "Dragonkin Powers", fallbackIcon, ref attached);
             AttachUtility(tab, BreedingPowerId, "Dragonkin Powers", fallbackIcon, ref attached);
-            Main.LogInfo("Dragonkin buttons attached: " + attached + "/90");
+            Main.LogInfo("Dragonkin buttons attached: " + attached + "/" + (All.Count + 2));
         }
 
         private static void AttachUtility(PowersTab tab, string powerId, string group, Sprite icon, ref int attached)
@@ -207,7 +216,14 @@ namespace DivineGodMod
                 PowerButton button = PowerButtonCreator.CreateGodPowerButton(powerId, icon, tab.transform);
                 if (button != null)
                 {
-                    tab.AddPowerButton(group, button);
+                    if (DivineTabs.UsingGroupedLayout && DivineTabs.IsCustom(tab))
+                    {
+                        tab.AddPowerButton(group, button);
+                    }
+                    else
+                    {
+                        PowerButtonCreator.AddButtonToTab(button, tab);
+                    }
                     attached++;
                     Main.LogInfo("Button attached: " + powerId);
                 }

@@ -1,18 +1,19 @@
-# Mythos Realms 3.6.2
+# Mythos Realms 3.6.3
 
 This release was prepared by an AI agent (OpenHands) on behalf of the repository owner.
 
 ## Highlights
 
-- **Tiamat transforms again**: the transformation checks now use the Tiamat trait id instead of the deity id, so the terrain-driven dragon <-> humanoid <-> Dragonkin cycle actually runs.
-- **Native dragon restored**: Tiamat's true form returns to the native `dragon` asset. Humanoid and Dragonkin forms keep `race = dragon`, and her deity death path still runs.
-- **Every Dragonkin has a drawn body**: the Dragonkin base asset and Half-Dragon summons now use generated 32x32 sheets; Brood summons receive a rank/element trait so they render with the correct elemental body.
-- **Rank and trait checks fixed**: Dragonkin interaction ranks and the Zeus trait lookup used ids that were never registered. Both now use the real ids.
-- **Regression checks added**: static checks cover Tiamat trait routing, native dragon restoration, mythos palettes, GodRank ids, and Dragonkin element coverage.
+- **Dragonkin spawns now work end to end**: race and rank traits register before existing dragons are adopted, and manual Dragonkin, Brood, and Half-Dragon spawns receive `dragonkin_core`. Their terrain shapeshift tick is no longer inert.
+- **Tiamat stays Tiamat**: trait checks use `divine_tiamat_mesopotamian`, and her true form returns to the native `dragon` asset instead of the humanoid Dragonkin base.
+- **No duplicate summon leftovers**: a failed species spawn is destroyed before the human fallback, including when the requested species was already human.
+- **Dragonkin progression is honest**: kill counts only increase when the target is actually dead.
+- **Buttons survive fallback layouts**: Dragonkin powers use the flat-tab attachment path when grouped layout is unavailable.
+- **Every deity and Dragonkin still has a drawn 32x32 form**, except Tiamat, who keeps her native dragon body.
 
 ## Install
 
-Extract `MythosRealms-3.6.2.zip` into `WorldBox/Mods` so both folders exist:
+Extract `MythosRealms-3.6.3.zip` into `WorldBox/Mods` so both folders exist:
 
 ```text
 WorldBox/Mods/MythosRealms/mod.json
@@ -24,7 +25,6 @@ Delete `worldbox_Data/StreamingAssets/mods/NML/CompiledMods` after replacing the
 ## Verification
 
 - Static checks: 164 C# files, 85 deities, 6,018 assets, 0 errors, 0 warnings.
-- Archive: 7,152 entries, 8,098,397 bytes.
-- SHA-256: `bfaf2f7b4a29184afb69c7f0f2831a795972bbda15c1aa89068a919a82171867`.
+- Targeted C# compilation with the repository stubs: DragonkinPowers, DragonkinSummoner, BroodSummoner, and the root mod compile-check pass.
 - Runtime compilation in WorldBox 0.51.2 is still required; the repository does not contain the game assemblies.
 - Generated forms depend on the game accepting `ActorAsset` sprite overrides for cloned species; if it does not, the original species and the 3.5.1 look remain.

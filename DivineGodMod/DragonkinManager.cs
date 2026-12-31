@@ -65,7 +65,7 @@ namespace DivineGodMod
                 }
 
                 // Tiamat has her own terrain-driven transformation cycle.
-                if (actor.hasTrait(DivineData.TiamatId))
+                if (actor.hasTrait(DivineData.TiamatTraitId))
                 {
                     return false;
                 }

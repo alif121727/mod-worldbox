@@ -217,6 +217,8 @@ namespace DivineGodMod
 
         public static bool UsingGroupedLayout { get { return _groupedLayout; } }
 
+        public static bool UsingRankGroups { get { return _mode == TabMode.Grouped && _groupedLayout; } }
+
         public static List<DeityDef> SortedDeities()
         {
             List<DeityDef> result = new List<DeityDef>(DivineData.All);

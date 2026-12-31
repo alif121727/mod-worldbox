@@ -107,6 +107,7 @@ namespace DivineGodMod
     {
         public const string CoreTraitId = "divine_core";
         public const string TiamatId = "tiamat_mesopotamian";
+        public const string TiamatTraitId = "divine_" + TiamatId;
 
         public static readonly List<DeityDef> All = new List<DeityDef>
         {

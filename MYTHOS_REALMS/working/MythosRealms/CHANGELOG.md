@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.6.3 — Dragonkin spawn and runtime fixes
+
+- Dragonkin race/rank traits now register before `DragonkinManager.Initialize`, so existing dragons can actually receive `dragonkin_core` and `dragonkin_tiamat_lineage`.
+- Manual Dragonkin, Brood, and Half-Dragon spawns now receive `dragonkin_core`; their shapeshift/terrain tick was previously inert because only `dragonkin_race` was added.
+- Tiamat trait checks in the root and merged trees now use `divine_tiamat_mesopotamian` instead of the deity id, and her true form routes to the native `dragon` asset.
+- Deity summon fallback no longer leaves a failed actor in the world when the fallback species is human.
+- Dragonkin kill counting only increments when the target is dead, and Dragonkin buttons use the flat-tab attachment path when grouped layout is unavailable.
+- Static checks now cover Dragonkin init order, spawn core traits, kill-count guarding, and tab group routing.
+
+
 ## 3.6.2 — Tiamat and Dragonkin form fixes
 
 - Fixed Tiamat's transformation checks, which compared the deity id `tiamat_mesopotamian` against traits and therefore never matched. Tiamat now uses `divine_tiamat_mesopotamian`.

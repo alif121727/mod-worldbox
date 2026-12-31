@@ -20,7 +20,7 @@ namespace DivineGodMod
             }
             _loaded = true;
 
-            LogInfo("Divine God Mod 2.9.1 module loading inside Mythos Realms");
+            LogInfo("Divine God Mod 3.2.0 module loading inside Mythos Realms 3.6.3");
             try
             {
                 DivineLooks.Register();
@@ -50,9 +50,11 @@ namespace DivineGodMod
 
             try
             {
+                // Register the Dragonkin race and rank traits before existing
+                // dragons are adopted; addTrait cannot attach an unknown trait.
+                DragonkinTraits.Register();
                 DragonkinManager.Initialize();
                 DragonkinManager.SetNeutralDiplomacy();
-                DragonkinTraits.Register();
                 DivineForms.RegisterDragonkin();
             }
             catch (Exception e)
@@ -176,7 +178,14 @@ namespace DivineGodMod
                         "zeus_divine_judgment", fallbackIcon, goodTab.transform);
                     if (judgment != null)
                     {
-                        goodTab.AddPowerButton("Father of Gods", judgment);
+                        if (DivineTabs.UsingRankGroups && DivineTabs.IsCustom(goodTab))
+                        {
+                            goodTab.AddPowerButton("Father of Gods", judgment);
+                        }
+                        else
+                        {
+                            PowerButtonCreator.AddButtonToTab(judgment, goodTab);
+                        }
                         Main.LogInfo("Button attached: zeus_divine_judgment");
                     }
                 }

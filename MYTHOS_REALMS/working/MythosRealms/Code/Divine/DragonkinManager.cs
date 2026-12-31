@@ -206,7 +206,8 @@ namespace DivineGodMod
             {
                 return BaseSpeciesId;
             }
-            if (sourceId == BaseSpeciesId || sourceId == HybridSpeciesId)
+            if (sourceId == BaseSpeciesId || sourceId == HybridSpeciesId
+                || sourceId.StartsWith("dragonkin_", StringComparison.Ordinal))
             {
                 return sourceId;
             }

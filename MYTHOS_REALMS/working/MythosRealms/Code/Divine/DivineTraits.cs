@@ -144,25 +144,26 @@ namespace DivineGodMod
                 if (AssetManager.traits.get(DragonkinManager.TraitId) != null)
                 {
                     Main.LogInfo("Trait already registered, skipping: " + DragonkinManager.TraitId);
-                    return;
                 }
-
-                ActorTrait core = NewTrait(DragonkinManager.TraitId);
-                core.base_stats["health"] = 6000f;
-                core.base_stats["damage"] = 120f;
-                core.base_stats["multiplier_damage"] = 3f;
-                core.base_stats["armor"] = 30f;
-                core.base_stats["speed"] = 4f;
-                core.base_stats["lifespan"] = 100000f;
-                core.base_stats["multiplier_lifespan"] = 1000f;
-                core.base_stats["warfare"] = 40f;
-                core.base_stats["diplomacy"] = 40f;
-                core.base_stats["stewardship"] = 40f;
-                core.base_stats["intelligence"] = 60f;
-                core.action_special_effect = DragonkinManager.Tick;
-                core.special_effect_interval = 20f;
-                AssetManager.traits.add(core);
-                Main.LogInfo("Registered trait: " + DragonkinManager.TraitId);
+                else
+                {
+                    ActorTrait core = NewTrait(DragonkinManager.TraitId);
+                    core.base_stats["health"] = 6000f;
+                    core.base_stats["damage"] = 120f;
+                    core.base_stats["multiplier_damage"] = 3f;
+                    core.base_stats["armor"] = 30f;
+                    core.base_stats["speed"] = 4f;
+                    core.base_stats["lifespan"] = 100000f;
+                    core.base_stats["multiplier_lifespan"] = 1000f;
+                    core.base_stats["warfare"] = 40f;
+                    core.base_stats["diplomacy"] = 40f;
+                    core.base_stats["stewardship"] = 40f;
+                    core.base_stats["intelligence"] = 60f;
+                    core.action_special_effect = DragonkinManager.Tick;
+                    core.special_effect_interval = 20f;
+                    AssetManager.traits.add(core);
+                    Main.LogInfo("Registered trait: " + DragonkinManager.TraitId);
+                }
             }
             catch (Exception e)
             {
@@ -174,19 +175,20 @@ namespace DivineGodMod
                 if (AssetManager.traits.get(DragonkinManager.HybridTraitId) != null)
                 {
                     Main.LogInfo("Trait already registered, skipping: " + DragonkinManager.HybridTraitId);
-                    return;
                 }
-
-                ActorTrait hybrid = NewTrait(DragonkinManager.HybridTraitId);
-                hybrid.base_stats["health"] = 3000f;
-                hybrid.base_stats["damage"] = 70f;
-                hybrid.base_stats["multiplier_damage"] = 1.5f;
-                hybrid.base_stats["armor"] = 20f;
-                hybrid.base_stats["speed"] = 2f;
-                hybrid.base_stats["scale"] = 0.2f;
-                hybrid.base_stats["intelligence"] = 25f;
-                AssetManager.traits.add(hybrid);
-                Main.LogInfo("Registered trait: " + DragonkinManager.HybridTraitId);
+                else
+                {
+                    ActorTrait hybrid = NewTrait(DragonkinManager.HybridTraitId);
+                    hybrid.base_stats["health"] = 3000f;
+                    hybrid.base_stats["damage"] = 70f;
+                    hybrid.base_stats["multiplier_damage"] = 1.5f;
+                    hybrid.base_stats["armor"] = 20f;
+                    hybrid.base_stats["speed"] = 2f;
+                    hybrid.base_stats["scale"] = 0.2f;
+                    hybrid.base_stats["intelligence"] = 25f;
+                    AssetManager.traits.add(hybrid);
+                    Main.LogInfo("Registered trait: " + DragonkinManager.HybridTraitId);
+                }
             }
             catch (Exception e)
             {
@@ -198,15 +200,16 @@ namespace DivineGodMod
                 if (AssetManager.traits.get(DragonkinManager.LineageTraitId) != null)
                 {
                     Main.LogInfo("Trait already registered, skipping: " + DragonkinManager.LineageTraitId);
-                    return;
                 }
-
-                ActorTrait lineage = NewTrait(DragonkinManager.LineageTraitId);
-                lineage.base_stats["health"] = 500f;
-                lineage.base_stats["damage"] = 10f;
-                lineage.base_stats["intelligence"] = 10f;
-                AssetManager.traits.add(lineage);
-                Main.LogInfo("Registered trait: " + DragonkinManager.LineageTraitId);
+                else
+                {
+                    ActorTrait lineage = NewTrait(DragonkinManager.LineageTraitId);
+                    lineage.base_stats["health"] = 500f;
+                    lineage.base_stats["damage"] = 10f;
+                    lineage.base_stats["intelligence"] = 10f;
+                    AssetManager.traits.add(lineage);
+                    Main.LogInfo("Registered trait: " + DragonkinManager.LineageTraitId);
+                }
             }
             catch (Exception e)
             {

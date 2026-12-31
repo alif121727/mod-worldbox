@@ -144,7 +144,9 @@ namespace DivineGodMod
 
                 try
                 {
+                    asset.has_override_sprite = true;
                     asset.get_override_sprite = DragonkinSprite;
+                    asset.has_override_avatar_frames = true;
                     asset.get_override_avatar_frames = actor => new[] { DragonkinSprite(actor) };
                     asset.animation_walk_speed = 8f;
                     asset.need_colored_sprite = false;
@@ -153,8 +155,6 @@ namespace DivineGodMod
                     asset.use_tool_items = false;
                     asset.take_items = false;
                     asset.can_edit_equipment = false;
-                    asset.has_override_avatar_frames = true;
-                    asset.has_override_sprite = true;
                     made++;
                 }
                 catch (Exception e)
@@ -192,7 +192,9 @@ namespace DivineGodMod
         {
             form.id = formId;
             form.name_locale = formId;
+            form.has_override_sprite = true;
             form.get_override_sprite = actor => sprite;
+            form.has_override_avatar_frames = true;
             form.get_override_avatar_frames = actor => new[] { sprite };
             form.animation_walk_speed = 8f;
             form.need_colored_sprite = false;
