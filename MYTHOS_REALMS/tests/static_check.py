@@ -28,8 +28,8 @@ def check_manifest():
     for key in ("name", "GUID", "author", "version", "description", "iconPath"):
         if not data.get(key):
             fail("mod.json missing " + key)
-    if data.get("version") != "3.3.0":
-        fail("mod.json version is not 3.3.0")
+    if data.get("version") != "3.4.0":
+        fail("mod.json version is not 3.4.0")
     if not (ROOT / data.get("iconPath", "")).is_file():
         fail("mod.json iconPath does not exist")
 
@@ -61,8 +61,8 @@ def check_entry_points(sources):
 def check_deities(sources):
     data = sources[ROOT / "Code" / "Divine" / "DivineData.cs"]
     ids = re.findall(r'new DeityDef\(\s*\n\s*"([^"]+)"', data)
-    if len(ids) != 75:
-        fail("expected 75 deities, found %d" % len(ids))
+    if len(ids) != 85:
+        fail("expected 85 deities, found %d" % len(ids))
     if len(set(ids)) != len(ids):
         fail("duplicate deity ids found")
     icons = ROOT / "GameResources" / "icons"

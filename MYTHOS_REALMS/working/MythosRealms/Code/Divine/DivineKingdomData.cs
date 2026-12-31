@@ -12,6 +12,16 @@ namespace DivineGodMod
         public string CapitalDeityId;
         public string[] DeityIds;
 
+        public string SuzerainKingdomId
+        {
+            get { return KingdomId.StartsWith("kingdom_dragonkin", StringComparison.Ordinal) ? "kingdom_olympus" : null; }
+        }
+
+        public bool IsDragonkinVassal
+        {
+            get { return KingdomId.StartsWith("kingdom_dragonkin", StringComparison.Ordinal); }
+        }
+
         public KingdomDef(string kingdomId, string displayName, string mythos, string alignment, string capitalDeityId, string[] deityIds)
         {
             KingdomId = kingdomId;
@@ -95,7 +105,21 @@ namespace DivineGodMod
             new KingdomDef("kingdom_heresy", "Horus Heresy", "Warhammer 40k", "evil", "horus_lupercal_warhammer40k",
                 new[] { "horus_lupercal_warhammer40k" }),
             new KingdomDef("kingdom_tiamat", "Tiamat's Domain", "Mesopotamian", "evil", "tiamat_mesopotamian",
-                new[] { "tiamat_mesopotamian" })
+                new[] { "tiamat_mesopotamian" }),
+            new KingdomDef("kingdom_african_evil", "Nkai's Storm", "African", "evil", "nkai_african",
+                new[] { "nkai_african" }),
+            new KingdomDef("kingdom_dragonkin_god", "Dragonkin Divine Empire", "Dragonkin", "neutral", "dragon_god",
+                new string[0]),
+            new KingdomDef("kingdom_dragonkin_king", "Dragonkin Kingdom", "Dragonkin", "neutral", "dragon_king",
+                new string[0]),
+            new KingdomDef("kingdom_dragonkin_war", "Dragonkin Warband", "Dragonkin", "neutral", "dragon_superior",
+                new string[0]),
+            new KingdomDef("kingdom_dragonkin_sanctuary", "Dragonkin Sanctuary", "Dragonkin", "neutral", "dragon_elder",
+                new string[0]),
+            new KingdomDef("kingdom_dragonkin_settlement", "Dragonkin Settlement", "Dragonkin", "neutral", "dragon_adult",
+                new string[0]),
+            new KingdomDef("kingdom_dragonkin_village", "Half-Dragon Village", "Dragonkin", "neutral", "half_dragon",
+                new string[0])
         };
 
         private static Dictionary<string, KingdomDef> _byId;
@@ -181,6 +205,7 @@ namespace DivineGodMod
             if (target == "evil|persian") return "kingdom_druj";
             if (target == "good|warhammer 40k") return "kingdom_imperium";
             if (target == "evil|warhammer 40k") return "kingdom_heresy";
+            if (target == "evil|african") return "kingdom_african_evil";
             return "";
         }
     }

@@ -26,7 +26,20 @@ namespace DivineGodMod
             "sakuga_heavens_gate",
             "sakuga_starfall",
             "sakuga_zero_moment",
-            "sakuga_last_light"
+            "sakuga_last_light",
+            "sakuga_primordial_erasure",
+            "sakuga_primordial_lance",
+            "sakuga_primordial_genesis_wave",
+            "sakuga_primordial_moonfall",
+            "sakuga_primordial_judgement",
+            "sakuga_primordial_spectrum",
+            "sakuga_primordial_supernova",
+            "sakuga_primordial_stillness",
+            "sakuga_primordial_crushing_heaven",
+            "sakuga_primordial_chains",
+            "sakuga_primordial_black_sun",
+            "sakuga_primordial_legion",
+            "sakuga_primordial_worldbreaker"
         };
 
         public static void Apply(Actor actor, DeityDef deity)
@@ -58,7 +71,7 @@ namespace DivineGodMod
             try
             {
                 _available = AssetManager.traits != null
-                    && AssetManager.traits.get("sakuga_tier_god") != null
+                    && AssetManager.traits.get("sakuga_tier_primordial") != null
                     && AssetManager.traits.get("sakuga_school_iron_fist") != null;
                 if (_available)
                 {
@@ -97,9 +110,9 @@ namespace DivineGodMod
         private static string TierTrait(DeityDef deity)
         {
             // Divine ranks stay visible in the tooltip and stats, but every
-            // deity enters Combat Gods at its top tier so the complete God
-            // ability and Divine Arts set is available.
-            return "sakuga_tier_god";
+            // deity enters Combat Gods as a Primordial: the tier above God,
+            // with its full Divine Arts and Primordial powers.
+            return "sakuga_tier_primordial";
         }
 
         private static string SchoolTrait(DeityDef deity)

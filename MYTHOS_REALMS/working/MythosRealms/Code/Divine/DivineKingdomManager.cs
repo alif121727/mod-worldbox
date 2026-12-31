@@ -131,8 +131,17 @@ namespace DivineGodMod
                     Kingdom b = active[j];
                     string alignmentA = AlignmentOf(a);
                     string alignmentB = AlignmentOf(b);
-                    if (alignmentA == null || alignmentB == null || alignmentA == alignmentB)
+                    if (alignmentA == null || alignmentB == null || alignmentA == alignmentB
+                        || alignmentA == "neutral" || alignmentB == "neutral")
                     {
+                        continue;
+                    }
+                    string idA = KingdomIdOf(a);
+                    string idB = KingdomIdOf(b);
+                    if ((idA == "kingdom_olympus" && idB != null && idB.StartsWith("kingdom_dragonkin", StringComparison.Ordinal))
+                        || (idB == "kingdom_olympus" && idA != null && idA.StartsWith("kingdom_dragonkin", StringComparison.Ordinal)))
+                    {
+                        DragonkinSuzerain.ApplyAlliance(idA == "kingdom_olympus" ? idB : idA);
                         continue;
                     }
 
@@ -153,6 +162,12 @@ namespace DivineGodMod
         {
             Kingdom kingdom;
             return ActiveKingdoms.TryGetValue(kingdomId, out kingdom) && kingdom != null && kingdom.isAlive();
+        }
+
+        public static Kingdom GetActiveKingdom(string kingdomId)
+        {
+            Kingdom kingdom;
+            return ActiveKingdoms.TryGetValue(kingdomId, out kingdom) ? kingdom : null;
         }
 
         private static Kingdom CreateKingdom(KingdomDef definition, WorldTile origin)
@@ -222,6 +237,10 @@ namespace DivineGodMod
             }
 
             ActiveKingdoms[definition.KingdomId] = kingdom;
+            if (definition.KingdomId == "kingdom_olympus")
+            {
+                DragonkinSuzerain.OnOlympusFounded();
+            }
             Main.LogInfo("Founded kingdom: " + definition.DisplayName + " (" + definition.Alignment + ")");
             return kingdom;
         }
@@ -338,6 +357,15 @@ namespace DivineGodMod
 
             _hostilityFallbackLogged = true;
             Main.LogWarning("Could not enforce hostility via API; manual War GodPower available");
+        }
+
+        private static string KingdomIdOf(Kingdom kingdom)
+        {
+            foreach (KeyValuePair<string, Kingdom> pair in ActiveKingdoms)
+            {
+                if (pair.Value == kingdom) return pair.Key;
+            }
+            return null;
         }
 
         private static string AlignmentOf(Kingdom kingdom)

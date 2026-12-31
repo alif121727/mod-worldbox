@@ -97,6 +97,15 @@ namespace DivineGodMod
 
             try
             {
+                GodHierarchyManager.OnSummon(actor, deity);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Divine hierarchy setup skipped for " + deityId + ": " + e.Message);
+            }
+
+            try
+            {
                 DivineKingdomManager.JoinKingdom(actor, deity);
             }
             catch (Exception e)
@@ -118,6 +127,10 @@ namespace DivineGodMod
             if (deity.DeityId == DivineData.TiamatId)
             {
                 TiamatManager.Register(actor);
+            }
+            if (deity.DeityId == "zeus_olympian")
+            {
+                DragonkinSuzerain.OnZeusSummoned();
             }
 
             try

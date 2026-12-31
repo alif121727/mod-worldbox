@@ -33,6 +33,8 @@ namespace DivineGodMod
             try
             {
                 DragonkinManager.Initialize();
+                DragonkinManager.SetNeutralDiplomacy();
+                DragonkinTraits.Register();
             }
             catch (Exception e)
             {
@@ -55,6 +57,15 @@ namespace DivineGodMod
             catch (Exception e)
             {
                 LogError("Power registration failed: " + e.Message);
+            }
+
+            try
+            {
+                DragonkinPowers.Register();
+            }
+            catch (Exception e)
+            {
+                LogError("Dragonkin power registration failed: " + e.Message);
             }
 
             RegisterButtons();
@@ -137,6 +148,25 @@ namespace DivineGodMod
 
             try
             {
+                PowersTab goodTab = DivineTabs.GetTab("good_default");
+                if (goodTab != null)
+                {
+                    PowerButton judgment = PowerButtonCreator.CreateGodPowerButton(
+                        "zeus_divine_judgment", fallbackIcon, goodTab.transform);
+                    if (judgment != null)
+                    {
+                        goodTab.AddPowerButton("Father of Gods", judgment);
+                        Main.LogInfo("Button attached: zeus_divine_judgment");
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Zeus judgment button failed: " + e.Message);
+            }
+
+            try
+            {
                 PowersTab otherTab = PowerButtonCreator.GetTab(PowerTabNames.Other);
                 if (otherTab != null)
                 {
@@ -152,6 +182,15 @@ namespace DivineGodMod
             catch (Exception e)
             {
                 Main.LogWarning("Failed to attach Holy War button: " + e.Message);
+            }
+
+            try
+            {
+                DragonkinPowers.AttachButtons(fallbackIcon);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Dragonkin button attachment failed: " + e.Message);
             }
 
             DivineTabs.UpdateLayouts();

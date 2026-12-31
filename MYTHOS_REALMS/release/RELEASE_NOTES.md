@@ -1,70 +1,32 @@
-# Mythos Realms 3.3.0 — Divine effects and full Combat Gods power
+# Mythos Realms 3.4.0
 
-Released 2027-01-01.
+This release was prepared by an AI agent (OpenHands) on behalf of the repository owner.
 
-## Release
+## Highlights
 
-https://github.com/alif121727/mod-worldbox/releases/tag/v3.3.0
-
-## Contents
-
-- `MythosRealms-3.3.0.zip` contains **two mod folders**:
-  - `MythosRealms/` — deities, divine identities, alignment tabs, kingdoms, and Fantasy Realms.
-  - `CombatGods/` — bundled Combat Gods 1.0.7, used for deity combat.
-- SHA-256: `f4555100fa2020241aa6927e14f701a548a0781034542d2023383bd38b5b1879`
+- **85 deities**: 46 Good + 39 Evil. The former neutral tab is gone; every deity now belongs to Good or Evil.
+- **Seven-rank divine hierarchy**: Father of Gods, Primordial, Pantheon Sovereign, Major God, Strong God, Lesser God, Demigod.
+- **Zeus, Father of Gods**: the only `father_of_gods`, with +35,000 health, +450 damage, +12.0 damage multiplier, rank aura, immunity, judgment, chain lightning, and a five-minute revival guard.
+- **Dragonkin tab**: 6 ranks x 10 elements = 60 summon powers, plus Shapeshift and Dragonkin Breeding.
+- **Dragonkin vassals of Olympus**: Dragonkin kingdoms register a pending vassal link and ally with Olympus when Zeus is summoned.
+- **Unique Dragonkin appearance**: procedural rank silhouettes, ten elemental aura/breath palettes, and summon/attack/death effects.
+- **Primordial Combat Gods**: every deity receives the Primordial tier and all Divine Arts/Primordial powers; World's End is suppressed for `divine_core` actors.
 
 ## Install
 
-Extract into `WorldBox/Mods` so both final paths exist:
+Extract `MythosRealms-3.4.0.zip` into `WorldBox/Mods` so both folders exist:
 
 ```text
 WorldBox/Mods/MythosRealms/mod.json
 WorldBox/Mods/CombatGods/mod.json
 ```
 
-Then clear:
+Delete `worldbox_Data/StreamingAssets/mods/NML/CompiledMods` after replacing the files.
 
-```text
-WorldBox/worldbox_Data/StreamingAssets/mods/NML/CompiledMods
-```
+## Verification
 
-## New divine visual layer
+- Static checks: 131 C# files, 85 deities, 6,018 assets, 0 errors, 0 warnings.
+- Archive: 7,119 entries, 8,021,603 bytes.
+- SHA-256: `ebcdd1823a082235e475217fcf5b7c3a986641da5b2f7f2b32b055a54f1977a4`.
 
-`DivineVisuals` draws generated pixel effects without adding new game files:
-
-- A rotating summon **sigil** under the deity.
-- Expanding **rings**, vertical **light pillars**, star bursts, slashes, and orbiting motes.
-- Good summoning is gold and white; evil summoning is crimson and violet; neutral summoning is teal and silver.
-- Every deity gets a stable extra hue from its id, so Zeus, Odin, Anubis, and Cthulhu do not share one flat color.
-- A visible **divine death burst** with a light pillar and colored remains when a deity dies.
-- New **wrath** and **duel** bursts, plus small colored sparks on divine attacks.
-
-## Combat strength
-
-Every deity now enters Combat Gods at **Combat God** tier. In addition to its school, every deity explicitly receives:
-
-- **Divine Arts:** Genesis Fist, Judgment Rain, Heaven's Hand, Avatar Ascendant, Primordial Roar, Eclipse, World Tree Pillar, Heaven's Gate.
-- **God abilities:** Starfall, Zero Moment, Last Light.
-
-Combat Gods remains the source of the large skill choreography and anime effects; the new layer wraps around it with a clear arrival and death.
-
-## Retained
-
-- Good, Evil, and Neutral tabs; 18 ambiguous deities in Neutral.
-- Five rank groups per tab.
-- Summon tooltips with rank, alignment, effects, and stats.
-- Sun Wukong uses a scaled human species.
-- Tiamat remains a dragon on water and land.
-- Fantasy Realms civilizations, guilds, heroes, castles, dungeons, and the Temple Order.
-
-## Verification performed
-
-- Static check: 120 C# files, 75 deities, 6,008 assets, 0 errors, 0 warnings.
-- Combat Gods trait ids used by the bridge checked against the bundled 1.0.7 source.
-- Archive: 7,098 entries with both `MythosRealms/` and `CombatGods/` roots.
-- `DivineVisuals` is isolated with try/catch around every effect entry point.
-
-## Not verified here
-
-- WorldBox 0.51.2 assemblies are not present in this workspace, so the visual layer has not been compiled or viewed in game.
-- In-game sprite sorting, effect scale, tab layout, Combat Gods load order, save/load, and performance still need a game-machine test.
+Runtime compilation in WorldBox 0.51.2 is still required; the repository does not contain the game assemblies.

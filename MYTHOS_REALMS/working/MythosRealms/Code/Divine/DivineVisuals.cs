@@ -13,6 +13,7 @@ namespace DivineGodMod
     public static class DivineVisuals
     {
         private const int MaxParticles = 360;
+        private const string PrimordialTraitId = "sakuga_tier_primordial";
         private static readonly List<Particle> Live = new List<Particle>();
         private static readonly List<Particle> Free = new List<Particle>();
         private static Transform _root;
@@ -155,6 +156,11 @@ namespace DivineGodMod
                         p.Vel = new Vector2(UnityEngine.Random.Range(-0.8f, 0.8f), UnityEngine.Random.Range(-0.8f, 0.8f));
                         p.Color(accent, new Color(primary.r, primary.g, primary.b, 0f));
                     }
+                }
+
+                if (IsPrimordial(actor))
+                {
+                    PrimordialArrival(center, rank);
                 }
             }
             catch (Exception e)
@@ -311,10 +317,139 @@ namespace DivineGodMod
                         p.Color(accent, new Color(0.1f, 0f, 0.05f, 0f));
                     }
                 }
+
+                if (IsPrimordial(actor))
+                {
+                    PrimordialDeath(at);
+                }
             }
             catch (Exception e)
             {
                 Main.LogWarning("Death visuals skipped: " + e.Message);
+            }
+        }
+
+        private static bool IsPrimordial(Actor actor)
+        {
+            try
+            {
+                return actor != null && actor.hasTrait(PrimordialTraitId);
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>The full prismatic arrival: seven rings, a void sigil, and a crown of stars.</summary>
+        private static void PrimordialArrival(Vector2 at, int rank)
+        {
+            for (int i = 0; i < 7; i++)
+            {
+                Color prism = Color.HSVToRGB(i / 7f, 0.75f, 1f);
+                float size = 2.0f + i * 0.55f + rank * 0.08f;
+                SpawnRing(at, prism, size, size * 1.8f, 1.8f + i * 0.08f, i * 0.12f, -0.065f, "EffectsBack");
+            }
+            SpawnSigil(at, Color.white, 4.2f, 2.0f, -0.06f);
+            for (int i = 0; i < 5; i++)
+            {
+                float offset = (i - 2) * 0.55f;
+                SpawnBeam(at + new Vector2(offset, 0f), Color.HSVToRGB((0.12f + i * 0.17f) % 1f, 0.75f, 1f), 1.5f, 2.0f, i * 0.15f);
+            }
+            for (int i = 0; i < 28; i++)
+            {
+                float angle = 360f * i / 28f;
+                Vector2 dir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
+                Particle p = Spawn(_star, at + dir * UnityEngine.Random.Range(0.6f, 2.0f), UnityEngine.Random.Range(0.5f, 1.0f), 1.8f, "EffectsTop");
+                if (p == null)
+                {
+                    continue;
+                }
+                p.Vel = dir * UnityEngine.Random.Range(1.2f, 2.8f);
+                p.VZ = UnityEngine.Random.Range(0.4f, 1.6f);
+                p.Gravity = -0.2f;
+                p.Spin = UnityEngine.Random.Range(-220f, 220f);
+                p.Color(Color.HSVToRGB((i / 28f), 0.65f, 1f), new Color(0.7f, 0.3f, 1f, 0f));
+            }
+        }
+
+        private static void PrimordialDeath(Vector2 at)
+        {
+            for (int i = 0; i < 9; i++)
+            {
+                Color prism = Color.HSVToRGB(i / 9f, 0.8f, 1f);
+                float size = 2.2f + i * 0.65f;
+                SpawnRing(at, prism, size, size * 2.0f, 2.0f, i * 0.10f, -0.065f, "EffectsBack");
+            }
+            for (int i = 0; i < 7; i++)
+            {
+                float offset = (i - 3) * 0.5f;
+                SpawnBeam(at + new Vector2(offset, 0f), Color.HSVToRGB(i / 7f, 0.7f, 1f), 2.0f, 2.4f, i * 0.08f);
+            }
+            for (int i = 0; i < 22; i++)
+            {
+                float angle = 360f * i / 22f;
+                Vector2 dir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
+                Particle p = Spawn(_star, at + dir * UnityEngine.Random.Range(0.5f, 2.4f), UnityEngine.Random.Range(0.4f, 1.0f), 2.0f, "EffectsTop");
+                if (p == null)
+                {
+                    continue;
+                }
+                p.Vel = dir * UnityEngine.Random.Range(1.8f, 4.0f);
+                p.VZ = UnityEngine.Random.Range(0.8f, 2.8f);
+                p.Gravity = 0.8f;
+                p.Spin = UnityEngine.Random.Range(-260f, 260f);
+                p.Color(Color.HSVToRGB(i / 22f, 0.7f, 1f), new Color(0.2f, 0f, 0.3f, 0f));
+            }
+        }
+
+        public static void DragonkinSummon(Vector2 at, Color aura, Color breath, int stars)
+        {
+            EnsureArt();
+            SpawnRing(at, aura, 2.2f, 0.9f, 1.2f, 0f, -0.055f, "EffectsBack");
+            SpawnRing(at, breath, 1.4f, 0.35f, 0.9f, 0.12f, -0.05f, "EffectsTop");
+            SpawnBeam(at, aura, 1.2f + stars * 0.12f, 1.3f, 0.2f);
+            for (int i = 0; i < 14 + stars * 3; i++)
+            {
+                float angle = 360f * i / (14f + stars * 3f);
+                Vector2 dir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
+                Particle p = Spawn(_mote, at + dir * UnityEngine.Random.Range(0.2f, 1.3f), 0.7f, 1.2f, "EffectsTop");
+                if (p == null) continue;
+                p.Vel = dir * UnityEngine.Random.Range(0.8f, 2.2f);
+                p.VZ = UnityEngine.Random.Range(0.4f, 1.5f);
+                p.Gravity = 1.2f;
+                p.Color(breath, aura, new Color(aura.r, aura.g, aura.b, 0f));
+            }
+        }
+
+        public static void DragonkinHit(Vector2 at, Color breath)
+        {
+            EnsureArt();
+            SpawnRing(at, breath, 0.9f, 0.15f, 0.45f, 0f, -0.035f, "EffectsTop");
+            for (int i = 0; i < 4; i++)
+            {
+                Particle p = Spawn(_star, at + new Vector2(UnityEngine.Random.Range(-0.3f, 0.3f), UnityEngine.Random.Range(-0.3f, 0.3f)), 0.45f, 0.45f, "EffectsTop");
+                if (p == null) continue;
+                p.Vel = new Vector2(UnityEngine.Random.Range(-1.2f, 1.2f), UnityEngine.Random.Range(-0.2f, 1.2f));
+                p.Color(Color.white, breath);
+            }
+        }
+
+        public static void DragonkinDeath(Vector2 at, Color aura, Color breath, int stars)
+        {
+            EnsureArt();
+            SpawnRing(at, aura, 2.0f + stars * 0.2f, 0.3f, 1.2f, 0f, -0.055f, "EffectsBack");
+            SpawnBeam(at, breath, 1.4f + stars * 0.1f, 1.5f, 0.1f);
+            for (int i = 0; i < 18; i++)
+            {
+                float angle = UnityEngine.Random.Range(0f, 360f);
+                Vector2 dir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
+                Particle p = Spawn(_mote, at + new Vector2(UnityEngine.Random.Range(-0.5f, 0.5f), UnityEngine.Random.Range(-0.5f, 0.5f)), 0.7f, 1.3f, "EffectsTop");
+                if (p == null) continue;
+                p.Vel = dir * UnityEngine.Random.Range(0.8f, 2.8f);
+                p.VZ = UnityEngine.Random.Range(0.4f, 2.2f);
+                p.Gravity = 1.5f;
+                p.Color(breath, aura, new Color(0.1f, 0f, 0.1f, 0f));
             }
         }
 
@@ -776,11 +911,26 @@ namespace DivineGodMod
         {
             try
             {
-                if (__instance == null || !__instance.isAlive() || !__instance.hasTrait(DivineData.CoreTraitId))
+                if (__instance == null || !__instance.isAlive())
+                {
+                    return;
+                }
+                if (__instance.hasTrait("dragonkin_race"))
+                {
+                    string rankId = DragonkinVisual.RankOf(__instance);
+                    string elementId = DragonkinVisual.ElementOf(__instance);
+                    DragonkinVisual.ApplyDeathVisual(__instance, rankId, elementId);
+                    return;
+                }
+                if (!__instance.hasTrait(DivineData.CoreTraitId))
                 {
                     return;
                 }
                 DeityDef deity = DivineData.FindForActor(__instance);
+                if (deity != null && deity.DeityId == "zeus_olympian")
+                {
+                    ZeusFatherOfGods.OnDeath(__instance);
+                }
                 DivineVisuals.Death(__instance, deity);
             }
             catch (Exception e)

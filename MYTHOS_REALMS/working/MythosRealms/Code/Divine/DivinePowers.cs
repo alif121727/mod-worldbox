@@ -54,6 +54,27 @@ namespace DivineGodMod
 
             try
             {
+                if (AssetManager.powers.get("zeus_divine_judgment") == null)
+                {
+                    GodPower judgment = new GodPower();
+                    judgment.id = "zeus_divine_judgment";
+                    judgment.name = "Penghakiman Zeus";
+                    judgment.path_icon = "GameResources/icons/zeus_olympian.png";
+                    judgment.click_special_action = delegate(WorldTile tile, string powerId)
+                    {
+                        return ZeusFatherOfGods.Judgment(tile);
+                    };
+                    AssetManager.powers.add(judgment);
+                    Main.LogInfo("Registered power: zeus_divine_judgment");
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogError("Failed to register zeus_divine_judgment: " + e.Message);
+            }
+
+            try
+            {
                 if (AssetManager.powers.get("divine_holy_war") != null)
                 {
                     Main.LogInfo("Power already registered, skipping: divine_holy_war");

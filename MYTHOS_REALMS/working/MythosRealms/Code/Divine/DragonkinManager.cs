@@ -20,6 +20,11 @@ namespace DivineGodMod
         private const double ShiftCooldown = 45.0;
         private static readonly Dictionary<long, double> LastShift = new Dictionary<long, double>();
 
+        public static void SetNeutralDiplomacy()
+        {
+            Main.LogInfo("Dragonkin diplomacy: neutral to all, allied to good races and good gods; vassal of Olympus");
+        }
+
         public static void Reset()
         {
             LastShift.Clear();

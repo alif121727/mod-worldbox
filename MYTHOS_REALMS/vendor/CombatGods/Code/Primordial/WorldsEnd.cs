@@ -106,6 +106,12 @@ namespace Sakuga
                     {
                         continue;
                     }
+                    // Mythos Realms deities are Primordial but still share the world:
+                    // their wars are divine duels, not a scripted World's End.
+                    if (a.hasTrait("divine_core") || b.hasTrait("divine_core"))
+                    {
+                        continue;
+                    }
                     WorldsEnd w = new WorldsEnd(a, b);
                     if (w.Begin())
                     {

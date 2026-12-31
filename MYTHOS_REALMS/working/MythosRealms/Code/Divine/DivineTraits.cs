@@ -34,6 +34,8 @@ namespace DivineGodMod
                 }
             }
 
+            RegisterRankTraits();
+            RegisterZeusTraits();
             RegisterDragonkinTraits();
             RegisterTiamatForms();
             RegisterVisualForms();
@@ -96,6 +98,43 @@ namespace DivineGodMod
             }
 
             return trait;
+        }
+
+        private static void RegisterRankTraits()
+        {
+            for (int i = 0; i < GodRanks.All.Count; i++)
+            {
+                GodRankDef rank = GodRanks.All[i];
+                try
+                {
+                    if (AssetManager.traits.get(rank.TraitId) != null)
+                    {
+                        Main.LogInfo("Trait already registered, skipping: " + rank.TraitId);
+                        continue;
+                    }
+                    ActorTrait trait = NewTrait(rank.TraitId);
+                    trait.base_stats["health"] = rank.Health;
+                    trait.base_stats["damage"] = rank.Damage;
+                    trait.base_stats["multiplier_damage"] = rank.DamageMult;
+                    trait.base_stats["armor"] = rank.Tier * 3f;
+                    trait.can_be_given = false;
+                    AssetManager.traits.add(trait);
+                    Main.LogInfo("Registered trait: " + rank.TraitId);
+                }
+                catch (Exception e)
+                {
+                    Main.LogError("Failed to register rank trait " + rank.Id + ": " + e.Message);
+                }
+            }
+            AddSimpleTrait("divine_king_aura", 1000f, 10f, 15f, 0f, 0f, null);
+        }
+
+        private static void RegisterZeusTraits()
+        {
+            AddSimpleTrait("divine_zeus_immunity", 1000f, 0f, 20f, 0f, 0f, null);
+            AddSimpleTrait("divine_zeus_revive", 0f, 0f, 0f, 0f, 0f, null);
+            AddSimpleTrait("divine_zeus_blessing", 2000f, 20f, 10f, 1f, 0f, null);
+            AddSimpleTrait("divine_zeus_vengeance", 1000f, 50f, 5f, 1f, 0f, null);
         }
 
         private static void RegisterDragonkinTraits()

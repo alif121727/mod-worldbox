@@ -22,6 +22,10 @@ namespace DivineGodMod
                 Actor victim = target.a;
                 WorldTile center = target.current_tile != null ? target.current_tile : tile;
                 try { DivineVisuals.Combat(deity, center, victim); } catch (Exception) { }
+                if (deity.DeityId == "zeus_olympian")
+                {
+                    ZeusFatherOfGods.OnAttack(attacker, victim);
+                }
 
                 switch (deity.AttackEffect)
                 {

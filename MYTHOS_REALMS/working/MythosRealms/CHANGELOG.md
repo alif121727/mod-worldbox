@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.4.0 — 2026-12-31
+
+- Added seven-rank divine hierarchy (`father_of_gods`, `primordial`, `sovereign`, `major`, `strong`, `lesser`, `demigod`) with rank traits and rank-grouped Good/Evil tabs.
+- Zeus is the sole Father of Gods, with rank baseline, immunity, judgment power, chain lightning, and a five-minute revival guard.
+- Reclassified all former neutral deities into Good or Evil: 46 Good + 39 Evil = 85 deities.
+- Added ten evil deities: Kali, Ahriman, Lilith, Pazuzu, Nkai, Morgoth, Nurgle, Slaanesh, the Great Horned Rat, and Palpatine.
+- Removed the Neutral tab. Replaced it with a Dragonkin tab containing 6 ranks x 10 elements = 60 summon powers plus Shapeshift and Breeding.
+- Added `DragonkinVisual` procedural icons, elemental aura/breath colours, summon/attack/death effects, and Dragonkin death Harmony handling.
+- Dragonkin kingdoms are vassals of Olympus and register pending alliances until Zeus is summoned.
+- All deities enter Combat Gods as Primordials with all Divine Arts and Primordial powers; World's End is suppressed for `divine_core` actors.
+
 ## 3.3.0 — Divine effects and full Combat Gods power
 
 - Added `DivineVisuals`: generated pixel sprites for summon sigils, rings, vertical light pillars, stars, slashes, and orbiting motes.
