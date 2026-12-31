@@ -1,8 +1,8 @@
 {
   "name": "Divine God Mod",
   "author": "OpenHand",
-  "version": "2.5.0",
-  "description": "Summon 75 deities from world mythologies and fiction. Each deity is a living WorldBox unit with divine traits, unique summon icons, god-level stats, devastating visual combat effects, a body form (species) matched to its mythos, and a gender matched to its mythological portrayal. Every deity joins a mythos kingdom such as Olympus, Asgard, or Jotunheim; good and evil kingdoms automatically go to war. Tiamat transforms between dragon, human, and other forms based on her location, and can found her own kingdom.",
-  "GUID": "divine_god_mod_v25_openhand_20261231",
+  "version": "2.6.0",
+  "description": "Summon 75 deities from world mythologies and fiction. Good gods protect the world; evil gods threaten it. Each deity has divine traits, unique icons, god-level stats, visual combat effects, mythos-matched species and gender, and joins a mythos kingdom. Good and evil kingdoms are hostile.",
+  "GUID": "divine_god_mod_v26_openhand_20261231",
   "RepoUrl": ""
 }

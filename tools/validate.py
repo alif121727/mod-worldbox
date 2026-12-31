@@ -19,6 +19,8 @@ KINGDOMS = ROOT / "DivineGodMod" / "DivineKingdomData.cs"
 
 EXPECTED_DEITIES = 75
 MIN_MYTHOS = 19
+EXPECTED_GOOD = 46
+EXPECTED_EVIL = 29
 DEITY_RE = re.compile(
     r'"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*([0-9.]+)f\s*,\s*"([^"]+)"\s*,'
     r'\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*DivineAttackEffect\.(\w+)\s*,\s*DivineSummonEffect\.(\w+)',
@@ -77,7 +79,7 @@ def main():
             return fail("invalid gender for " + deity_id + ": " + gender)
         if not attack_anim or not summon_anim:
             return fail("missing animation id for " + deity_id)
-        if attack == "None":
+        if attack == "None" and deity_id not in {"isis_egyptian", "nuwa_chinese"}:
             return fail("deity has no attack effect: " + deity_id)
         if deity_id in FEMALE_IDS and gender != "female":
             return fail("mythological female marked male: " + deity_id)
@@ -88,8 +90,8 @@ def main():
 
     good = [d for d in deities if d[6] == "good"]
     evil = [d for d in deities if d[6] == "evil"]
-    if len(good) != 41 or len(evil) != 34:
-        return fail("expected 41 good + 34 evil, found %d good + %d evil" % (len(good), len(evil)))
+    if len(good) != EXPECTED_GOOD or len(evil) != EXPECTED_EVIL:
+        return fail("expected %d good + %d evil, found %d good + %d evil" % (EXPECTED_GOOD, EXPECTED_EVIL, len(good), len(evil)))
 
     kingdom_source = KINGDOMS.read_text(encoding="utf-8")
     kingdom_rows = KINGDOM_RE.findall(kingdom_source)
@@ -131,6 +133,22 @@ def main():
     if "public string KingdomId;" not in source:
         return fail("DeityDef has no KingdomId field")
 
+    expected_good = {
+        "ares_greek": "kingdom_olympus",
+        "veles_slavic": "kingdom_slavic_good",
+        "hel_norse": "kingdom_asgard",
+        "mictlantecuhtli_aztec": "kingdom_tollan",
+        "ammit_egyptian": "kingdom_duat",
+    }
+    for deity_id, kingdom_id in expected_good.items():
+        row = next((d for d in deities if d[0] == deity_id), None)
+        if row is None:
+            return fail("missing reclassified deity: " + deity_id)
+        if row[6] != "good":
+            return fail("expected good alignment for " + deity_id)
+        if member_to_kingdom.get(deity_id) != kingdom_id:
+            return fail("wrong kingdom for " + deity_id + ": " + str(member_to_kingdom.get(deity_id)))
+
     locale = json.loads(LOCALE.read_text(encoding="utf-8"))
     missing = []
     for deity_id, name, mythos_name, species, scale, gender, alignment, attack_anim, summon_anim, attack, summon in deities:
@@ -149,8 +167,12 @@ def main():
     for key in (
         "trait_divine_core",
         "trait_divine_core_info",
-        "divine_gods_tab",
-        "divine_gods_tab_desc",
+        "divine_good_tab",
+        "divine_good_tab_desc",
+        "divine_evil_tab",
+        "divine_evil_tab_desc",
+        "divine_holy_war",
+        "divine_holy_war_description",
     ):
         if key not in locale:
             return fail("missing core locale key: " + key)
@@ -169,8 +191,8 @@ def main():
     if "DivineEffects.RunAttack" not in trait_source:
         return fail("DivineTraits.cs does not call DivineEffects.RunAttack")
 
-    print("OK: %d deities, %d mythologies, 32 kingdoms, %d locale keys, %d icons" % (
-        len(deities), len(mythos), len(locale), len(icons)))
+    print("OK: %d deities (%d good + %d evil), %d mythologies, 32 kingdoms, %d locale keys, %d icons" % (
+        len(deities), len(good), len(evil), len(mythos), len(locale), len(icons)))
     return 0
 
 

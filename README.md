@@ -1,9 +1,9 @@
 # mod-worldbox — Divine God Mod
 
-**Download:** [DivineGodMod-2.5.0.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.5.0/DivineGodMod-2.5.0.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.5.0)
+**Download:** [DivineGodMod-2.6.0.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.6.0/DivineGodMod-2.6.0.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.6.0)
 
 Mod **NeoModLoader (NML)** untuk WorldBox yang menambahkan **75 dewa** dari
-mitologi dunia dan fiksi: **55 dewa baik/netral** dan **20 dewa jahat** yang
+mitologi dunia dan fiksi: **46 dewa baik** dan **29 dewa jahat** yang
 dipasangkan per tingkat kekuatan.
 
 Setiap dewa adalah unit WorldBox biasa. Ia bergerak, bertarung, bereproduksi,
@@ -14,8 +14,8 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
 - Bahasa: C#
 - Entry point: `NeoModLoader.api.BasicMod<Main>`
 - Nama folder mod: `DivineGodMod`
-- Versi: `2.5.0`
-- GUID: `divine_god_mod_v25_openhand_20261231`
+- Versi: `2.6.0`
+- GUID: `divine_god_mod_v26_openhand_20261231`
 
 ## Fitur
 
@@ -25,16 +25,19 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
   Celtic, Persian.
 - **1 `divine_core` + 75 trait dewa** dengan stat unik.
 - **75 GodPower summon** dengan id seragam `summon_<deity_id>`, ditambah **1 GodPower `divine_holy_war`** sebagai fallback perang manual.
-- **Tab terpisah per alignment dan mythos**: tab datar "Baik: <Mythos>" dan
-  "Jahat: <Mythos>" (sekitar 35 tab). Jika pembuatan tab gagal, semua tombol
-  jatuh ke satu tab **Divine Gods**, lalu ke **Other Powers** tanpa ada yang
-  hilang.
+- **Opsi C: 2 tab utama** `Dewa Baik` dan `Dewa Jahat`. Di dalam setiap tab,
+  dewa diurutkan per mythos dan dipisahkan label visual `— Greek —`,
+  `— Norse —`, dan seterusnya. Jika layout grup tidak tersedia, fallback ke
+  tab datar per (alignment, mythos), lalu satu tab **Divine Gods**, lalu
+  **Other Powers** tanpa ada tombol yang hilang.
 - **Ikon unik per dewa** di `GameResources/icons/`; jika gagal dimuat, dibuat
   ikon prosedural dari hash nama dewa.
-- **Bentuk tubuh sesuai mythos**: spesies vanilla (`human`, `elf`, `dwarf`,
-  `orc`, `demon`, `dragon`, `snake`) atau human dengan `Scale` besar, ditambah
-  trait penanda bentuk untuk dewa raksasa/naga.
-- **Gender sesuai mythos**: dewa perempuan muncul sebagai `female` melalui
+- **Bentuk tubuh sesuai mythos**: Thor = `dwarf`, Loki/Freya/Artemis/Eris =
+  `elf`, Sun Wukong = `monkey`, Khorne/Angra Mainyu/Surtr/Ravana/Demon Bull
+  King/Chernobog/Shuten-douji = `demon`, Tiamat = `dragon` skala 2.5, dan
+  dewa raksasa memakai `human` dengan `Scale` 1.2–3.0. Fallback ke `human`
+  dengan skala yang sama bila spesies tidak tersedia.
+- **Gender sesuai mythos**: 14 dewi perempuan muncul sebagai `female` melalui
   `ActorData.sex`; dewa laki-laki sebagai `male`.
 - **Efek serangan nyata** lewat `action_attack_target`: kilat, proyektil,
   area blast, status, napas naga, korupsi gelap, racun, teror, madness, duri
@@ -47,8 +50,9 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
 - **Perang Suci manual**: GodPower `divine_holy_war` memaksa semua kerajaan
   good dan evil yang aktif berperang jika diplomasi otomatis gagal.
 - **32 kerajaan mitologis**: setiap dewa otomatis bergabung dengan kerajaan
-  mythos-nya, misalnya Zeus dan Athena ke **Olympus**, Odin dan Thor ke
-  **Asgard**, Typhon ke **Tartarus**, Surtr ke **Jotunheim**. Kerajaan good
+  mythos-nya, misalnya Zeus, Athena, Ares, dan Hades ke **Olympus**; Odin,
+  Thor, Freya, Tyr, dan Hel ke **Asgard**; Typhon, Kronos, dan Eris ke
+  **Tartarus**; Surtr, Jörmungandr, dan Loki ke **Jotunheim**. Kerajaan good
   dan evil otomatis dinyatakan berperang.
 - **Tiamat khusus**: berubah bentuk otomatis antara dragon, human, elf, orc,
   dan snake berdasarkan terrain; dapat mendirikan kingdom **Tiamat's Domain**
@@ -58,25 +62,30 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
 
 ## Keseimbangan baik vs jahat
 
-Dewa jahat baru memiliki tingkat yang sama dengan pasangan baiknya:
+Klasifikasi v2.6 memakai definisi eksplisit: dewa baik tidak berniat jahat
+ke dunia; dewa jahat berniat atau secara efektif mengancam dunia. Dewa
+kematian yang menjalankan fungsi (Hades, Anubis, Hel, Mictlantecuhtli, Ammit,
+Baron Samedi), dewa perang yang tidak mengancam dunia (Ares, Tyr, Hachiman,
+Guan Yu), dan Shiva (kehancuran untuk pembaruan) masuk **good**. Loki, Eris,
+Izanami, Surtr, Jörmungandr, Typhon, Kronos, dan monster yang menyerang dewa
+masuk **evil**.
 
 | Tingkat | Dewa baik | Dewa jahat |
 |---------|-----------|------------|
-| Utama | Zeus, Odin, Ra, Vishnu, Emperor of Mankind, Quetzalcoatl, Ahura Mazda, Marduk | Typhon, Kronos, Surtr, Apophis, Ravana, Horus Lupercal, Tezcatlipoca, Angra Mainyu, Tiamat |
-| Kuat | Thor, Susanoo, Lugh, Sun Wukong, Guan Yu, Dazbog, Perun, Osiris | Jörmungandr, Yamata no Orochi, Balor, Demon Bull King, Lü Bu, Chernobog, Veles, Set |
-| Menengah | Freya, Izanagi, Athena, Nuwa, Hachiman, Anubis | Hel, Izanami, Eris, Gonggong, Shuten-douji, Ammit |
+| Utama | Zeus, Odin, Ra, Pangu, Shiva, Vishnu, Emperor of Mankind, Quetzalcoatl, Ahura Mazda, Marduk | Typhon, Kronos, Surtr, Apophis, Ravana, Horus Lupercal, Tezcatlipoca, Tiamat, Azathoth, Cthulhu, Melkor, Sauron, Angra Mainyu |
+| Kuat | Thor, Hades, Athena, Susanoo, Jupiter, Perun, Sun Wukong, Baron Samedi, Osiris, Tyr, Helios, Ares, Hachiman, Guan Yu, Nezha, Erlang Shen, Lugh, Dazbog, Mictlantecuhtli | Khorne, Balor, Jörmungandr, Yamata no Orochi, Demon Bull King, Lü Bu, Chernobog |
+| Menengah | Anubis, Isis, Amaterasu, Brahma, Freya, Artemis, Hermes, Inari, Morrigan, Dagda, Ishtar, Veles, Hel, Ammit | Loki, Nyarlathotep, Darth Sidious, Set, Izanami, Eris, Gonggong, Shuten-douji |
+| Khusus | Izanagi, Jade Emperor | Tzeentch |
 
-20 dewa jahat baru: Typhon, Kronos, Surtr, Apophis, Ravana, Horus Lupercal,
-Tezcatlipoca, Balor, Jörmungandr, Yamata no Orochi, Demon Bull King, Lü Bu,
-Chernobog, Mictlantecuhtli, Hel, Izanami, Eris, Gonggong, Shuten-douji, Ammit.
-Dewa jahat perempuan: **Hel**, **Izanami**, **Eris**, **Ammit**.
+Perubahan v2.6: **Ares, Veles, Hel, Mictlantecuhtli, dan Ammit** pindah dari
+evil ke good. Jumlah final: **46 good + 29 evil**. Seluruh 75 dewa tetap
+memiliki pasangan tingkat yang relatif seimbang.
 
 ## Daftar dewa
 
 Daftar lengkap 75 dewa, tier, spesies, gender, efek serangan, efek summon,
-dan animasi ada di `DivineGodMod/DivineData.cs`. Ringkasan 55 dewa pertama
-(baik/netral) ada di riwayat v2.3; 20 dewa jahat baru ada di tabel
-keseimbangan di atas.
+dan animasi ada di `DivineGodMod/DivineData.cs`. Tabel lengkap ada di
+Bagian 6 spesifikasi v2.6; ringkasan tingkat ada di tabel keseimbangan di atas.
 
 Nilai stat memakai `BaseStats` vanilla: `health`, `damage`,
 `multiplier_damage`, `armor`, `speed`, `scale`, dan `multiplier_lifespan`.
@@ -168,7 +177,7 @@ dari hash nama animasi (kilat, api, slash, spark, atau explosion wave).
 │   ├── DivineSummoner.cs         # spawn, gender, fallback bentuk
 │   ├── DivineEffects.cs          # serangan, summon, efek gelap
 │   ├── DivineAnimations.cs       # animasi native/fallback
-│   ├── DivineTabs.cs             # tab Baik/Jahat per mythos
+│   ├── DivineTabs.cs             # Opsi C: 2 tab + grup mythos
 │   ├── DivineKingdomData.cs      # 32 kerajaan mitologis
 │   ├── DivineKingdomManager.cs   # pendirian, keanggotaan, perang
 │   ├── TiamatManager.cs          # transformasi + kingdom Tiamat
@@ -196,7 +205,7 @@ python3 tools/validate.py
 ```
 
 Hasil terakhir: **0 error** pada compile-check dan **OK** pada validasi data
-(75 dewa, 19 kelompok mitologi, 41 good + 34 evil, 32 kerajaan, 401 key locale, 75 ikon). Harness memakai stub API, jadi
+(75 dewa: 46 good + 29 evil; 19 kelompok mitologi; 32 kerajaan; 405 key locale; 75 ikon). Harness memakai stub API, jadi
 ia memeriksa sintaks dan konsistensi tipe, bukan validitas akhir terhadap
 assembly game.
 
@@ -214,22 +223,26 @@ Yang belum diuji:
    Itu nama yang ada di `BasicMod<T>` pada source NML saat ini. Jika build NML
    yang dipakai masih memakai `OnModLoaded()`, sesuaikan nama override-nya.
 2. **API UI NML.** `TabManager.CreateTab`, `PowerButtonCreator.CreateGodPowerButton`,
-   `PowerButtonCreator.AddButtonToTab`, `PowersTabExtension.AddPowerButton`,
-   dan `UpdateLayout` berasal dari NML. Signature-nya bisa berubah antar versi
-   NML. Kalau tab kustom gagal, kode otomatis jatuh ke tab **Other Powers**.
+   `PowerButtonCreator.AddButtonToTab`, `PowersTabExtension.SetLayout`,
+   `PowersTabExtension.PutElement`, `PowersTabExtension.AddPowerButton`, dan
+   `UpdateLayout` berasal dari NML. Signature-nya bisa berubah antar versi
+   NML. Kalau layout grup atau dua tab utama gagal, kode jatuh ke tab datar,
+   lalu satu tab **Divine Gods**, lalu tab **Other Powers**.
 3. **API game yang dipanggil langsung.** `MapBox.spawnLightningBig`,
    `MapBox.spawnLightningSmall`, `MapBox.applyForceOnTile`,
    `EffectsLibrary.spawnAtTile`, `ProjectileManager.spawn`,
    `ActionLibrary.healingAuraEffect`, `ActionLibrary.tryToGrowTree`,
    `Finder.getUnitsFromChunk`, `WorldTile.setTileType`,
-   `ActorManager.spawnNewUnit`, `Actor.setAsset`, dan
+   `ActorManager.spawnNewUnit`, `Actor.setAsset`, `Actor.setActorScale`, dan
    `KingdomManager.makeNewCivKingdom` sudah dicocokkan dengan source decompile
    0.51.x, tetapi belum dijalankan di game.
 4. **Kerajaan mitologis.** Kode memakai `makeNewCivKingdom`, `CityManager.newCity`, `Actor.joinCity`, `Kingdom.setKing`, dan reflection ke `DiplomacyManager.startWar`. Signature-nya sudah dicocokkan dengan source decompile 0.51.x, tetapi belum dijalankan di game. Jika kerajaan gagal dibuat, dewa tetap spawn sebagai unit liar.
-5. **Tab terpisah.** Kode memakai `TabManager.CreateTab` untuk tab datar per
-   `(alignment, mythos)`. Jika NML tidak menerima pembuatan tab itu, rantai
-   fallback membuat satu tab **Divine Gods**, lalu memakai tab **Other Powers**.
-   Semua 75 tombol tetap dipasang selama salah satu tab tersedia.
+5. **Tab Opsi C.** Prioritas pertama membuat dua tab `divine_good` dan
+   `divine_evil`, lalu `SetLayout` dengan satu grup per mythos dan separator
+   teks `PutElement`. Jika API grup tidak tersedia, rantai fallback memakai
+   tab datar per `(alignment, mythos)`, satu tab **Divine Gods**, lalu tab
+   **Other Powers**. Semua 75 tombol tetap dipasang selama salah satu tab
+   tersedia.
 6. **Gender.** Setter memakai reflection ke `Actor.data` lalu properti
    `ActorData.sex` (`ActorSex.Female`/`Male`). Jika field/properti itu berubah,
    kode mencoba field `Actor.sex` dan method `setGender`; jika semuanya gagal,
@@ -247,9 +260,10 @@ Yang belum diuji:
    kilat/area blast vanilla.
 10. **`multiplier_damage` bersifat aditif.** Nilai `3.0` berarti **+300%**
    (total sekitar 4x), bukan "3x".
-11. **Unit liar.** `spawnNewUnit` tanpa kingdom membuat dewa menjadi unit liar.
-   Mereka tidak otomatis masuk kota pemain. Ini disengaja agar dewa terasa
-   seperti kekuatan alam, tetapi bisa membuat peta cepat kacau.
+11. **Unit liar dan skala.** `spawnNewUnit` tidak menerima parameter skala;
+   kode memanggil `setActorScale` dan reflection ke `target_scale`. Jika
+   `setActorScale` berubah, dewa tetap spawn pada skala dasar. Unit liar hanya
+   terjadi bila pembuatan/join kerajaan gagal.
 12. **Trait `immortal`.** Sebagian dewa mendapat trait vanilla `immortal`.
     Trait ini mencegah kematian karena usia, bukan kebal dari damage.
 13. **Tiamat.** Transformasi memakai `Actor.setAsset` dan membutuhkan aset

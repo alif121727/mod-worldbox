@@ -25,6 +25,17 @@ namespace UnityEngine
     public class GameObject : Object
     {
         public Transform transform;
+        public GameObject()
+        {
+        }
+        public GameObject(string pName)
+        {
+        }
+        public GameObject(string pName, params System.Type[] pComponents)
+        {
+        }
+        public T GetComponent<T>() where T : Component { return null; }
+        public T AddComponent<T>() where T : Component { return null; }
         public void SetActive(bool pValue)
         {
         }
@@ -33,6 +44,9 @@ namespace UnityEngine
     public class Transform : Component
     {
         public void SetParent(Transform pParent)
+        {
+        }
+        public void SetParent(Transform pParent, bool pWorldPositionStays)
         {
         }
 
@@ -103,6 +117,7 @@ namespace UnityEngine
 
     public struct Vector2
     {
+        public static Vector2 zero = new Vector2(0f, 0f);
         public float x;
         public float y;
 
@@ -145,6 +160,45 @@ namespace UnityEngine
         {
             return null;
         }
+        public static T GetBuiltinResource<T>(string pPath) where T : Object
+        {
+            return null;
+        }
+    }
+
+    public class Font : Object
+    {
+    }
+
+    public class CanvasRenderer : Component
+    {
+    }
+
+    public class RectTransform : Transform
+    {
+        public Vector2 sizeDelta;
+        public Vector2 localPosition;
+        public Vector2 pivot;
+    }
+
+    public struct Color
+    {
+        public float r;
+        public float g;
+        public float b;
+        public float a;
+        public Color(float pR, float pG, float pB, float pA)
+        {
+            r = pR;
+            g = pG;
+            b = pB;
+            a = pA;
+        }
+    }
+
+    public enum TextAnchor
+    {
+        MiddleCenter
     }
 
     public static class Debug
@@ -180,6 +234,22 @@ namespace NeoModLoader.api
         public static void LogError(string pMessage)
         {
         }
+    }
+}
+
+namespace UnityEngine.UI
+{
+    public class Graphic : UnityEngine.Component
+    {
+        public UnityEngine.Color color;
+        public bool raycastTarget;
+    }
+    public class Text : Graphic
+    {
+        public string text;
+        public UnityEngine.Font font;
+        public int fontSize;
+        public UnityEngine.TextAnchor alignment;
     }
 }
 
@@ -222,7 +292,14 @@ namespace NeoModLoader.General.UI.Tab
 
     public static class PowersTabExtension
     {
+        public static void SetLayout(this PowersTab pTab, System.Collections.Generic.List<string> pGroupIds)
+        {
+        }
         public static void AddPowerButton(this PowersTab pTab, string pGroupId, PowerButton pPowerButton)
+        {
+        }
+        public static void PutElement(this PowersTab pTab, string pGroupId, UnityEngine.RectTransform pObjRect,
+            UnityEngine.Vector2 pPositionInGroup, bool pPlacehold = true)
         {
         }
 
@@ -496,6 +573,9 @@ public class BaseSimObject : UnityEngine.Object
 
 public class Actor : BaseSimObject
 {
+    public void setActorScale(float pValue)
+    {
+    }
     public long id;
     public UnityEngine.Vector2 current_position;
     public ActorAsset asset;
@@ -577,6 +657,7 @@ public static class SpriteTextureLoader
 
 public class PowersTab : UnityEngine.MonoBehaviour
 {
+    public string name;
 }
 
 public class PowerButton : UnityEngine.MonoBehaviour

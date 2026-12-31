@@ -25,6 +25,15 @@ namespace DivineGodMod
             }
 
             WorldTile spawnTile = FindLandTile(targetTile);
+            try
+            {
+                DivineKingdomManager.EnsureKingdom(deity.KingdomId, deity.DeityId, spawnTile);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Kingdom ensure skipped for " + deityId + ": " + e.Message);
+            }
+
             Actor actor = TrySpawn(deity.SpeciesId, spawnTile);
             bool usedFallback = false;
             bool traitsOk = actor != null && AddTrait(actor, DivineData.CoreTraitId, deityId);
@@ -62,6 +71,8 @@ namespace DivineGodMod
                 return null;
             }
 
+            ApplyScale(actor, deity.Scale, deityId);
+
             for (int i = 0; i < deity.TraitIds.Count; i++)
             {
                 AddTrait(actor, deity.TraitIds[i], deityId);
@@ -70,6 +81,15 @@ namespace DivineGodMod
             if (!string.IsNullOrEmpty(deity.VisualFormTrait) && (!deity.VisualFormOnlyOnFallback || usedFallback))
             {
                 AddTrait(actor, deity.VisualFormTrait, deityId);
+            }
+
+            try
+            {
+                DivineKingdomManager.JoinKingdom(actor, deity);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Kingdom join skipped for " + deityId + ": " + e.Message);
             }
 
             SetGender(actor, deity.Gender, deityId);
@@ -83,19 +103,18 @@ namespace DivineGodMod
                 Main.LogWarning("Failed to name " + deityId + ": " + e.Message);
             }
 
-            try
-            {
-                DivineKingdomManager.EnsureKingdom(deity.KingdomId, deity.DeityId, spawnTile);
-                DivineKingdomManager.JoinKingdom(actor, deity);
-            }
-            catch (Exception e)
-            {
-                Main.LogWarning("Kingdom join skipped for " + deityId + ": " + e.Message);
-            }
-
             if (deity.DeityId == DivineData.TiamatId)
             {
                 TiamatManager.Register(actor);
+            }
+
+            try
+            {
+                DivineKingdomManager.EnforceAlignmentHostility();
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Hostility enforcement skipped for " + deityId + ": " + e.Message);
             }
 
             string actualSpecies = actor.asset != null ? actor.asset.id : "unknown";
@@ -117,6 +136,31 @@ namespace DivineGodMod
             {
                 Main.LogWarning("spawnNewUnit failed for " + speciesId + ": " + e.Message);
                 return null;
+            }
+        }
+
+        private static void ApplyScale(Actor actor, float scale, string deityId)
+        {
+            if (actor == null || scale <= 0f)
+            {
+                return;
+            }
+
+            try
+            {
+                actor.setActorScale(scale);
+                FieldInfo target = typeof(Actor).GetField(
+                    "target_scale", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                if (target != null)
+                {
+                    target.SetValue(actor, scale);
+                }
+
+                Main.LogInfo("Applied scale=" + scale + " for " + deityId);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Failed to scale " + deityId + ": " + e.Message);
             }
         }
 

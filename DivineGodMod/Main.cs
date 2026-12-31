@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using NeoModLoader.api;
 using NeoModLoader.General;
 using NeoModLoader.General.UI.Tab;
@@ -12,7 +13,7 @@ namespace DivineGodMod
 
         protected override void OnModLoad()
         {
-            LogInfo("Divine God Mod 2.5.0 loading");
+            LogInfo("Divine God Mod 2.6.0 loading");
             try
             {
                 DivineTraits.Register();
@@ -50,9 +51,10 @@ namespace DivineGodMod
 
             DivineTabs.Initialize(fallbackIcon);
             int attached = 0;
-            for (int i = 0; i < DivineData.All.Count; i++)
+            List<DeityDef> ordered = DivineTabs.SortedDeities();
+            for (int i = 0; i < ordered.Count; i++)
             {
-                DeityDef deity = DivineData.All[i];
+                DeityDef deity = ordered[i];
                 try
                 {
                     Sprite icon = SpriteTextureLoader.getSprite(deity.IconPath);
@@ -66,12 +68,19 @@ namespace DivineGodMod
                         icon = fallbackIcon;
                     }
 
-                    PowersTab tab = DivineTabs.GetTab(deity);
+                    PowersTab tab = DivineTabs.GetTab(deity.Alignment + "_default");
+                    if (tab == null)
+                    {
+                        tab = DivineTabs.GetTab(deity);
+                    }
                     if (tab == null)
                     {
                         Main.LogWarning("No tab for " + deity.DeityId);
                         continue;
                     }
+
+                    string group = DivineTabs.GetGroup(deity);
+                    DivineTabs.AddMythosSeparator(tab, group, deity.Mythos);
 
                     PowerButton button = PowerButtonCreator.CreateGodPowerButton(deity.PowerId, icon, tab.transform);
                     if (button == null)
@@ -82,7 +91,7 @@ namespace DivineGodMod
 
                     if (DivineTabs.IsCustom(tab))
                     {
-                        tab.AddPowerButton("Default", button);
+                        tab.AddPowerButton(group, button);
                     }
                     else
                     {
@@ -117,6 +126,7 @@ namespace DivineGodMod
                 Main.LogWarning("Failed to attach Holy War button: " + e.Message);
             }
 
+            DivineTabs.UpdateLayouts();
             _buttonsRegistered = true;
             Main.LogInfo("Buttons attached: " + attached + "/" + DivineData.All.Count);
         }
