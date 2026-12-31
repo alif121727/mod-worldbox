@@ -60,6 +60,7 @@ namespace DivineGodMod
                 if (_dragonGod) return;
                 _dragonGod = true;
                 Main.LogInfo("Feature 43 (Dragon God Descension Event): DRAGON GOD TURUN KE DUNIA");
+                MythicEventManager.Trigger("dragon_god_descension");
                 DivineScreenEffects.PlayScreenShake(1f, 3f);
             }
             catch (Exception e)

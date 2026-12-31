@@ -29,7 +29,7 @@ namespace DivineGodMod
             try
             {
                 if (World.world == null) return;
-                int norse = 0, outer = 0, greekGood = 0, greekEvil = 0;
+                int norse = 0, outer = 0, greekGood = 0, greekEvil = 0, kronos = 0, dragonkin = 0;
                 foreach (Actor actor in World.world.units.getSimpleList())
                 {
                     if (actor == null || !actor.isAlive() || !actor.hasTrait("divine_core")) continue;
@@ -39,8 +39,12 @@ namespace DivineGodMod
                     if (def.DeityId == "azathoth_outer" || def.DeityId == "cthulhu_lovecraft" || def.DeityId == "nyarlathotep_outer") outer++;
                     if (def.Mythos == "Greek" && def.Alignment == "good") greekGood++;
                     if (def.Mythos == "Greek" && def.Alignment == "evil") greekEvil++;
+                    if (def.DeityId == "kronos_greek") kronos++;
+                    if (def.DeityId == "tiamat_mesopotamian") dragonkin++;
                 }
                 if (norse >= 2) Trigger("ragnarok");
+                if (greekGood >= 1 && kronos >= 1) Trigger("titanomachy");
+                if (dragonkin >= 1) Trigger("tiamat_awakening");
                 if (outer >= 2) Trigger("outer_god_awakening");
                 if (greekGood == 0 && greekEvil > 0) Trigger("fall_of_olympus");
                 if (outer == 3) Trigger("pantheon_complete");
