@@ -21,6 +21,8 @@ namespace DivineGodMod
                 if (actor.current_tile != null)
                 {
                     DivineEffects.LightningStrike(actor.current_tile, 5, actor);
+                    SpawnGuardian(actor, 0);
+                    SpawnGuardian(actor, 1);
                 }
                 Main.LogInfo("Zeus (father_of_gods) has awakened. All Greek gods tremble.");
             }
@@ -41,6 +43,13 @@ namespace DivineGodMod
                 DivineEffects.LightningStrike(target.current_tile, 5, attacker);
                 DivineEffects.AreaBlast(target.current_tile, 3f, 120f, attacker);
                 ChainLightning(attacker, target);
+                BlessGreekGods(attacker);
+                if (Randy.randomChance(0.05f) && !target.hasTrait("sakuga_tier_primordial")
+                    && target.getHealth() <= target.getMaxHealth() * 0.5f)
+                {
+                    target.dieAndDestroy(AttackType.Other);
+                    Main.LogInfo("Zeus executes a weakened foe with a thunderbolt.");
+                }
             }
             catch (Exception e)
             {
@@ -87,6 +96,42 @@ namespace DivineGodMod
                 Main.LogWarning("Zeus judgment skipped: " + e.Message);
                 return false;
             }
+        }
+
+        private static void SpawnGuardian(Actor zeus, int index)
+        {
+            try
+            {
+                WorldTile tile = zeus.current_tile;
+                if (tile == null) return;
+                Actor guard = World.world.units.spawnNewUnit("human", tile, true, true, 6f, null, true, true);
+                if (guard == null) return;
+                guard.addTrait("divine_core");
+                guard.addTrait(index == 0 ? "divine_athena" : "divine_ares");
+                guard.setName(index == 0 ? "Guardian of Zeus" : "Thunder Guard", false);
+            }
+            catch (Exception) { }
+        }
+
+        private static void BlessGreekGods(Actor zeus)
+        {
+            try
+            {
+                if (zeus.current_tile == null) return;
+                foreach (Actor ally in Finder.getUnitsFromChunk(zeus.current_tile, 1, 10f))
+                {
+                    if (ally == null || ally == zeus || !ally.isAlive() || !ally.hasTrait("divine_core"))
+                    {
+                        continue;
+                    }
+                    DeityDef allyDeity = DivineData.FindForActor(ally);
+                    if (allyDeity != null && allyDeity.Alignment == "good" && allyDeity.Mythos == "Greek")
+                    {
+                        ally.addTrait("divine_zeus_blessing");
+                    }
+                }
+            }
+            catch (Exception) { }
         }
 
         private static void ChainLightning(Actor attacker, Actor target)
