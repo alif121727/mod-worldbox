@@ -512,7 +512,8 @@ This build unites Divine God 2.9.1 and Fantasy Realms 2.5.0 in one NML mod.
 
 - One NML entry point: `MedievalFantasy.Main`.
 - Divine content loads as a module from `DivineGodMod.Main.Load()`.
-- 75 deities, 32 divine kingdoms, 75 summon powers, Dragonkin, Tiamat forms, and the Divine combat layer remain available.
+- 85 deities, 39 divine kingdoms, 85 summon powers, 66 Dragonkin, 22 Brood, Tiamat forms, and the Divine combat layer remain available.
+- Every deity has a stable generated body palette and headgear; Dragonkin ranks have their own generated look plus elemental aura, breath, icon, and attack colours.
 - The five Fantasy patrons are local aspects of greater Divine deities: Valorn/Thor, Lumina/Amaterasu, Mortis/Anubis, Sylvara/Artemis, Sanguis/Khorne.
 - Temple Order dedications write a stable city key and a Chronicle entry.
 - Fantasy heroes that reach level 31 can become Divine Champions; their deity domain selects one existing magic school.

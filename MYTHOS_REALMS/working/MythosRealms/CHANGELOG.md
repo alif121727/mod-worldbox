@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.5.1 — Individual divine and Dragonkin looks
+
+- Every deity receives a stable generated body palette and headgear based on its id, mythos, rank, and alignment.
+- Every Dragonkin rank receives its own body palette and rank headgear; the six ranks remain visually distinct at a glance.
+- Dragonkin keep their elemental aura, breath colour, icon, and attack colour; the aura now pulses while they are alive.
+- Deity avatars, Dragonkin summons, brood summons, and shapeshifted Dragonkin all receive their generated look.
+- Generated looks recolour native body sheets and add headgear; no external model files are required.
+
 ## 3.5.0 — Divine God 3.2.0 integration
 
 - Added Dragonkin evolution by kills and rituals, with rank-trait replacement and evolution spectacle.

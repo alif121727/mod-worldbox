@@ -29,6 +29,7 @@ namespace DivineGodMod
                 actor.addTrait(DragonkinTraits.FireproofTraitId);
                 actor.setActorScale(brood.Scale);
                 actor.setName(brood.DisplayName, false);
+                DivineLooks.ApplyDragonkin(actor, DragonkinRanks.Adult);
                 DragonkinVisual.ApplySummonVisual(new UnityEngine.Vector2(targetTile.pos.x, targetTile.pos.y),
                     DragonkinRanks.Adult, brood.Affinity);
                 Main.LogInfo("Brood summoned: " + brood.DisplayName + " id=" + actor.id);

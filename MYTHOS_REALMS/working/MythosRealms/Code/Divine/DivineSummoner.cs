@@ -121,6 +121,15 @@ namespace DivineGodMod
 
             try
             {
+                DivineLooks.Apply(actor, deity);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Divine look skipped for " + deityId + ": " + e.Message);
+            }
+
+            try
+            {
                 actor.setName(deity.DisplayName, false);
             }
             catch (Exception e)

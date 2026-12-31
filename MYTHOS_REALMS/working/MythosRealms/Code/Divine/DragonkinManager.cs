@@ -81,6 +81,12 @@ namespace DivineGodMod
                     return false;
                 }
 
+                string elementId = DragonkinVisual.ElementOf(actor);
+                if (!string.IsNullOrEmpty(elementId))
+                {
+                    DivineScreenEffects.AuraPulse(actor, DragonkinVisual.GetAuraColor(elementId));
+                }
+
                 WorldTile current = actor.current_tile != null ? actor.current_tile : tile;
                 if (current == null || World.world == null)
                 {
@@ -139,6 +145,18 @@ namespace DivineGodMod
                 actor.setAsset(form);
                 actor.addTrait(TraitId);
                 actor.addTrait(LineageTraitId);
+                try
+                {
+                    string rankId = DragonkinVisual.RankOf(actor);
+                    if (!string.IsNullOrEmpty(rankId))
+                    {
+                        DivineLooks.ApplyDragonkin(actor, rankId);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Main.LogWarning("Dragonkin shifted look skipped: " + e.Message);
+                }
                 Main.LogInfo("Dragonkin shifted: " + actor.getName() + " -> " + formId
                     + " (source=" + sourceId + ", race=dragon)");
                 return true;

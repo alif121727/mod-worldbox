@@ -34,6 +34,8 @@ namespace MedievalFantasy
         public bool BackSwords;
         /// <summary>Helmet-type headgear: drawn on the race's warrior helmet head, recoloured in HatColors.</summary>
         public bool Helm { get { return Hat == HatStyle.Helmet || Hat == HatStyle.Horned; } }
+        /// <summary>Species this look is generated for; null means every profession race.</summary>
+        public string[] Species;
     }
 
     /// <summary>
@@ -49,7 +51,7 @@ namespace MedievalFantasy
     /// </summary>
     public static class UnitLooks
     {
-        public static readonly string[] Races = { "human", "orc", "elf", "dwarf" };
+        public static readonly string[] Races = { "human", "orc", "elf", "dwarf", "demon", "dragon", "dragonkin", "rat" };
 
         private static readonly Dictionary<string, UnitLook> _looks = new Dictionary<string, UnitLook>();
         /// <summary>actor id → look id (written on the main thread, read by render jobs).</summary>
@@ -223,9 +225,10 @@ namespace MedievalFantasy
         public static void Refresh(Actor pActor)
         {
             if (!Mfe.IsAlive(pActor)) return;
-            string look = LookFor(pActor);
             string old;
             _actorLook.TryGetValue(pActor.data.id, out old);
+            if (old != null && (old.StartsWith("divine_", StringComparison.Ordinal) || old.StartsWith("dragonkin_", StringComparison.Ordinal))) return;
+            string look = LookFor(pActor);
             if (look == old) return;
             if (look == null) _actorLook.TryRemove(pActor.data.id, out old);
             else _actorLook[pActor.data.id] = look;
@@ -234,6 +237,22 @@ namespace MedievalFantasy
         }
 
         public static void Clear() { _actorLook.Clear(); }
+
+        /// <summary>Registers a generated look (divine/dragonkin) before the world builds look sheets.</summary>
+        public static void AddCustomLook(UnitLook pLook)
+        {
+            if (pLook == null || string.IsNullOrEmpty(pLook.Id)) return;
+            _looks[pLook.Id] = pLook;
+        }
+
+        /// <summary>Assigns a generated look to one actor and asks the game to rebuild its body and head.</summary>
+        public static void AssignLook(Actor pActor, string pLookId)
+        {
+            if (!Mfe.IsAlive(pActor) || pActor.data == null || string.IsNullOrEmpty(pLookId)) return;
+            _actorLook[pActor.data.id] = pLookId;
+            pActor.dirty_sprite_main = true;
+            pActor.clearLastColorCache();
+        }
 
         // ---- generation (main thread, once per session) ----------------------------------------
         public static void Build()
@@ -252,7 +271,7 @@ namespace MedievalFantasy
                     bodies += BuildBodies(asset, tex, asset.skin_citizen_male, "m");
                     bodies += BuildBodies(asset, tex, asset.skin_citizen_female, "f");
                     bodies += BuildBodies(asset, tex, asset.skin_warrior, "w");
-                    heads += BuildHeads(tex);
+                    heads += BuildHeads(asset, tex);
                 }
                 catch (Exception e)
                 {
@@ -284,6 +303,7 @@ namespace MedievalFantasy
                 if (!_bodies.TryGetValue(vanillaPath, out byLook)) { byLook = new Dictionary<string, string>(); _bodies[vanillaPath] = byLook; }
                 foreach (UnitLook look in _looks.Values)
                 {
+                    if (look.Species != null && Array.IndexOf(look.Species, pAsset.id) < 0) continue;
                     string path = ("mfe_units/" + pAsset.id + "/" + skin + "/" + look.Id).ToLowerInvariant();
                     if (MakeBodySheet(sprites, look, path))
                     {
@@ -681,7 +701,7 @@ namespace MedievalFantasy
         }
 
         // ---- heads ------------------------------------------------------------------------------
-        private static int BuildHeads(ActorTextureSubAsset pTex)
+        private static int BuildHeads(ActorAsset pAsset, ActorTextureSubAsset pTex)
         {
             int made = 0;
             Sprite male = FirstHead(pTex.texture_heads_male) ?? FirstHead(pTex.texture_heads);
@@ -689,6 +709,7 @@ namespace MedievalFantasy
             Sprite helmet = SafeSpecial(pTex.texture_head_warrior);
             foreach (UnitLook look in _looks.Values)
             {
+                if (look.Species != null && Array.IndexOf(look.Species, pAsset.id) < 0) continue;
                 foreach (string kind in new[] { "m", "f" })
                 {
                     Sprite source = look.Helm && helmet != null ? helmet : (kind == "m" ? male : female);
@@ -916,9 +937,9 @@ namespace MedievalFantasy
             pLook = null;
             if (!_ready || pActor == null || pActor.data == null || pActor.asset == null) return false;
             if (!_actorLook.TryGetValue(pActor.data.id, out pLook)) return false;
-            if (pActor.isBaby() || pActor.isKing() || pActor.isCityLeader()) return false;
-            string race = pActor.asset.id;
-            return race == "human" || race == "orc" || race == "elf" || race == "dwarf";
+            bool divine = pLook.StartsWith("divine_", StringComparison.Ordinal) || pLook.StartsWith("dragonkin_", StringComparison.Ordinal);
+            if (pActor.isBaby() || (!divine && (pActor.isKing() || pActor.isCityLeader()))) return false;
+            return true;
         }
 
         [HarmonyPatch(typeof(ActorTextureSubAsset), "getUnitTexturePath")]

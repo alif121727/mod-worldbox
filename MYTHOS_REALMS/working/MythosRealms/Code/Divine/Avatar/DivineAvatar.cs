@@ -28,6 +28,7 @@ namespace DivineGodMod
                 if (avatar == null) return null;
                 avatar.addTrait("divine_core");
                 avatar.addTrait(def.TraitId);
+                DivineLooks.Apply(avatar, def);
                 avatar.setName(def.DisplayName + " Avatar", false);
                 Main.LogInfo(def.DisplayName + " sent an avatar to the world.");
                 return avatar;

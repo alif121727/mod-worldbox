@@ -23,6 +23,15 @@ namespace DivineGodMod
             LogInfo("Divine God Mod 2.9.1 module loading inside Mythos Realms");
             try
             {
+                DivineLooks.Register();
+            }
+            catch (Exception e)
+            {
+                LogWarning("Divine look registration skipped: " + e.Message);
+            }
+
+            try
+            {
                 DivineTraits.Register();
             }
             catch (Exception e)

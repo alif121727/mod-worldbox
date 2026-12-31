@@ -1,20 +1,18 @@
-# Mythos Realms 3.5.0
+# Mythos Realms 3.5.1
 
 This release was prepared by an AI agent (OpenHands) on behalf of the repository owner.
 
 ## Highlights
 
-- **Divine God 3.2.0 integrated**: 85 deities, 66 Dragonkin, 22 Brood, 176 buttons, 39 kingdoms, 11 affinities.
-- **Outer Gods** above Primordial: Azathoth, Cthulhu, Nyarlathotep; 50,000 health, 500 damage, x20 multiplier, sixty-second return.
-- **Dragon God**: 38,000 health, 450 damage, x16 multiplier, six unlimited techniques, ten-second unlimited revival, immunity simulation, willing service to Zeus.
-- **Mega Zeus**: 64x64 crown icon and gold-blue summon/attack/death presentation.
-- **50 visual/audio/UI features** in `Code/Divine/Effects`, with particle/log fallbacks.
-- **Ten living systems**: Dragonkin evolution, worship, blessing/curse, temple keeper, mythic events, artifacts, cosmic balance, avatars, divine realms, and prophecies.
-- **13 legendary artifact traits** and **19 divine realms** are defined; helper APIs are provided without adding buttons.
+- **Individual looks for all 85 deities**: each deity gets a stable generated body palette and headgear based on its id, mythos, rank, and alignment.
+- **Dragonkin rank looks**: Dragon God, King, Superior, Elder, Adult, and Half-Dragon each get a distinct body palette and rank headgear.
+- **Elemental identity stays visible**: Dragonkin keep their element aura, breath colour, icon, and attack colour; the aura now pulses while they are alive.
+- **Coverage everywhere**: deity avatars, Dragonkin summons, brood summons, and shapeshifted Dragonkin receive their generated look.
+- **Native art only**: looks recolour the installed body sheets and add generated headgear; no external model files are required.
 
 ## Install
 
-Extract `MythosRealms-3.5.0.zip` into `WorldBox/Mods` so both folders exist:
+Extract `MythosRealms-3.5.1.zip` into `WorldBox/Mods` so both folders exist:
 
 ```text
 WorldBox/Mods/MythosRealms/mod.json
@@ -25,8 +23,8 @@ Delete `worldbox_Data/StreamingAssets/mods/NML/CompiledMods` after replacing the
 
 ## Verification
 
-- Static checks: 162 C# files, 85 deities, 6,018 assets, 0 errors, 0 warnings.
-- Archive: 7150 entries, 8056072 bytes.
-- SHA-256: `82555bd77bcc9723a7dcaf883991ad74eaf3b98df7d1a14f09442a827efdf19c`.
+- Static checks: 163 C# files, 85 deities, 6,018 assets, 0 errors, 0 warnings.
+- Archive: 7151 entries, 8059222 bytes.
+- SHA-256: `8e41ac923e688fec495585c33db84908760f5d31e7d147166dae8dd91eb0f66f`.
 - Runtime compilation in WorldBox 0.51.2 is still required; the repository does not contain the game assemblies.
-- Optional systems use reflection, periodic healing, or log/particle fallbacks where the game API is not stable.
+- Generated looks depend on the installed game's advanced body/head textures; unsupported species keep their native body and still use their aura, icon, and effects.

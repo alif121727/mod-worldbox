@@ -81,6 +81,14 @@ namespace DivineGodMod
                     Main.LogWarning("Dragonkin kingdom join skipped: " + e.Message);
                 }
             }
+            try
+            {
+                DivineLooks.ApplyDragonkin(actor, rank.Id);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Dragonkin look skipped: " + e.Message);
+            }
             DragonkinEvolution.Register(actor);
             DragonkinSuzerain.RegisterVassalKingdom(rank.KingdomId);
             if (rank.Id == DragonkinRanks.God || rank.Id == DragonkinRanks.King)
