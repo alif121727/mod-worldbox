@@ -396,5 +396,8 @@
   "divine_tab_good_vodou": "Good: Vodou",
   "divine_tab_good_vodou_desc": "Summon good deities from Vodou.",
   "divine_tab_good_warhammer_40k": "Good: Warhammer 40k",
-  "divine_tab_good_warhammer_40k_desc": "Summon good deities from Warhammer 40k."
+  "divine_tab_good_warhammer_40k_desc": "Summon good deities from Warhammer 40k.",
+  "divine_holy_war": "Perang Suci",
+  "divine_holy_war_info": "Declare war between every active good kingdom and every active evil kingdom.",
+  "divine_holy_war_description": "Use this when automatic diplomacy does not start the good-versus-evil war."
 }

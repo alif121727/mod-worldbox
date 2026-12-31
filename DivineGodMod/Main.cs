@@ -98,6 +98,25 @@ namespace DivineGodMod
                 }
             }
 
+            try
+            {
+                PowersTab otherTab = PowerButtonCreator.GetTab(PowerTabNames.Other);
+                if (otherTab != null)
+                {
+                    PowerButton holyWarButton = PowerButtonCreator.CreateGodPowerButton(
+                        "divine_holy_war", fallbackIcon, otherTab.transform);
+                    if (holyWarButton != null)
+                    {
+                        PowerButtonCreator.AddButtonToTab(holyWarButton, otherTab);
+                        Main.LogInfo("Button attached: divine_holy_war");
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Failed to attach Holy War button: " + e.Message);
+            }
+
             _buttonsRegistered = true;
             Main.LogInfo("Buttons attached: " + attached + "/" + DivineData.All.Count);
         }

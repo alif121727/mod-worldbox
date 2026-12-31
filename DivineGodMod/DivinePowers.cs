@@ -45,6 +45,34 @@ namespace DivineGodMod
                     Main.LogError("Failed to register power " + deity.PowerId + ": " + e.Message);
                 }
             }
+
+            try
+            {
+                GodPower holyWar = new GodPower();
+                holyWar.id = "divine_holy_war";
+                holyWar.name = "Perang Suci";
+                holyWar.path_icon = "ui/Icons/iconDivineLight";
+                holyWar.click_special_action = delegate(WorldTile tile, string powerId)
+                {
+                    try
+                    {
+                        DivineKingdomManager.EnforceAlignmentHostility();
+                    }
+                    catch (Exception e)
+                    {
+                        Main.LogWarning("Holy War failed: " + e.Message);
+                    }
+
+                    return true;
+                };
+
+                AssetManager.powers.add(holyWar);
+                Main.LogInfo("Registered power: divine_holy_war");
+            }
+            catch (Exception e)
+            {
+                Main.LogError("Failed to register divine_holy_war: " + e.Message);
+            }
         }
     }
 }

@@ -24,7 +24,7 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
   Aztec, Mesopotamian, Chinese Fiction, Vodou, Star Wars, Warhammer 40k,
   Celtic, Persian.
 - **1 `divine_core` + 75 trait dewa** dengan stat unik.
-- **75 GodPower** dengan id seragam `summon_<deity_id>`.
+- **75 GodPower summon** dengan id seragam `summon_<deity_id>`, ditambah **1 GodPower `divine_holy_war`** sebagai fallback perang manual.
 - **Tab terpisah per alignment dan mythos**: tab datar "Baik: <Mythos>" dan
   "Jahat: <Mythos>" (sekitar 35 tab). Jika pembuatan tab gagal, semua tombol
   jatuh ke satu tab **Divine Gods**, lalu ke **Other Powers** tanpa ada yang
@@ -44,6 +44,8 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
 - **Animasi pertarungan** lewat `DivineAnimations`: mencoba API efek native
   via reflection, lalu fallback ke efek vanilla yang dipilih dari hash nama
   animasi sehingga tiap dewa tetap berbeda.
+- **Perang Suci manual**: GodPower `divine_holy_war` memaksa semua kerajaan
+  good dan evil yang aktif berperang jika diplomasi otomatis gagal.
 - **32 kerajaan mitologis**: setiap dewa otomatis bergabung dengan kerajaan
   mythos-nya, misalnya Zeus dan Athena ke **Olympus**, Odin dan Thor ke
   **Asgard**, Typhon ke **Tartarus**, Surtr ke **Jotunheim**. Kerajaan good
@@ -162,7 +164,7 @@ dari hash nama animasi (kilat, api, slash, spark, atau explosion wave).
 │   ├── Main.cs                   # entry point + tab/button
 │   ├── DivineData.cs             # 75 record DeityDef
 │   ├── DivineTraits.cs           # divine_core + 75 trait + trait bentuk
-│   ├── DivinePowers.cs           # 75 GodPower
+│   ├── DivinePowers.cs           # 75 GodPower summon + Holy War
 │   ├── DivineSummoner.cs         # spawn, gender, fallback bentuk
 │   ├── DivineEffects.cs          # serangan, summon, efek gelap
 │   ├── DivineAnimations.cs       # animasi native/fallback
@@ -194,7 +196,7 @@ python3 tools/validate.py
 ```
 
 Hasil terakhir: **0 error** pada compile-check dan **OK** pada validasi data
-(75 dewa, 19 kelompok mitologi, 41 good + 34 evil, 32 kerajaan, 398 key locale, 75 ikon). Harness memakai stub API, jadi
+(75 dewa, 19 kelompok mitologi, 41 good + 34 evil, 32 kerajaan, 401 key locale, 75 ikon). Harness memakai stub API, jadi
 ia memeriksa sintaks dan konsistensi tipe, bukan validitas akhir terhadap
 assembly game.
 
