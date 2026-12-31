@@ -1,67 +1,78 @@
 using System;
+using System.Reflection;
 
 namespace DivineGodMod
 {
     /// <summary>
-    /// Single spawn path for every deity. A deity is a normal WorldBox actor;
-    /// divinity is expressed through traits and a one-shot summon effect.
+    /// Single spawn path for every deity. The actor is a normal WorldBox unit,
+    /// so vanilla movement, combat, reproduction, and kingdom AI still apply.
     /// </summary>
     public static class DivineSummoner
     {
-        public static void Summon(string deityId, WorldTile tile)
+        public static Actor Summon(string deityId, WorldTile targetTile)
         {
             DeityDef deity = DivineData.Get(deityId);
             if (deity == null)
             {
                 Main.LogWarning("Unknown deity id: " + deityId);
-                return;
+                return null;
             }
 
-            if (tile == null)
+            if (targetTile == null)
             {
                 Main.LogWarning("Summon " + deityId + " skipped: no target tile");
-                return;
+                return null;
             }
 
-            WorldTile spawnTile = FindLandTile(tile);
-            Actor actor = null;
-            try
+            WorldTile spawnTile = FindLandTile(targetTile);
+            Actor actor = TrySpawn(deity.SpeciesId, spawnTile);
+            bool usedFallback = false;
+            bool traitsOk = actor != null && AddTrait(actor, DivineData.CoreTraitId, deityId);
+
+            if (actor != null && !traitsOk && deity.SpeciesId != "human")
             {
-                actor = World.world.units.spawnNewUnit(
-                    deity.SpeciesId, spawnTile, true, true, 6f, null, true, true);
+                Main.LogWarning("Species " + deity.SpeciesId + " did not accept divine traits, fallback to human with scale " + deity.Scale);
+                try
+                {
+                    actor.dieAndDestroy(AttackType.Other);
+                }
+                catch (Exception e)
+                {
+                    Main.LogWarning("Could not remove failed " + deity.SpeciesId + " spawn: " + e.Message);
+                }
+
+                actor = null;
             }
-            catch (Exception e)
+
+            if (actor == null || !traitsOk)
             {
-                Main.LogError("Spawn failed for " + deityId + ": " + e.Message);
-                return;
+                if (actor == null || deity.SpeciesId != "human")
+                {
+                    Main.LogWarning("Species " + deity.SpeciesId + " unsupported, fallback to human with scale " + deity.Scale);
+                }
+
+                actor = TrySpawn("human", spawnTile);
+                usedFallback = true;
+                traitsOk = actor != null && AddTrait(actor, DivineData.CoreTraitId, deityId);
             }
 
             if (actor == null)
             {
                 Main.LogError("Spawn returned null for " + deityId);
-                return;
-            }
-
-            try
-            {
-                actor.addTrait(DivineData.CoreTraitId);
-            }
-            catch (Exception e)
-            {
-                Main.LogWarning("Failed to add " + DivineData.CoreTraitId + " to " + deityId + ": " + e.Message);
+                return null;
             }
 
             for (int i = 0; i < deity.TraitIds.Count; i++)
             {
-                try
-                {
-                    actor.addTrait(deity.TraitIds[i]);
-                }
-                catch (Exception e)
-                {
-                    Main.LogWarning("Failed to add trait " + deity.TraitIds[i] + " to " + deityId + ": " + e.Message);
-                }
+                AddTrait(actor, deity.TraitIds[i], deityId);
             }
+
+            if (!string.IsNullOrEmpty(deity.VisualFormTrait) && (!deity.VisualFormOnlyOnFallback || usedFallback))
+            {
+                AddTrait(actor, deity.VisualFormTrait, deityId);
+            }
+
+            SetGender(actor, deity.Gender, deityId);
 
             try
             {
@@ -72,16 +83,44 @@ namespace DivineGodMod
                 Main.LogWarning("Failed to name " + deityId + ": " + e.Message);
             }
 
+            if (deity.DeityId == DivineData.TiamatId)
+            {
+                TiamatManager.Register(actor);
+            }
+
+            string actualSpecies = actor.asset != null ? actor.asset.id : "unknown";
+            Main.LogInfo("Summoned " + deity.DeityId + " as species=" + actualSpecies
+                + ", scale=" + deity.Scale + ", gender=" + deity.Gender
+                + " at (" + spawnTile.pos.x + ", " + spawnTile.pos.y + ") actor id=" + actor.id);
+
+            return actor;
+        }
+
+        private static Actor TrySpawn(string speciesId, WorldTile tile)
+        {
             try
             {
-                ApplySummonEffect(deity, actor, spawnTile);
+                return World.world.units.spawnNewUnit(
+                    speciesId, tile, true, true, 6f, null, true, true);
             }
             catch (Exception e)
             {
-                Main.LogWarning("Summon effect skipped for " + deityId + ": " + e.Message);
+                Main.LogWarning("spawnNewUnit failed for " + speciesId + ": " + e.Message);
+                return null;
             }
+        }
 
-            Main.LogInfo("Summoned " + deity.DeityId + " at (" + spawnTile.pos.x + ", " + spawnTile.pos.y + ") actor id=" + actor.id);
+        private static bool AddTrait(Actor actor, string traitId, string deityId)
+        {
+            try
+            {
+                return actor.addTrait(traitId);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Failed to add trait " + traitId + " to " + deityId + ": " + e.Message);
+                return false;
+            }
         }
 
         private static WorldTile FindLandTile(WorldTile tile)
@@ -119,119 +158,64 @@ namespace DivineGodMod
             return tile;
         }
 
-        private static void ApplySummonEffect(DeityDef deity, Actor actor, WorldTile tile)
+        private static void SetGender(Actor actor, string gender, string deityId)
         {
-            switch (deity.SummonEffect)
+            if (actor == null || string.IsNullOrEmpty(gender))
             {
-                case DivineSummonEffect.Lightning:
-                    StrikeLightning(actor, tile);
-                    break;
-                case DivineSummonEffect.Vegetation:
-                    ActionLibrary.castSpawnFertilizer(actor, null, tile);
-                    ActionLibrary.tryToGrowTree(actor, tile);
-                    break;
-                case DivineSummonEffect.Undead:
-                    ActionLibrary.castSpawnSkeleton(actor, null, tile);
-                    SpawnExtra("skeleton", tile);
-                    break;
-                case DivineSummonEffect.Humans:
-                    SpawnExtra("human", tile);
-                    SpawnExtra("human", tile);
-                    break;
-                case DivineSummonEffect.Terrain:
-                    CreateLand(tile);
-                    break;
-                case DivineSummonEffect.Teleport:
-                    ActionLibrary.teleportRandom(actor, actor, null);
-                    break;
-                case DivineSummonEffect.Madness:
-                    MadnessBurst(actor, tile);
-                    break;
+                return;
             }
-        }
 
-        private static void StrikeLightning(Actor actor, WorldTile tile)
-        {
-            ActionLibrary.castLightning(actor, null, tile);
-
-            int[] offsets = new int[] { -2, 0, 2 };
-            for (int i = 0; i < offsets.Length; i++)
-            {
-                WorldTile nearby = World.world.GetTile(tile.pos.x + offsets[i], tile.pos.y + offsets[(i + 1) % offsets.Length]);
-                if (nearby != null)
-                {
-                    ActionLibrary.castLightning(actor, null, nearby);
-                }
-            }
-        }
-
-        private static void SpawnExtra(string speciesId, WorldTile tile)
-        {
+            string enumName = gender == "female" ? "Female" : "Male";
             try
             {
-                WorldTile spawnTile = FindLandTile(tile);
-                if (spawnTile == null)
+                // Verified vanilla layout: Actor.data is internal, ActorData.sex is ActorSex.
+                FieldInfo dataField = typeof(Actor).GetField(
+                    "data", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                if (dataField != null)
                 {
+                    object data = dataField.GetValue(actor);
+                    if (data != null)
+                    {
+                        PropertyInfo sexProperty = data.GetType().GetProperty(
+                            "sex", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                        if (sexProperty != null && sexProperty.CanWrite)
+                        {
+                            object value = sexProperty.PropertyType.IsEnum
+                                ? Enum.Parse(sexProperty.PropertyType, enumName, true)
+                                : (object)(gender == "female" ? 1 : 0);
+                            sexProperty.SetValue(data, value, null);
+                            Main.LogInfo("Set gender=" + gender + " for " + deityId + " via ActorData.sex");
+                            return;
+                        }
+                    }
+                }
+
+                FieldInfo sexField = typeof(Actor).GetField(
+                    "sex", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                if (sexField != null)
+                {
+                    object value = sexField.FieldType.IsEnum
+                        ? Enum.Parse(sexField.FieldType, enumName, true)
+                        : (object)(gender == "female" ? 1 : 0);
+                    sexField.SetValue(actor, value);
+                    Main.LogInfo("Set gender=" + gender + " for " + deityId + " via field 'sex'");
                     return;
                 }
 
-                World.world.units.spawnNewUnit(speciesId, spawnTile, false, true, 6f, null, true, true);
+                MethodInfo setGender = typeof(Actor).GetMethod(
+                    "setGender", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                if (setGender != null)
+                {
+                    setGender.Invoke(actor, new object[] { gender });
+                    Main.LogInfo("Set gender=" + gender + " for " + deityId + " via method 'setGender'");
+                    return;
+                }
+
+                Main.LogWarning("Could not set gender=" + gender + " for " + deityId + " — no known API found.");
             }
             catch (Exception e)
             {
-                Main.LogWarning("Extra spawn " + speciesId + " skipped: " + e.Message);
-            }
-        }
-
-        private static void CreateLand(WorldTile center)
-        {
-            for (int dx = -1; dx <= 1; dx++)
-            {
-                for (int dy = -1; dy <= 1; dy++)
-                {
-                    WorldTile tile = World.world.GetTile(center.pos.x + dx, center.pos.y + dy);
-                    if (tile == null || tile.Type == null || tile.Type.ground)
-                    {
-                        continue;
-                    }
-
-                    try
-                    {
-                        tile.setTileType("soil_low");
-                    }
-                    catch (Exception e)
-                    {
-                        Main.LogWarning("Terrain change skipped at (" + tile.pos.x + ", " + tile.pos.y + "): " + e.Message);
-                    }
-                }
-            }
-        }
-
-        private static void MadnessBurst(Actor actor, WorldTile tile)
-        {
-            try
-            {
-                foreach (Actor other in Finder.getUnitsFromChunk(tile, 1, 7f))
-                {
-                    if (other == null || other == actor || !other.isAlive())
-                    {
-                        continue;
-                    }
-
-                    if (other.hasTrait(DivineData.CoreTraitId))
-                    {
-                        continue;
-                    }
-
-                    if (Randy.randomChance(0.5f))
-                    {
-                        other.addTrait("madness");
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                Main.LogWarning("Madness burst skipped: " + e.Message);
+                Main.LogWarning("Failed to set gender for " + deityId + ": " + e.Message);
             }
         }
     }

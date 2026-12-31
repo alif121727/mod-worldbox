@@ -12,7 +12,7 @@ namespace DivineGodMod
 
         protected override void OnModLoad()
         {
-            LogInfo("Divine God Mod 1.0.0 loading");
+            LogInfo("Divine God Mod 2.4.0 loading");
             try
             {
                 DivineTraits.Register();
@@ -42,61 +42,45 @@ namespace DivineGodMod
                 return;
             }
 
-            Sprite icon = SpriteTextureLoader.getSprite("ui/Icons/iconDivineLight");
-            if (icon == null)
+            Sprite fallbackIcon = SpriteTextureLoader.getSprite("ui/Icons/iconDivineLight");
+            if (fallbackIcon == null)
             {
-                icon = SpriteTextureLoader.getSprite("ui/Icons/actor_traits/iconDivineScar");
+                fallbackIcon = SpriteTextureLoader.getSprite("ui/Icons/actor_traits/iconDivineScar");
             }
 
-            if (icon == null)
-            {
-                LogWarning("Divine icon not found; buttons will use a blank icon");
-            }
-
-            PowersTab tab = null;
-            bool customTab = false;
-            try
-            {
-                tab = TabManager.CreateTab("DivineGods", "divine_gods_tab", "divine_gods_tab_desc", icon);
-                customTab = tab != null;
-            }
-            catch (Exception e)
-            {
-                LogWarning("Custom Divine Gods tab failed: " + e.Message);
-            }
-
-            if (tab == null)
-            {
-                try
-                {
-                    tab = PowerButtonCreator.GetTab(PowerTabNames.Other);
-                }
-                catch (Exception e)
-                {
-                    LogWarning("Fallback powers tab failed: " + e.Message);
-                }
-            }
-
-            if (tab == null)
-            {
-                LogWarning("Powers tab not found; buttons skipped");
-                return;
-            }
-
+            DivineTabs.Initialize(fallbackIcon);
             int attached = 0;
             for (int i = 0; i < DivineData.All.Count; i++)
             {
                 DeityDef deity = DivineData.All[i];
                 try
                 {
-                    PowerButton button = PowerButtonCreator.CreateGodPowerButton(deity.PowerId, icon, tab.transform);
-                    if (button == null)
+                    Sprite icon = SpriteTextureLoader.getSprite(deity.IconPath);
+                    if (icon == null)
                     {
-                        LogWarning("Button creation returned null for " + deity.PowerId);
+                        icon = CreateProceduralIcon(deity.DeityId);
+                    }
+
+                    if (icon == null)
+                    {
+                        icon = fallbackIcon;
+                    }
+
+                    PowersTab tab = DivineTabs.GetTab(deity);
+                    if (tab == null)
+                    {
+                        Main.LogWarning("No tab for " + deity.DeityId);
                         continue;
                     }
 
-                    if (customTab)
+                    PowerButton button = PowerButtonCreator.CreateGodPowerButton(deity.PowerId, icon, tab.transform);
+                    if (button == null)
+                    {
+                        Main.LogWarning("Button creation returned null for " + deity.PowerId);
+                        continue;
+                    }
+
+                    if (DivineTabs.IsCustom(tab))
                     {
                         tab.AddPowerButton("Default", button);
                     }
@@ -106,25 +90,86 @@ namespace DivineGodMod
                     }
 
                     attached++;
-                    LogInfo("Button attached: " + deity.PowerId);
+                    Main.LogInfo("Button attached: " + deity.PowerId);
                 }
                 catch (Exception e)
                 {
-                    LogWarning("Failed to attach button for " + deity.PowerId + ": " + e.Message);
+                    Main.LogWarning("Failed to attach button for " + deity.PowerId + ": " + e.Message);
                 }
             }
 
+            _buttonsRegistered = true;
+            Main.LogInfo("Buttons attached: " + attached + "/" + DivineData.All.Count);
+        }
+
+        private static Sprite CreateProceduralIcon(string deityId)
+        {
             try
             {
-                tab.UpdateLayout();
+                const int size = 32;
+                uint hash = 2166136261u;
+                for (int i = 0; i < deityId.Length; i++)
+                {
+                    hash = (hash ^ deityId[i]) * 16777619u;
+                }
+
+                Color32 background = new Color32(
+                    (byte)(48 + (hash & 0x7f)),
+                    (byte)(48 + ((hash >> 8) & 0x7f)),
+                    (byte)(48 + ((hash >> 16) & 0x7f)),
+                    255);
+                Color32 glow = new Color32(
+                    (byte)Math.Min(255, background.r + 90),
+                    (byte)Math.Min(255, background.g + 90),
+                    (byte)Math.Min(255, background.b + 90),
+                    255);
+                Color32 dark = new Color32(12, 14, 20, 255);
+                Color32 rune = new Color32(245, 245, 220, 255);
+
+                Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+                Color32[] pixels = new Color32[size * size];
+                for (int y = 0; y < size; y++)
+                {
+                    for (int x = 0; x < size; x++)
+                    {
+                        float dx = x - 15.5f;
+                        float dy = y - 15.5f;
+                        float distance = dx * dx + dy * dy;
+                        Color32 color;
+                        if (distance > 13.5f * 13.5f)
+                        {
+                            color = dark;
+                        }
+                        else if (distance >= 12.0f * 12.0f)
+                        {
+                            color = glow;
+                        }
+                        else if ((x + y + (hash % 7)) % 9 == 0 || (x - y + ((hash >> 3) % 7)) % 11 == 0)
+                        {
+                            color = rune;
+                        }
+                        else if (distance <= 4.0f * 4.0f)
+                        {
+                            color = new Color32(255, 255, 255, 255);
+                        }
+                        else
+                        {
+                            color = background;
+                        }
+
+                        pixels[y * size + x] = color;
+                    }
+                }
+
+                texture.SetPixels32(pixels);
+                texture.Apply();
+                return Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f));
             }
             catch (Exception e)
             {
-                LogWarning("Powers tab layout update failed: " + e.Message);
+                LogWarning("Procedural icon failed for " + deityId + ": " + e.Message);
+                return null;
             }
-
-            _buttonsRegistered = true;
-            LogInfo("Buttons attached: " + attached + "/" + DivineData.All.Count);
         }
     }
 }

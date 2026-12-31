@@ -3,8 +3,8 @@ using System;
 namespace DivineGodMod
 {
     /// <summary>
-    /// Builds and registers divine_core plus one exclusive trait per deity.
-    /// All stat ids used here exist in the vanilla BaseStatsLibrary.
+    /// Registers divine_core, one exclusive combat trait per deity, Tiamat's
+    /// form traits, and the follower marker used by her kingdom.
     /// </summary>
     public static class DivineTraits
     {
@@ -27,6 +27,9 @@ namespace DivineGodMod
                     Main.LogError("Failed to register trait " + deity.TraitId + ": " + e.Message);
                 }
             }
+
+            RegisterTiamatForms();
+            RegisterVisualForms();
         }
 
         private static void RegisterCore()
@@ -57,11 +60,74 @@ namespace DivineGodMod
             trait.base_stats["multiplier_damage"] = deity.DamageMult;
             trait.base_stats["armor"] = deity.ArmorBonus;
             trait.base_stats["speed"] = deity.SpeedBonus;
-            trait.base_stats["scale"] = deity.ScaleBonus;
             trait.base_stats["lifespan"] = deity.LifespanBonus;
-            trait.base_stats["multiplier_lifespan"] = deity.LifespanMult;
-            ApplyAura(trait, deity.Aura);
+            trait.base_stats["multiplier_lifespan"] = 5f;
+            trait.base_stats["scale"] = deity.Scale > 1f ? deity.Scale - 1f : 0f;
+            trait.can_be_given = true;
+
+            DeityDef captured = deity;
+            trait.action_attack_target = delegate(BaseSimObject self, BaseSimObject target, WorldTile tile)
+            {
+                WorldTile effectTile = target != null && target.current_tile != null ? target.current_tile : tile;
+                DivineAnimations.PlayAnimation(captured.AttackAnimationId, effectTile, self != null ? self.a : null);
+                return DivineEffects.RunAttack(captured, self, target, tile);
+            };
+
+            if (deity.DeityId == DivineData.TiamatId)
+            {
+                trait.action_special_effect = TiamatManager.Tick;
+                trait.special_effect_interval = 60f;
+            }
+
             return trait;
+        }
+
+        private static void RegisterTiamatForms()
+        {
+            AddSimpleTrait("divine_tiamat_serpent", 3000f, 20f, 10f, 15f, 0f, null);
+            AddSimpleTrait("divine_tiamat_druid", 1500f, 5f, 5f, 3f, 0f, ActionLibrary.healingAuraEffect);
+            AddSimpleTrait("divine_tiamat_golem", 5000f, 25f, 40f, -2f, 0f, null);
+            AddSimpleTrait("divine_tiamat_wanderer", 1000f, 10f, 5f, 12f, 0f, null);
+            AddSimpleTrait("divine_tiamat_dragon_form", 3000f, 30f, 15f, 0f, 0f, null);
+            AddSimpleTrait("divine_tiamat_follower", 200f, 10f, 2f, 0f, 0f, null);
+        }
+
+        private static void RegisterVisualForms()
+        {
+            AddSimpleTrait("divine_pangu_form", 1000f, 10f, 10f, 0f, 0f, null);
+            AddSimpleTrait("divine_cthulhu_form", 1000f, 10f, 10f, 0f, 0f, null);
+            AddSimpleTrait("divine_azathoth_form", 1000f, 10f, 5f, 0f, 0f, null);
+            AddSimpleTrait("divine_typhon_form", 1500f, 15f, 10f, 0f, 0f, null);
+            AddSimpleTrait("divine_apophis_form", 1500f, 15f, 10f, 0f, 0f, null);
+            AddSimpleTrait("divine_balor_form", 1000f, 10f, 10f, 0f, 0f, null);
+            AddSimpleTrait("divine_jormungandr_form", 1500f, 15f, 10f, 0f, 0f, null);
+            AddSimpleTrait("divine_orochi_form", 1500f, 15f, 10f, 0f, 0f, null);
+            AddSimpleTrait("divine_gonggong_form", 1000f, 10f, 5f, 0f, 0f, null);
+        }
+
+        private static void AddSimpleTrait(string id, float health, float damage, float armor, float speed, float scale, WorldAction special)
+        {
+            try
+            {
+                ActorTrait trait = NewTrait(id);
+                trait.base_stats["health"] = health;
+                trait.base_stats["damage"] = damage;
+                trait.base_stats["armor"] = armor;
+                trait.base_stats["speed"] = speed;
+                trait.base_stats["scale"] = scale;
+                if (special != null)
+                {
+                    trait.action_special_effect = special;
+                    trait.special_effect_interval = 8f;
+                }
+
+                AssetManager.traits.add(trait);
+                Main.LogInfo("Registered trait: " + id);
+            }
+            catch (Exception e)
+            {
+                Main.LogError("Failed to register trait " + id + ": " + e.Message);
+            }
         }
 
         private static ActorTrait NewTrait(string id)
@@ -75,153 +141,9 @@ namespace DivineGodMod
             trait.rate_birth = 0;
             trait.rate_acquire_grow_up = 0;
             trait.rate_inherit = 0;
-            trait.can_be_given = true;
+            trait.can_be_given = false;
             trait.base_stats = new BaseStats();
             return trait;
-        }
-
-        private static void ApplyAura(ActorTrait trait, DivineAura aura)
-        {
-            switch (aura)
-            {
-                case DivineAura.Heal:
-                    trait.action_special_effect = HealAura;
-                    trait.special_effect_interval = 8f;
-                    break;
-                case DivineAura.Sun:
-                    trait.action_special_effect = ActionLibrary.sunblessedEffect;
-                    trait.special_effect_interval = 5f;
-                    break;
-                case DivineAura.Regeneration:
-                    trait.action_special_effect = ActionLibrary.regenerationEffect;
-                    trait.special_effect_interval = 6f;
-                    break;
-                case DivineAura.Destruction:
-                    trait.action_special_effect = DestructionAura;
-                    trait.special_effect_interval = 20f;
-                    break;
-                case DivineAura.Vegetation:
-                    trait.action_special_effect = VegetationAura;
-                    trait.special_effect_interval = 15f;
-                    break;
-                case DivineAura.Teleport:
-                    trait.action_special_effect = TeleportAura;
-                    trait.special_effect_interval = 20f;
-                    break;
-                case DivineAura.Lightning:
-                    trait.action_special_effect = LightningAura;
-                    trait.special_effect_interval = 15f;
-                    break;
-                case DivineAura.Madness:
-                    trait.action_special_effect = MadnessAura;
-                    trait.special_effect_interval = 10f;
-                    break;
-            }
-        }
-
-        private static bool HealAura(BaseSimObject target, WorldTile tile)
-        {
-            if (tile == null || target == null)
-            {
-                return false;
-            }
-
-            return ActionLibrary.healingAuraEffect(target, tile);
-        }
-
-        private static bool DestructionAura(BaseSimObject target, WorldTile tile)
-        {
-            if (tile == null || target == null)
-            {
-                return false;
-            }
-
-            bool pushed = ActionLibrary.megaHeartbeat(target, tile);
-            ActionLibrary.castLightning(target, null, tile);
-            return pushed;
-        }
-
-        private static bool VegetationAura(BaseSimObject target, WorldTile tile)
-        {
-            if (tile == null || tile.Type == null || !tile.Type.ground)
-            {
-                return false;
-            }
-
-            return ActionLibrary.tryToGrowTree(target, tile);
-        }
-
-        private static bool TeleportAura(BaseSimObject target, WorldTile tile)
-        {
-            if (target == null || !target.isAlive())
-            {
-                return false;
-            }
-
-            if (!Randy.randomChance(0.25f))
-            {
-                return false;
-            }
-
-            return ActionLibrary.teleportRandom(target, target, tile);
-        }
-
-        private static bool LightningAura(BaseSimObject target, WorldTile tile)
-        {
-            Actor actor = target as Actor;
-            if (tile == null || actor == null)
-            {
-                return false;
-            }
-
-            if (!Randy.randomChance(0.5f))
-            {
-                return false;
-            }
-
-            MapBox.spawnLightningSmall(tile, 0.15f, actor);
-            return true;
-        }
-
-        private static bool MadnessAura(BaseSimObject target, WorldTile tile)
-        {
-            if (tile == null || target == null)
-            {
-                return false;
-            }
-
-            bool affected = false;
-            try
-            {
-                foreach (Actor other in Finder.getUnitsFromChunk(tile, 1, 7f))
-                {
-                    if (other == null || other == target || !other.isAlive())
-                    {
-                        continue;
-                    }
-
-                    if (other.hasTrait(DivineData.CoreTraitId))
-                    {
-                        continue;
-                    }
-
-                    if (!Randy.randomChance(0.2f))
-                    {
-                        continue;
-                    }
-
-                    if (other.addTrait("madness"))
-                    {
-                        affected = true;
-                    }
-                }
-            }
-            catch (Exception)
-            {
-                return false;
-            }
-
-            return affected;
         }
     }
 }

@@ -3,8 +3,8 @@ using System;
 namespace DivineGodMod
 {
     /// <summary>
-    /// Registers one GodPower per deity. Every click delegates to the single
-    /// DivineSummoner.Summon path so spawn logic is never duplicated.
+    /// Registers one summon power per deity. Every click goes through the same
+    /// summon path and then fires that deity's one-shot summon effect.
     /// </summary>
     public static class DivinePowers
     {
@@ -17,13 +17,23 @@ namespace DivineGodMod
                 {
                     GodPower power = new GodPower();
                     power.id = deity.PowerId;
-                    power.name = deity.PowerId;
-                    power.path_icon = "iconDivineLight";
+                    power.name = "Summon " + deity.DisplayName;
+                    power.path_icon = deity.IconPath;
 
-                    string deityId = deity.DeityId;
+                    DeityDef captured = deity;
                     power.click_special_action = delegate(WorldTile tile, string powerId)
                     {
-                        DivineSummoner.Summon(deityId, tile);
+                        try
+                        {
+                            DivineAnimations.PlayAnimation(captured.SummonAnimationId, tile, null);
+                            Actor actor = DivineSummoner.Summon(captured.DeityId, tile);
+                            DivineEffects.RunSummon(captured, tile, actor);
+                        }
+                        catch (Exception e)
+                        {
+                            Main.LogError("Summon " + captured.DeityId + " failed: " + e.Message);
+                        }
+
                         return true;
                     };
 

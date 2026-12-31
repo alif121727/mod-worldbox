@@ -43,6 +43,62 @@ namespace UnityEngine
 
     public class Sprite : Object
     {
+        public static Sprite Create(Texture2D pTexture, Rect pRect, Vector2 pPivot)
+        {
+            return null;
+        }
+    }
+
+    public struct Rect
+    {
+        public float x;
+        public float y;
+        public float width;
+        public float height;
+
+        public Rect(float pX, float pY, float pWidth, float pHeight)
+        {
+            x = pX;
+            y = pY;
+            width = pWidth;
+            height = pHeight;
+        }
+    }
+
+    public struct Color32
+    {
+        public byte r;
+        public byte g;
+        public byte b;
+        public byte a;
+
+        public Color32(byte pR, byte pG, byte pB, byte pA)
+        {
+            r = pR;
+            g = pG;
+            b = pB;
+            a = pA;
+        }
+    }
+
+    public enum TextureFormat
+    {
+        RGBA32
+    }
+
+    public class Texture2D : Object
+    {
+        public Texture2D(int pWidth, int pHeight, TextureFormat pFormat, bool pMipChain)
+        {
+        }
+
+        public void SetPixels32(Color32[] pColors)
+        {
+        }
+
+        public void Apply()
+        {
+        }
     }
 
     public struct Vector2
@@ -201,6 +257,8 @@ public delegate bool WorldAction(BaseSimObject pTarget = null, WorldTile pTile =
 
 public delegate bool PowerActionWithID(WorldTile pTile, string pPowerId);
 
+public delegate bool AttackAction(BaseSimObject pSelf, BaseSimObject pTarget, WorldTile pTile = null);
+
 public class ActorTrait : Asset
 {
     public string path_icon;
@@ -208,6 +266,7 @@ public class ActorTrait : Asset
     public TraitType type;
     public BaseStats base_stats;
     public WorldAction action_special_effect;
+    public AttackAction action_attack_target;
     public float special_effect_interval;
     public bool is_mutation_box_allowed;
     public int rate_birth;
@@ -244,24 +303,92 @@ public class PowerLibrary : AssetLibrary<GodPower>
 {
 }
 
+public class ActorAsset : Asset
+{
+}
+
+public class ActorAssetLibrary : AssetLibrary<ActorAsset>
+{
+}
+
 public static class AssetManager
 {
     public static ActorTraitLibrary traits;
     public static PowerLibrary powers;
+    public static ActorAssetLibrary actor_library;
 }
 
 public class TileType
 {
     public bool ground;
+    public bool liquid;
+    public bool grass;
+    public bool rocks;
+    public bool mountains;
+}
+
+public class City : Asset
+{
+}
+
+public class TileZone
+{
+    public City city;
 }
 
 public class WorldTile
 {
     public UnityEngine.Vector2Int pos;
     public TileType Type;
+    public TileZone zone;
 
     public void setTileType(string pType)
     {
+    }
+}
+
+public class KingdomData
+{
+    public string name;
+}
+
+public class Kingdom : Asset
+{
+    public KingdomData data = new KingdomData();
+    public bool wild;
+}
+
+public class KingdomManager
+{
+    public Kingdom makeNewCivKingdom(Actor pActor, string pID = null, bool pLog = true)
+    {
+        return null;
+    }
+}
+
+public class ProjectileManager
+{
+    public Projectile spawn(BaseSimObject pInitiator, BaseSimObject pTargetObject, string pAssetID,
+        UnityEngine.Vector3 pLaunchPosition, UnityEngine.Vector3 pTargetPosition, float pTargetZ = 0f,
+        float pStartPosZ = 0.25f)
+    {
+        return null;
+    }
+}
+
+public class Projectile
+{
+}
+
+public class BaseEffect : UnityEngine.Object
+{
+}
+
+public static class EffectsLibrary
+{
+    public static BaseEffect spawnAtTile(string pID, WorldTile pTile, float pScale)
+    {
+        return null;
     }
 }
 
@@ -273,13 +400,29 @@ public static class World
 public class MapBox
 {
     public ActorManager units;
+    public ProjectileManager projectiles = new ProjectileManager();
+    public KingdomManager kingdoms = new KingdomManager();
 
     public WorldTile GetTile(int pX, int pY)
     {
         return null;
     }
 
+    public double getCurWorldTime()
+    {
+        return 0.0;
+    }
+
+    public static void spawnLightningBig(WorldTile pTile, float pScale = 0.25f, Actor pActor = null)
+    {
+    }
+
     public static void spawnLightningSmall(WorldTile pTile, float pScale = 0.25f, Actor pActor = null)
+    {
+    }
+
+    public void applyForceOnTile(WorldTile pTile, int pRad = 10, float pForceAmount = 1.5f, bool pForceOut = true,
+        int pDamage = 0, string[] pIgnoreKingdoms = null, BaseSimObject pByWho = null)
     {
     }
 }
@@ -292,6 +435,11 @@ public class ActorManager
     {
         return null;
     }
+}
+
+public enum AttackType
+{
+    Other
 }
 
 public class BaseSimObject : UnityEngine.Object
@@ -308,6 +456,10 @@ public class BaseSimObject : UnityEngine.Object
 public class Actor : BaseSimObject
 {
     public long id;
+    public UnityEngine.Vector2 current_position;
+    public ActorAsset asset;
+    public Kingdom kingdom;
+    public City city;
 
     public bool addTrait(string pTraitId, bool pRemoveOpposites = false)
     {
@@ -317,6 +469,18 @@ public class Actor : BaseSimObject
     public bool hasTrait(string pTraitId)
     {
         return false;
+    }
+
+    public void removeTrait(string pTraitId)
+    {
+    }
+
+    public void setAsset(ActorAsset pAsset)
+    {
+    }
+
+    public void dieAndDestroy(AttackType pType)
+    {
     }
 
     public void setName(string pName, bool pTrack = true)
@@ -331,42 +495,7 @@ public static class ActionLibrary
         return true;
     }
 
-    public static bool sunblessedEffect(BaseSimObject pTarget, WorldTile pTile = null)
-    {
-        return true;
-    }
-
-    public static bool regenerationEffect(BaseSimObject pTarget, WorldTile pTile = null)
-    {
-        return true;
-    }
-
-    public static bool megaHeartbeat(BaseSimObject pTarget, WorldTile pTile = null)
-    {
-        return true;
-    }
-
     public static bool tryToGrowTree(BaseSimObject pTarget, WorldTile pTile = null)
-    {
-        return true;
-    }
-
-    public static bool teleportRandom(BaseSimObject pSelf, BaseSimObject pTarget, WorldTile pTile = null)
-    {
-        return true;
-    }
-
-    public static bool castLightning(BaseSimObject pSelf, BaseSimObject pTarget, WorldTile pTile = null)
-    {
-        return true;
-    }
-
-    public static bool castSpawnSkeleton(BaseSimObject pSelf, BaseSimObject pTarget, WorldTile pTile = null)
-    {
-        return true;
-    }
-
-    public static bool castSpawnFertilizer(BaseSimObject pSelf, BaseSimObject pTarget, WorldTile pTile = null)
     {
         return true;
     }
@@ -386,6 +515,11 @@ public static class Randy
     public static bool randomChance(float pChance)
     {
         return true;
+    }
+
+    public static int randomInt(int pMinInclusive, int pMaxExclusive)
+    {
+        return pMinInclusive;
     }
 }
 
