@@ -129,6 +129,20 @@ namespace DivineGodMod
             {
                 Main.LogError("Failed to register trait " + DragonkinManager.HybridTraitId + ": " + e.Message);
             }
+
+            try
+            {
+                ActorTrait lineage = NewTrait(DragonkinManager.LineageTraitId);
+                lineage.base_stats["health"] = 500f;
+                lineage.base_stats["damage"] = 10f;
+                lineage.base_stats["intelligence"] = 10f;
+                AssetManager.traits.add(lineage);
+                Main.LogInfo("Registered trait: " + DragonkinManager.LineageTraitId);
+            }
+            catch (Exception e)
+            {
+                Main.LogError("Failed to register trait " + DragonkinManager.LineageTraitId + ": " + e.Message);
+            }
         }
 
         private static void RegisterTiamatForms()

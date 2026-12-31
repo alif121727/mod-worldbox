@@ -413,5 +413,7 @@
   "trait_dragonkin_core": "Dragonkin",
   "trait_dragonkin_core_info": "Born of the dragon race. Immortal, super-intelligent, and able to take another WorldBox form while remaining Dragonkin.",
   "trait_dragonkin_hybrid": "Dragonkin Hybrid",
-  "trait_dragonkin_hybrid_info": "A human-dragon hybrid body: stronger, faster, and more resilient than either parent."
+  "trait_dragonkin_hybrid_info": "A human-dragon hybrid body: stronger, faster, and more resilient than either parent.",
+  "trait_dragonkin_tiamat_lineage": "Tiamat Lineage",
+  "trait_dragonkin_tiamat_lineage_info": "Dragonkin are the subrace of Tiamat, Mother of All Dragons. Her blood grants them immortality, intelligence, and shapeshifting."
 }

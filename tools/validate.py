@@ -179,6 +179,8 @@ def main():
         "trait_dragonkin_core_info",
         "trait_dragonkin_hybrid",
         "trait_dragonkin_hybrid_info",
+        "trait_dragonkin_tiamat_lineage",
+        "trait_dragonkin_tiamat_lineage_info",
     ):
         if key not in locale:
             return fail("missing core locale key: " + key)
@@ -210,7 +212,7 @@ def main():
     if not dragonkin.exists():
         return fail("missing DragonkinManager.cs")
     dragonkin_source = dragonkin.read_text(encoding="utf-8")
-    for marker in ("TraitId = \"dragonkin_core\"", "race = \"dragon\"", "ShiftTo", "FormId"):
+    for marker in ("TraitId = \"dragonkin_core\"", "LineageTraitId = \"dragonkin_tiamat_lineage\"", "race = \"dragon\"", "ShiftTo", "FormId"):
         if marker not in dragonkin_source:
             return fail("Dragonkin manager missing marker: " + marker)
     tiamat_source = (ROOT / "DivineGodMod" / "TiamatManager.cs").read_text(encoding="utf-8")

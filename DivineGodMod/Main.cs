@@ -13,7 +13,7 @@ namespace DivineGodMod
 
         protected override void OnModLoad()
         {
-            LogInfo("Divine God Mod 2.9.0 loading");
+            LogInfo("Divine God Mod 2.9.1 loading");
             try
             {
                 DivineTraits.Register();

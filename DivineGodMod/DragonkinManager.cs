@@ -12,6 +12,7 @@ namespace DivineGodMod
     {
         public const string TraitId = "dragonkin_core";
         public const string HybridTraitId = "dragonkin_hybrid";
+        public const string LineageTraitId = "dragonkin_tiamat_lineage";
         public const string BaseSpeciesId = "dragonkin";
         public const string HybridSpeciesId = "dragonkin_hybrid";
 
@@ -32,6 +33,7 @@ namespace DivineGodMod
                 if (dragon != null)
                 {
                     AddTrait(dragon, TraitId);
+                    AddTrait(dragon, LineageTraitId);
                 }
                 AdoptDragonAssets();
 
@@ -125,6 +127,7 @@ namespace DivineGodMod
 
                 actor.setAsset(form);
                 actor.addTrait(TraitId);
+                actor.addTrait(LineageTraitId);
                 Main.LogInfo("Dragonkin shifted: " + actor.getName() + " -> " + formId
                     + " (source=" + sourceId + ", race=dragon)");
                 return true;
@@ -187,6 +190,7 @@ namespace DivineGodMod
                 if (asset.id == "dragon" || asset.race == "dragon")
                 {
                     AddTrait(asset, TraitId);
+                    AddTrait(asset, LineageTraitId);
                 }
             }
         }
@@ -207,6 +211,7 @@ namespace DivineGodMod
                 if (actor.asset.id == "dragon" || actor.asset.race == "dragon")
                 {
                     actor.addTrait(TraitId);
+                    actor.addTrait(LineageTraitId);
                 }
             }
         }
@@ -342,6 +347,7 @@ namespace DivineGodMod
             form.race = "dragon";
             form.name_locale = formId == HybridSpeciesId ? HybridSpeciesId : BaseSpeciesId;
             AddTrait(form, TraitId);
+            AddTrait(form, LineageTraitId);
             if (formId == HybridSpeciesId)
             {
                 AddTrait(form, HybridTraitId);
