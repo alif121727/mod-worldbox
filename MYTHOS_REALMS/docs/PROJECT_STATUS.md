@@ -2,7 +2,7 @@
 
 Phase: 3 — Published
 Status: **RELEASED / RUNTIME BLOCKED**
-Last updated: 2027-01-01 (3.1.0 divine presentation and power pass)
+Last updated: 2027-01-01 (3.2.0 Combat Gods integration)
 
 ## Completed
 
@@ -46,6 +46,12 @@ Last updated: 2027-01-01 (3.1.0 divine presentation and power pass)
 - Sun Wukong now spawns as a scaled human instead of a plain monkey.
 - Tiamat now keeps a dragon form on water and land instead of becoming a snake.
 
+## 3.2.0 — Combat Gods integration
+
+- Bundled Combat Gods 1.0.7 under `vendor/CombatGods`; release archive now contains both `MythosRealms/` and `CombatGods/`.
+- `CombatGodsBridge` grants every deity a Combat Gods tier and school based on Divine rank and attack domain.
+- Supreme/Elder → Combat God; Greater/Lesser → Grandmaster; Demigod → Master.
+- Fallback Divine Combat remains when Combat Gods is absent.
 ## Still not verified
 
 - Real game compile, startup, save/load, UI, and performance.

@@ -1,63 +1,75 @@
-# Mythos Realms 3.1.0 — Divine presentation and power pass
+# Mythos Realms 3.2.0 — Combat Gods integration
 
 Released 2027-01-01.
 
 ## Release
 
-https://github.com/alif121727/mod-worldbox/releases/tag/v3.1.0
+https://github.com/alif121727/mod-worldbox/releases/tag/v3.2.0
 
 ## Contents
 
-- `MythosRealms-3.1.0.zip` — install into `WorldBox/Mods/`; NML compiles `Code/` on startup.
-- `SHA256SUMS.txt` — archive checksum.
-- SHA-256: `534b3daf7994cf411672a050f967e2b1e607fbbbaa7751b9fc806d866250f181`
-
-## Changed
-
-- Added three separate summon tabs: **Dewa Baik**, **Dewa Jahat**, and **Dewa Netral**.
-- Moved 18 ambiguous deities to Neutral: death, war, trickster, and primordial figures no longer sit in the good tab by default.
-- Replaced the 19 mythos groups with five rank groups: Supreme God, Elder God, Greater God, Lesser God, Demigod.
-- Removed the old mythos text separators that made the power strip uneven.
-- Every summon tooltip now shows rank, alignment, summon effect, attack effect, HP, damage, armor, and speed.
-- Every summon now has a visible arrival: deities without a bespoke summon effect create a divine shockwave.
-- Divine auras apply pressure on every pulse, add lightning pressure to most enemy contacts, heal allies more often, and trigger wrath sooner.
-- Sun Wukong now spawns as a scaled human deity instead of a plain animal monkey.
-- Tiamat now keeps a dragon form on water and land instead of becoming a snake.
-
-## Preserved
-
-- 75 deities, 75 summon powers, 32 divine kingdoms, 19 mythologies.
-- Dragonkin, Tiamat forms, divine combat, divine duels, divine artifacts.
-- Fantasy Realms 2.5.0: guilds, buildings, castles, professions, heroes, magic schools, weapons, armor, goods, dungeons, knight orders, Temple Order, and world systems.
+- `MythosRealms-3.2.0.zip` contains **two mod folders**:
+  - `MythosRealms/` — deities, divine identities, alignment tabs, kingdoms, and Fantasy Realms.
+  - `CombatGods/` — bundled Combat Gods 1.0.7, used for deity combat.
+- SHA-256: `a3e5521f49d020af2aa41ca83335190ec367465256271ae0ad66fc02525584c2`
 
 ## Install
 
-Extract so the final path is exactly:
+Extract into `WorldBox/Mods` so both final paths exist:
 
 ```text
 WorldBox/Mods/MythosRealms/mod.json
+WorldBox/Mods/CombatGods/mod.json
 ```
 
-Do not leave the ZIP wrapper:
-
-```text
-WorldBox/Mods/MythosRealms-3.1.0/MythosRealms/mod.json
-```
-
-Clear the NML compiled cache after replacing the folder:
+Then clear:
 
 ```text
 WorldBox/worldbox_Data/StreamingAssets/mods/NML/CompiledMods
 ```
 
+## Deity combat now uses Combat Gods
+
+Every summoned deity is handed a Combat Gods tier and school by `CombatGodsBridge`:
+
+| Divine rank | Combat Gods tier |
+|---|---|
+| Supreme God | Combat God |
+| Elder God | Combat God |
+| Greater God | Grandmaster |
+| Lesser God | Grandmaster |
+| Demigod | Master |
+
+Attack domains map to schools:
+
+- Lightning → Tempest Leg
+- Projectile → Hunter's Way
+- Area blast / bone spikes → Earth Breaker
+- Multi-strike → Thousand Blades
+- Status / fear / madness / soul drain → Phantom Step
+- Poison mist → Phantom Step
+- Black flame → Earth Breaker
+- Dragon breath / plague / support → Spirit Pact
+
+The result is that deities use Combat Gods' tactical move selection, anime techniques, duels, pressure auras, and God abilities instead of only the fallback aura. The fallback Divine Combat layer remains available if Combat Gods is missing, but the intended experience is both folders installed.
+
+## Retained from 3.1.0
+
+- Good, Evil, and Neutral tabs; 18 ambiguous deities in Neutral.
+- Five rank groups per tab.
+- Summon tooltips with rank, alignment, effects, HP, damage, armor, and speed.
+- Divine arrival shockwave and stronger fallback aura.
+- Sun Wukong uses a scaled human species.
+- Tiamat remains a dragon on water and land.
+
 ## Verification performed
 
 - Static check: 119 C# files, 75 deities, 6,008 assets, 0 errors, 0 warnings.
-- Locale JSON parses and contains the new neutral tab keys plus 75 updated summon tooltips.
-- Archive contains 6,134 entries with root `mod.json` and the 3.1.0 source.
-- No game installation change is made by this workspace.
+- Combat Gods bundle: 963 files, including its own `mod.json`, code, locales, and assets.
+- Archive: 7,097 entries with both `MythosRealms/` and `CombatGods/` roots.
+- `CombatGodsBridge` tier and school ids verified against Combat Gods 1.0.7 source.
 
 ## Not verified here
 
-- No WorldBox 0.51.2 assemblies are available in this workspace, so the changed source has not been recompiled locally against the real game.
-- Real in-game tab layout, summon behavior, save/load, and performance still need a test on the game machine.
+- WorldBox 0.51.2 assemblies are not present in this workspace, so the combined source has not been compiled by the real game.
+- In-game tab layout, Combat Gods load order, deity move behavior, save/load, and performance still need a game-machine test.
