@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.0 — Combat Gods integration
+
+- Bundled Combat Gods 1.0.7 as a separate `CombatGods` mod folder; install both folders under `WorldBox/Mods`.
+- Every summoned deity now receives a Combat Gods tier and school through `CombatGodsBridge`.
+- Supreme and Elder deities receive `sakuga_tier_god`; Greater and Lesser receive `sakuga_tier_grandmaster`; Demigods receive at least `sakuga_tier_master`.
+- Deity attack domains map to Combat Gods schools: lightning to Tempest Leg, projectiles to Hunter's Way, area/blunt to Earth Breaker, multi-strikes to Thousand Blades, status/illusion to Phantom Step, and support/dragon/plague to Spirit Pact.
+- Combat Gods now supplies the tactical move selection, anime techniques, duels, pressure auras, and God abilities; the fallback Divine Combat aura remains for installations without Combat Gods.
+- Updated the release archive to contain both `MythosRealms/` and `CombatGods/` roots.
+
 ## 3.1.0 — Divine presentation and power pass
 
 - Split the summon menu into three explicit tabs: Good, Evil, and Neutral, so death, war, trickster, and primordial deities no longer sit in the good tab by default.

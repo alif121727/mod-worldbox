@@ -84,3 +84,10 @@
 - Strengthened aura pressure, lightning, ally healing, and wrath frequency.
 - Wukong now uses a scaled human species; Tiamat uses dragon on water and land.
 - Rebuilt `MythosRealms-3.1.0.zip`; SHA-256 `534b3daf7994cf411672a050f967e2b1e607fbbbaa7751b9fc806d866250f181`.
+
+## 2027-01-01 — 3.2.0 Combat Gods integration
+
+- Added `vendor/CombatGods` (Combat Gods 1.0.7, 963 files) and bundled it as a separate `CombatGods` mod folder in the release.
+- Updated `CombatGodsBridge` to use Divine rank for tiers: Supreme/Elder → Combat God, Greater/Lesser → Grandmaster, Demigod → Master.
+- Mapped deity attack domains to Combat Gods schools; verified ids against `Tiers.cs` and `Schools.cs`.
+- Built `MythosRealms-3.2.0.zip` with both `MythosRealms/` and `CombatGods/` roots; SHA-256 `a3e5521f49d020af2aa41ca83335190ec367465256271ae0ad66fc02525584c2`.

@@ -3,10 +3,11 @@ using System;
 namespace DivineGodMod
 {
     /// <summary>
-    /// Optional bridge to Combat Gods. Divine God's own DivineCombat layer is
-    /// always active; when Combat Gods is installed, this bridge additionally
-    /// gives each summoned deity its tier and a suitable school. There is no
-    /// compile-time dependency on the Sakuga assembly.
+    /// Bridge to the bundled Combat Gods (Sakuga) mod. Every summoned deity
+    /// receives a Combat Gods tier and school, so Combat Gods supplies the
+    /// anime move set, tactical AI, duels, and God abilities while Divine God
+    /// supplies the deity identity, alignment, aura, and summon powers.
+    /// There is no compile-time dependency on the Sakuga assembly.
     /// </summary>
     public static class CombatGodsBridge
     {
@@ -34,10 +35,16 @@ namespace DivineGodMod
             _checked = true;
             try
             {
-                _available = AssetManager.traits != null && AssetManager.traits.get("sakuga_tier_god") != null;
+                _available = AssetManager.traits != null
+                    && AssetManager.traits.get("sakuga_tier_god") != null
+                    && AssetManager.traits.get("sakuga_school_iron_fist") != null;
                 if (_available)
                 {
-                    Main.LogInfo("Combat Gods bridge active: optional tier and school added on top of Divine Combat.");
+                    Main.LogInfo("Combat Gods bridge active: deity tiers and schools are applied to every summon.");
+                }
+                else
+                {
+                    Main.LogWarning("Combat Gods is not loaded; deity summons keep the fallback Divine Combat layer. Install the bundled CombatGods folder.");
                 }
             }
             catch (Exception e)
@@ -67,19 +74,17 @@ namespace DivineGodMod
 
         private static string TierTrait(DeityDef deity)
         {
-            if (deity.HealthBonus >= 9000f)
+            switch (DivineCombat.RankOf(deity))
             {
-                return "sakuga_tier_god";
+                case DivineRank.Supreme:
+                case DivineRank.Elder:
+                    return "sakuga_tier_god";
+                case DivineRank.Greater:
+                case DivineRank.Lesser:
+                    return "sakuga_tier_grandmaster";
+                default:
+                    return "sakuga_tier_master";
             }
-            if (deity.HealthBonus >= 6500f)
-            {
-                return "sakuga_tier_grandmaster";
-            }
-            if (deity.HealthBonus >= 5000f)
-            {
-                return "sakuga_tier_master";
-            }
-            return "sakuga_tier_expert";
         }
 
         private static string SchoolTrait(DeityDef deity)
@@ -106,6 +111,7 @@ namespace DivineGodMod
                 case DivineAttackEffect.None:
                     return "sakuga_school_spirit_pact";
                 case DivineAttackEffect.PoisonMist:
+                    return "sakuga_school_phantom_step";
                 case DivineAttackEffect.BlackFlame:
                     return "sakuga_school_earth_breaker";
                 default:
