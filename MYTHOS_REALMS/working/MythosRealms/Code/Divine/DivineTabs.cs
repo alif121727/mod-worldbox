@@ -19,8 +19,8 @@ namespace DivineGodMod
 
         private static readonly string[] RankGroups =
         {
-            "Father of Gods", "Primordial", "Pantheon Sovereign", "Major God",
-            "Strong God", "Lesser God", "Demigod"
+            "Father of Gods", "Outer God", "Primordial", "Pantheon Sovereign",
+            "Major God", "Strong God", "Lesser God", "Demigod"
         };
 
         private static readonly string[] AlignmentOrder = { "good", "evil" };

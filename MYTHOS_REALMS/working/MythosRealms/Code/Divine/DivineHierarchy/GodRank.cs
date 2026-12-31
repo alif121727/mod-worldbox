@@ -6,12 +6,13 @@ namespace DivineGodMod
     public enum GodRank
     {
         FatherOfGods = 0,
-        Primordial = 1,
-        Sovereign = 2,
-        Major = 3,
-        Strong = 4,
-        Lesser = 5,
-        Demigod = 6
+        OuterGod = 1,
+        Primordial = 2,
+        Sovereign = 3,
+        Major = 4,
+        Strong = 5,
+        Lesser = 6,
+        Demigod = 7
     }
 
     public sealed class GodRankDef
@@ -45,7 +46,8 @@ namespace DivineGodMod
     {
         public static readonly List<GodRankDef> All = new List<GodRankDef>
         {
-            new GodRankDef(GodRank.FatherOfGods, "father_of_gods", "Father of Gods", "The First and the Pinnacle", 25000f, 300f, 8f, 7),
+            new GodRankDef(GodRank.FatherOfGods, "father_of_gods", "Father of Gods", "The First and the Pinnacle", 25000f, 300f, 8f, 8),
+            new GodRankDef(GodRank.OuterGod, "outer_god", "Outer God", "Beyond the Primordial Veil", 50000f, 500f, 20f, 7),
             new GodRankDef(GodRank.Primordial, "primordial", "Primordial", "Firstborn of Chaos", 15000f, 180f, 4.5f, 6),
             new GodRankDef(GodRank.Sovereign, "sovereign", "Pantheon Sovereign", "King or Queen of a Pantheon", 12000f, 150f, 3.5f, 5),
             new GodRankDef(GodRank.Major, "major", "Major God", "Great Divine Power", 8000f, 100f, 2.5f, 4),

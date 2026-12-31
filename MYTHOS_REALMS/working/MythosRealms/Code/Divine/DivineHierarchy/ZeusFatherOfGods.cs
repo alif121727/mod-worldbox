@@ -185,7 +185,7 @@ namespace DivineGodMod
                 }
                 float now = UnityEngine.Time.unscaledTime;
                 float last;
-                if (LastRevive.TryGetValue(__instance.id, out last) && now - last < 300f)
+                if (LastRevive.TryGetValue(__instance.id, out last) && now - last < 30f)
                 {
                     return true;
                 }

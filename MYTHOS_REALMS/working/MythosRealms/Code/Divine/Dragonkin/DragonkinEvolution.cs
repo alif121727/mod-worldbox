@@ -1,0 +1,128 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace DivineGodMod
+{
+    /// <summary>Dragonkin advancement by kills, age, and ritual. The system is
+    /// conservative: it only promotes a living Dragonkin whose current rank
+    /// trait is present, and it never demotes or changes affinity.</summary>
+    public static class DragonkinEvolution
+    {
+        private static readonly Dictionary<long, int> Kills = new Dictionary<long, int>();
+        private static readonly Dictionary<long, float> Born = new Dictionary<long, float>();
+        private static readonly Dictionary<long, int> Rituals = new Dictionary<long, int>();
+        private static float _next;
+        public static bool Enabled = true;
+
+        public static void Initialize()
+        {
+            Main.LogInfo("DragonkinEvolution initialized.");
+        }
+
+        public static void Register(Actor actor)
+        {
+            if (actor == null) return;
+            if (!Born.ContainsKey(actor.id)) Born[actor.id] = Time.unscaledTime;
+        }
+
+        public static void OnKill(Actor killer, Actor victim)
+        {
+            if (killer == null || victim == null) return;
+            if (!killer.hasTrait(DragonkinTraits.RaceTraitId)) return;
+            int count;
+            Kills.TryGetValue(killer.id, out count);
+            Kills[killer.id] = count + 1;
+        }
+
+        public static void AddRitual(Actor actor)
+        {
+            if (actor == null || !actor.hasTrait(DragonkinTraits.RaceTraitId)) return;
+            int count;
+            Rituals.TryGetValue(actor.id, out count);
+            Rituals[actor.id] = count + 1;
+            Main.LogInfo("Dragonkin ritual recorded: " + actor.getName() + " (" + (count + 1) + ")");
+        }
+
+        public static void Tick(float dt)
+        {
+            if (!Enabled) return;
+            _next -= dt;
+            if (_next > 0f) return;
+            _next = 60f;
+            try
+            {
+                if (World.world == null) return;
+                foreach (Actor actor in World.world.units.getSimpleList())
+                {
+                    if (actor == null || !actor.isAlive() || !actor.hasTrait(DragonkinTraits.RaceTraitId)) continue;
+                    Register(actor);
+                    TryEvolve(actor);
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Dragonkin evolution tick skipped: " + e.Message);
+            }
+        }
+
+        private static void TryEvolve(Actor actor)
+        {
+            string rankId = DragonkinVisual.RankOf(actor);
+            string next = NextRank(rankId);
+            if (next == null) return;
+            int kills;
+            Kills.TryGetValue(actor.id, out kills);
+            int rituals;
+            Rituals.TryGetValue(actor.id, out rituals);
+            int needKills = NeedKills(rankId);
+            int needRituals = NeedRituals(rankId);
+            if (kills < needKills || rituals < needRituals) return;
+            string element = DragonkinVisual.ElementOf(actor);
+            string oldTrait = DragonkinRanks.Get(rankId).TraitId(element);
+            DragonkinRankDef nextRank = DragonkinRanks.Get(next);
+            if (nextRank == null) return;
+            if (actor.hasTrait(oldTrait)) actor.removeTrait(oldTrait);
+            actor.addTrait(nextRank.TraitId(element));
+            actor.setActorScale(nextRank.Scale);
+            if (actor.current_tile != null)
+            {
+                Vector2 at = new Vector2(actor.current_tile.pos.x, actor.current_tile.pos.y);
+                DivineSummonEffects.Play(at, next, element, nextRank.Stars);
+                DivineScreenEffects.PlayScreenShake(0.5f, 0.8f);
+            }
+            Main.LogInfo("Dragonkin " + actor.getName() + " evolved: " + rankId + " → " + next
+                + " (kills=" + kills + ", rituals=" + rituals + "). The Dragonkin rejoice.");
+        }
+
+        private static string NextRank(string rankId)
+        {
+            if (rankId == DragonkinRanks.Half) return DragonkinRanks.Adult;
+            if (rankId == DragonkinRanks.Adult) return DragonkinRanks.Elder;
+            if (rankId == DragonkinRanks.Elder) return DragonkinRanks.Superior;
+            if (rankId == DragonkinRanks.Superior) return DragonkinRanks.King;
+            if (rankId == DragonkinRanks.King) return DragonkinRanks.God;
+            return null;
+        }
+
+        private static int NeedKills(string rankId)
+        {
+            if (rankId == DragonkinRanks.Half) return 25;
+            if (rankId == DragonkinRanks.Adult) return 75;
+            if (rankId == DragonkinRanks.Elder) return 150;
+            if (rankId == DragonkinRanks.Superior) return 300;
+            if (rankId == DragonkinRanks.King) return 1000;
+            return int.MaxValue;
+        }
+
+        private static int NeedRituals(string rankId)
+        {
+            if (rankId == DragonkinRanks.Half) return 1;
+            if (rankId == DragonkinRanks.Adult) return 2;
+            if (rankId == DragonkinRanks.Elder) return 3;
+            if (rankId == DragonkinRanks.Superior) return 4;
+            if (rankId == DragonkinRanks.King) return 5;
+            return int.MaxValue;
+        }
+    }
+}

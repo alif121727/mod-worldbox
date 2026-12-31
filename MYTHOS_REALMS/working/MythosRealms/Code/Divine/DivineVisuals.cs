@@ -453,6 +453,80 @@ namespace DivineGodMod
             }
         }
 
+        public static void DragonGodSummon(Vector2 at, Color affinity, Color gold)
+        {
+            EnsureArt();
+            for (int i = 0; i < 3; i++)
+            {
+                SpawnRing(at, i == 1 ? Color.white : (i == 0 ? gold : affinity),
+                    2.8f + i * 1.1f, 0.7f, 2.0f, i * 0.15f, -0.06f, "EffectsBack");
+            }
+            SpawnBeam(at, gold, 2.4f, 2.4f, 0f);
+            SpawnSigil(at, gold, 5.2f, 2.4f, -0.07f);
+            for (int i = 0; i < 36; i++)
+            {
+                float angle = 360f * i / 36f;
+                Vector2 dir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
+                Particle p = Spawn(_star, at + dir * UnityEngine.Random.Range(0.8f, 3.2f), UnityEngine.Random.Range(0.6f, 1.2f), 2.2f, "EffectsTop");
+                if (p == null) continue;
+                p.Vel = dir * UnityEngine.Random.Range(1.4f, 3.4f);
+                p.VZ = UnityEngine.Random.Range(0.6f, 2.2f);
+                p.Color(i % 2 == 0 ? gold : affinity, new Color(0.1f, 0f, 0.1f, 0f));
+            }
+        }
+
+        public static void DragonGodDeath(Vector2 at, Color affinity, Color gold)
+        {
+            EnsureArt();
+            for (int i = 0; i < 4; i++)
+            {
+                SpawnRing(at, i % 2 == 0 ? gold : affinity, 3.0f + i * 1.2f, 0.4f, 2.2f, i * 0.1f, -0.07f, "EffectsBack");
+            }
+            SpawnBeam(at, gold, 3.0f, 2.6f, 0f);
+            for (int i = 0; i < 30; i++)
+            {
+                float angle = 360f * i / 30f;
+                Vector2 dir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
+                Particle p = Spawn(_mote, at + dir * UnityEngine.Random.Range(0.5f, 2.8f), 0.7f, 1.4f, "EffectsTop");
+                if (p == null) continue;
+                p.Vel = dir * UnityEngine.Random.Range(1.4f, 4.0f);
+                p.VZ = UnityEngine.Random.Range(0.8f, 3.0f);
+                p.Color(affinity, gold, new Color(0.1f, 0f, 0.1f, 0f));
+            }
+        }
+
+        public static void ZeusSummon(Vector2 at)
+        {
+            EnsureArt();
+            SpawnRing(at, new Color(1f, 0.8f, 0.2f), 2.4f, 0.9f, 1.6f, 0f, -0.06f, "EffectsBack");
+            SpawnBeam(at, new Color(0.9f, 0.9f, 1f), 1.7f, 1.8f, 0.1f);
+            SpawnSigil(at, new Color(1f, 0.85f, 0.25f), 3.8f, 2.0f, -0.07f);
+            for (int i = 0; i < 22; i++)
+            {
+                Particle p = Spawn(_star, at + new Vector2(UnityEngine.Random.Range(-1.6f, 1.6f), UnityEngine.Random.Range(-1.6f, 1.6f)), 0.7f, 1.5f, "EffectsTop");
+                if (p == null) continue;
+                p.Vel = new Vector2(UnityEngine.Random.Range(-1.5f, 1.5f), UnityEngine.Random.Range(0.2f, 2.0f));
+                p.Color(new Color(0.8f, 0.9f, 1f), new Color(1f, 0.7f, 0.1f, 0f));
+            }
+        }
+
+        public static void ZeusDeath(Vector2 at)
+        {
+            EnsureArt();
+            for (int i = 0; i < 3; i++)
+            {
+                SpawnRing(at, new Color(1f, 0.7f, 0.1f), 2.4f + i * 1.0f, 0.3f, 2.0f, i * 0.12f, -0.07f, "EffectsBack");
+            }
+            SpawnBeam(at, new Color(0.8f, 0.9f, 1f), 2.4f, 2.2f, 0f);
+            for (int i = 0; i < 26; i++)
+            {
+                Particle p = Spawn(_mote, at + new Vector2(UnityEngine.Random.Range(-1.4f, 1.4f), UnityEngine.Random.Range(-1.4f, 1.4f)), 0.6f, 1.3f, "EffectsTop");
+                if (p == null) continue;
+                p.Vel = new Vector2(UnityEngine.Random.Range(-2.0f, 2.0f), UnityEngine.Random.Range(0.4f, 3.0f));
+                p.Color(new Color(0.8f, 0.9f, 1f), new Color(1f, 0.7f, 0.1f, 0f));
+            }
+        }
+
         public static void Update(float dt)
         {
             if (_root == null || dt <= 0f)
@@ -461,6 +535,12 @@ namespace DivineGodMod
             }
             try
             {
+                DragonGodSuzerain.Update(dt);
+                DivineScreenEffects.Tick(dt);
+                DivineAmbientEffects.Tick(dt);
+                DivineInteractionEffects.Tick(dt);
+                DivineSystemsRegistry.Tick(dt);
+                OuterGodManager.Tick(dt);
                 bool show = World.world != null && MapBox.isRenderGameplay();
                 if (_root.gameObject.activeSelf != show)
                 {
@@ -915,6 +995,11 @@ namespace DivineGodMod
                 {
                     return;
                 }
+                if (__instance.hasTrait("dragon_god_immortal"))
+                {
+                    DragonGodSuzerain.OnDeath(__instance);
+                    return;
+                }
                 if (__instance.hasTrait("dragonkin_race"))
                 {
                     string rankId = DragonkinVisual.RankOf(__instance);
@@ -927,8 +1012,11 @@ namespace DivineGodMod
                     return;
                 }
                 DeityDef deity = DivineData.FindForActor(__instance);
+                DivineArtifacts.DropFor(__instance);
+                OuterGodManager.OnDeath(__instance, deity);
                 if (deity != null && deity.DeityId == "zeus_olympian")
                 {
+                    ZeusVisual.ApplyDeath(__instance);
                     ZeusFatherOfGods.OnDeath(__instance);
                 }
                 DivineVisuals.Death(__instance, deity);

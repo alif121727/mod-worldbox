@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.5.0 — Divine God 3.2.0 integration
+
+- Added Dragonkin evolution by kills and rituals, with rank-trait replacement and evolution spectacle.
+- Added worship points, automatic blessing/curse, and temple-keeper fallback.
+- Added ten mythic events, thirteen legendary artifact traits, cosmic balance, avatars, Outer God rank, nineteen divine realms, and ten prophecies.
+- Outer Gods: Azathoth, Cthulhu, and Nyarlathotep moved above Primordial with 50,000 health, 500 damage, x20 multiplier, and a sixty-second return.
+- All systems are ticked from the shared runtime and preserve the 176-button layout.
+
+
+## 3.5.0 — Divine God 3.1.0 integration
+
+- Dragon God gained `dragon_god_divine`, `dragon_god_immortal`, `dragon_god_skills`, `dragon_god_servant_of_zeus`, and `dragon_god_immunity` for 38,000 health, 450 damage, x16 multiplier, unlimited ten-second revival, and six techniques.
+- Zeus gained a 64x64 crown icon, gold-blue summon/attack/death presentation, ten-lightning arrival, and a distinct one-halo silhouette.
+- Dragonkin expanded to 6 ranks x 11 affinities = 66, while 22 Brood powers fill the new Brood group.
+- Added 50 cinematic, visual, audio, UI, ambient, and interaction features in the new `Code/Divine/Effects` folder. Features degrade to logs/particles when an API is unavailable.
+- Total planned buttons remain 176: 85 deities + 1 Zeus judgment + 66 Dragonkin + 22 Brood + 2 utility.
+
+
 ## 3.4.0 — 2026-12-31
 
 - Added seven-rank divine hierarchy (`father_of_gods`, `primordial`, `sovereign`, `major`, `strong`, `lesser`, `demigod`) with rank traits and rank-grouped Good/Evil tabs.

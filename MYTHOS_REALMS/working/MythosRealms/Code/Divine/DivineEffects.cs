@@ -24,6 +24,7 @@ namespace DivineGodMod
                 try { DivineVisuals.Combat(deity, center, victim); } catch (Exception) { }
                 if (deity.DeityId == "zeus_olympian")
                 {
+                    ZeusVisual.ApplyAttack(attacker, victim);
                     ZeusFatherOfGods.OnAttack(attacker, victim);
                 }
 
@@ -551,6 +552,12 @@ namespace DivineGodMod
             {
                 Main.LogWarning("Black flame skipped: " + e.Message);
             }
+        }
+
+        public static void ApplyStatusArea(WorldTile center, float radius, string statusId)
+        {
+            try { ApplyAreaStatus(center, radius, statusId, null); }
+            catch (Exception e) { Main.LogWarning("Area status " + statusId + " skipped: " + e.Message); }
         }
 
         private static void ApplyAreaStatus(WorldTile center, float radius, string statusId, Actor source)

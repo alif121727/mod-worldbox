@@ -12,6 +12,11 @@ namespace DivineGodMod
         public const string HybridTraitId = "dragonkin_hybrid";
         public const string FollowerTraitId = "dragonkin_follower";
         public const string VassalTraitId = "dragonkin_vassal_of_olympus";
+        public const string DragonGodDivineTraitId = "dragon_god_divine";
+        public const string DragonGodImmortalTraitId = "dragon_god_immortal";
+        public const string DragonGodSkillsTraitId = "dragon_god_skills";
+        public const string DragonGodServantTraitId = "dragon_god_servant_of_zeus";
+        public const string DragonGodImmunityTraitId = "dragon_god_immunity";
         private const string Icon = "ui/Icons/actor_traits/iconDivineScar";
 
         public static void Register()
@@ -32,6 +37,11 @@ namespace DivineGodMod
             RegisterExtra(HybridTraitId, 1500f, 25f, 10f, 1f);
             RegisterExtra(FollowerTraitId, 100f, 5f, 1f, 0f);
             RegisterExtra(VassalTraitId, 0f, 0f, 0f, 0f);
+            RegisterDragonGodTraits();
+            for (int i = 0; i < Broods.All.Count; i++)
+            {
+                RegisterBrood(Broods.All[i]);
+            }
         }
 
         private static void RegisterRace()
@@ -90,11 +100,17 @@ namespace DivineGodMod
                 {
                     try
                     {
-                        DragonkinVisual.ApplyAttackVisual(self != null ? self.a : null,
-                            target != null ? target.a : null, elementId);
-                        if (!string.IsNullOrEmpty(element.StatusId) && target != null && target.a != null)
+                        Actor attacker = self != null ? self.a : null;
+                        Actor victim = target != null ? target.a : null;
+                        DragonkinVisual.ApplyAttackVisual(attacker, victim, elementId);
+                        if (capturedRank.Id == DragonkinRanks.God)
                         {
-                            DivineEffects.ApplyStatus(target.a, element.StatusId);
+                            DragonGodVisual.ApplyAttack(attacker, victim, elementId);
+                            DragonGodSkills.OnAttack(attacker, victim, elementId);
+                        }
+                        if (!string.IsNullOrEmpty(element.StatusId) && victim != null)
+                        {
+                            DivineEffects.ApplyStatus(victim, element.StatusId);
                         }
                     }
                     catch (Exception)
@@ -108,6 +124,58 @@ namespace DivineGodMod
             catch (Exception e)
             {
                 Main.LogError("Failed to register trait " + id + ": " + e.Message);
+            }
+        }
+
+        private static void RegisterDragonGodTraits()
+        {
+            RegisterExtra(DragonGodDivineTraitId, 20000f, 250f, 30f, 4f);
+            RegisterExtra(DragonGodImmortalTraitId, 5000f, 50f, 25f, 3f);
+            RegisterExtra(DragonGodSkillsTraitId, 3000f, 30f, 10f, 2f);
+            RegisterExtra(DragonGodServantTraitId, 0f, 0f, 0f, 0f);
+            try
+            {
+                if (AssetManager.traits.get(DragonGodImmunityTraitId) == null)
+                {
+                    ActorTrait immunity = NewTrait(DragonGodImmunityTraitId);
+                    immunity.base_stats["health"] = 500f;
+                    immunity.base_stats["armor"] = 20f;
+                    immunity.action_special_effect = DragonGodSuzerain.Tick;
+                    immunity.special_effect_interval = 1f;
+                    AssetManager.traits.add(immunity);
+                    Main.LogInfo("Registered trait: " + DragonGodImmunityTraitId);
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogError("Failed to register " + DragonGodImmunityTraitId + ": " + e.Message);
+            }
+        }
+
+        private static void RegisterBrood(BroodDef brood)
+        {
+            try
+            {
+                string id = brood.TraitId;
+                if (AssetManager.traits.get(id) != null)
+                {
+                    Main.LogInfo("Trait already registered, skipping: " + id);
+                    return;
+                }
+                ActorTrait trait = NewTrait(id);
+                trait.base_stats["health"] = brood.Health;
+                trait.base_stats["damage"] = brood.Damage;
+                trait.base_stats["multiplier_damage"] = brood.DamageMult;
+                trait.base_stats["armor"] = 20f;
+                trait.base_stats["speed"] = 3f;
+                trait.base_stats["scale"] = brood.Scale - 1f;
+                trait.can_be_given = true;
+                AssetManager.traits.add(trait);
+                Main.LogInfo("Registered trait: " + id);
+            }
+            catch (Exception e)
+            {
+                Main.LogError("Failed to register brood trait " + brood.Id + ": " + e.Message);
             }
         }
 

@@ -90,6 +90,7 @@ namespace DivineGodMod
             {
                 result.Add(All[i].DisplayName);
             }
+            result.Add("Brood");
             result.Add("Dragonkin Powers");
             return result;
         }

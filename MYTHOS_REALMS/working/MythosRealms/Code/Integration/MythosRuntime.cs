@@ -13,6 +13,8 @@ namespace MythosRealms
             _initialized = true;
             MedievalFantasy.WorldHooks.AddReadyHandler("mythos divine", OnWorldReady);
             try { DivineVisuals.Install(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Divine visuals install failed: " + e.Message); }
+            try { DivineFeatureRegistry.Initialize(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Feature registry failed: " + e.Message); }
+            try { DivineSystemsRegistry.Initialize(); } catch (Exception e) { DivineGodMod.Main.LogWarning("v3.2 systems failed: " + e.Message); }
             DivineGodMod.Main.LogInfo("Mythos Realms integration runtime ready");
         }
         public static void Reset()

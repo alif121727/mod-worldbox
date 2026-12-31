@@ -98,6 +98,10 @@ namespace DivineGodMod
             try
             {
                 GodHierarchyManager.OnSummon(actor, deity);
+                if (deity.DeityId == "zeus_olympian")
+                {
+                    ZeusVisual.ApplySummon(actor);
+                }
             }
             catch (Exception e)
             {
@@ -146,6 +150,7 @@ namespace DivineGodMod
             try
             {
                 DivineVisuals.Summon(deity, spawnTile, actor);
+                DivineEventManager.OnDeitySummoned(deity);
             }
             catch (Exception e)
             {

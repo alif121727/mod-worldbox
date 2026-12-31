@@ -13,6 +13,7 @@ namespace DivineGodMod
         public DragonkinElementDef Element;
         public string DisplayName;
         public Sprite Icon;
+        public string Group;
     }
 
     /// <summary>Registers sixty summon powers, the two utility powers, and their buttons.</summary>
@@ -34,6 +35,10 @@ namespace DivineGodMod
                     RegisterOne(rank, element);
                 }
             }
+            for (int i = 0; i < Broods.All.Count; i++)
+            {
+                RegisterBrood(Broods.All[i]);
+            }
             RegisterUtility(ShapeshiftPowerId, "Dragonkin Shapeshift", delegate(WorldTile tile, string id)
             {
                 return DragonkinSummoner.Shapeshift(tile);
@@ -42,13 +47,15 @@ namespace DivineGodMod
             {
                 return DragonkinSummoner.Breed(tile);
             });
-            Main.LogInfo("Dragonkin powers ready: " + All.Count + " entries including 60 summon powers");
+            Main.LogInfo("Dragonkin powers ready: " + All.Count + " entries (66 Dragonkin + 22 Brood) plus 2 utility");
         }
 
         private static void RegisterOne(DragonkinRankDef rank, DragonkinElementDef element)
         {
             string powerId = rank.PowerId(element.Id);
-            string display = rank.DisplayName + " — " + element.DisplayName;
+            string display = rank.Id == DragonkinRanks.God
+                ? DragonGodVisual.Tooltip + " — " + element.DisplayName
+                : rank.DisplayName + " — " + element.DisplayName;
             try
             {
                 if (AssetManager.powers.get(powerId) == null)
@@ -63,6 +70,7 @@ namespace DivineGodMod
                     {
                         try
                         {
+                            DivineInteractionEffects.OnPowerUsed(powerId);
                             return DragonkinSummoner.Summon(rankId, elementId, tile) != null;
                         }
                         catch (Exception e)
@@ -80,12 +88,48 @@ namespace DivineGodMod
                     Rank = rank,
                     Element = element,
                     DisplayName = display,
-                    Icon = DragonkinVisual.CreateButtonIcon(rank.Id, element.Id)
+                    Icon = rank.Id == DragonkinRanks.God
+                        ? DragonGodVisual.CreateIcon(element.Id)
+                        : DragonkinVisual.CreateButtonIcon(rank.Id, element.Id),
+                    Group = rank.DisplayName
                 });
             }
             catch (Exception e)
             {
                 Main.LogError("Failed to register Dragonkin power " + powerId + ": " + e.Message);
+            }
+        }
+
+        private static void RegisterBrood(BroodDef brood)
+        {
+            try
+            {
+                if (AssetManager.powers.get(brood.PowerId) == null)
+                {
+                    GodPower power = new GodPower();
+                    power.id = brood.PowerId;
+                    power.name = brood.DisplayName;
+                    power.path_icon = "GameResources/icons/" + brood.PowerId + ".png";
+                    string broodId = brood.Id;
+                    power.click_special_action = delegate(WorldTile tile, string id)
+                    {
+                        try { return BroodSummoner.Summon(broodId, tile) != null; }
+                        catch (Exception e) { Main.LogError("Brood summon failed: " + e.Message); return false; }
+                    };
+                    AssetManager.powers.add(power);
+                    Main.LogInfo("Registered power: " + brood.PowerId);
+                }
+                All.Add(new DragonkinPowerDef
+                {
+                    PowerId = brood.PowerId,
+                    DisplayName = brood.DisplayName,
+                    Icon = DragonkinVisual.CreateButtonIcon(DragonkinRanks.Adult, brood.Affinity),
+                    Group = "Brood"
+                });
+            }
+            catch (Exception e)
+            {
+                Main.LogError("Failed to register brood power " + brood.Id + ": " + e.Message);
             }
         }
 
@@ -142,7 +186,7 @@ namespace DivineGodMod
                     {
                         continue;
                     }
-                    tab.AddPowerButton(def.Rank.DisplayName, button);
+                    tab.AddPowerButton(def.Group, button);
                     attached++;
                 }
                 catch (Exception e)
@@ -153,7 +197,7 @@ namespace DivineGodMod
 
             AttachUtility(tab, ShapeshiftPowerId, "Dragonkin Powers", fallbackIcon, ref attached);
             AttachUtility(tab, BreedingPowerId, "Dragonkin Powers", fallbackIcon, ref attached);
-            Main.LogInfo("Dragonkin buttons attached: " + attached + "/62");
+            Main.LogInfo("Dragonkin buttons attached: " + attached + "/90");
         }
 
         private static void AttachUtility(PowersTab tab, string powerId, string group, Sprite icon, ref int attached)

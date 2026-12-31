@@ -161,6 +161,7 @@ namespace DivineGodMod
         {
             try
             {
+                DivineSummonEffects.Play(position, rankId, elementId, 3);
                 DivineVisuals.DragonkinSummon(position, GetAuraColor(elementId), GetBreathColor(elementId),
                     DragonkinRanks.Get(rankId) != null ? DragonkinRanks.Get(rankId).Stars : 0);
             }
@@ -174,6 +175,14 @@ namespace DivineGodMod
         {
             try
             {
+                if (attacker != null && target != null)
+                {
+                    if (!target.isAlive()) DragonkinEvolution.OnKill(attacker, target);
+                    DivineScreenEffects.AttackTrail(attacker, target, GetAuraColor(elementId));
+                    if (target.current_tile != null) DivineScreenEffects.HitSpark(target.current_tile, GetBreathColor(elementId));
+                    if (Randy.randomChance(0.1f)) DivineScreenEffects.CriticalHit(target);
+                    DivineAudioManager.Attack(elementId);
+                }
                 Vector2 at = target != null && target.current_tile != null
                     ? new Vector2(target.current_tile.pos.x, target.current_tile.pos.y)
                     : (attacker != null ? new Vector2(attacker.current_position.x, attacker.current_position.y) : Vector2.zero);
@@ -189,6 +198,8 @@ namespace DivineGodMod
         {
             try
             {
+                DivineScreenEffects.DeathEffects(actor, GetAuraColor(elementId));
+                DivineAudioManager.Death(rankId);
                 Vector2 at = actor != null && actor.current_tile != null
                     ? new Vector2(actor.current_tile.pos.x, actor.current_tile.pos.y)
                     : (actor != null ? new Vector2(actor.current_position.x, actor.current_position.y) : Vector2.zero);

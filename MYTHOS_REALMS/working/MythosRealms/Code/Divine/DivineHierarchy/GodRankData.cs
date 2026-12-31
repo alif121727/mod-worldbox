@@ -12,9 +12,12 @@ namespace DivineGodMod
         {
             Set(GodRank.FatherOfGods, "zeus_olympian");
 
+            Set(GodRank.OuterGod,
+                "azathoth_outer", "cthulhu_lovecraft", "nyarlathotep_outer");
+
             Set(GodRank.Primordial,
                 "pangu_chinese", "brahma_hindu", "ahura_mazda_persian",
-                "azathoth_outer", "tiamat_mesopotamian", "kronos_greek");
+                "tiamat_mesopotamian", "kronos_greek");
 
             Set(GodRank.Sovereign,
                 "odin_asgard", "ra_egyptian", "shiva_hindu", "vishnu_hindu",
@@ -25,7 +28,7 @@ namespace DivineGodMod
             Set(GodRank.Major,
                 "hades_olympian", "thor_asgard", "anubis_egyptian", "amaterasu_shinto",
                 "susanoo_shinto", "quetzalcoatl_aztec", "sun_wukong_chinese_fiction", "osiris_egyptian",
-                "typhon_greek", "apophis_egyptian", "ravana_hindu", "cthulhu_lovecraft",
+                "typhon_greek", "apophis_egyptian", "ravana_hindu",
                 "khorne_chaos", "sauron_middleearth", "tezcatlipoca_aztec", "palpatine_starwars");
 
             Set(GodRank.Strong,
@@ -41,7 +44,7 @@ namespace DivineGodMod
             Set(GodRank.Lesser,
                 "isis_egyptian", "artemis_greek", "hermes_greek", "inari_shinto",
                 "morrigan_celtic", "dagda_celtic", "ishtar_mesopotamian", "veles_slavic",
-                "hel_norse", "ammit_egyptian", "loki_asgard", "nyarlathotep_outer",
+                "hel_norse", "ammit_egyptian", "loki_asgard",
                 "set_egyptian", "izanami_shinto", "eris_greek", "gonggong_chinese",
                 "shuten_douji_shinto", "nkai_african", "great_horned_rat_chaos");
 

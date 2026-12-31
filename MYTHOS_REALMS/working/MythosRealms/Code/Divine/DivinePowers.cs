@@ -62,6 +62,7 @@ namespace DivineGodMod
                     judgment.path_icon = "GameResources/icons/zeus_olympian.png";
                     judgment.click_special_action = delegate(WorldTile tile, string powerId)
                     {
+                        DivineInteractionEffects.OnPowerUsed("zeus_divine_judgment");
                         return ZeusFatherOfGods.Judgment(tile);
                     };
                     AssetManager.powers.add(judgment);

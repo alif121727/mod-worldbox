@@ -46,6 +46,14 @@ namespace DivineGodMod
             AddTrait(actor, DragonkinTraits.RaceTraitId);
             AddTrait(actor, rank.TraitId(element.Id));
             AddTrait(actor, DragonkinTraits.FireproofTraitId);
+            if (rank.Id == DragonkinRanks.God)
+            {
+                AddTrait(actor, DragonkinTraits.DragonGodDivineTraitId);
+                AddTrait(actor, DragonkinTraits.DragonGodImmortalTraitId);
+                AddTrait(actor, DragonkinTraits.DragonGodSkillsTraitId);
+                AddTrait(actor, DragonkinTraits.DragonGodServantTraitId);
+                AddTrait(actor, DragonkinTraits.DragonGodImmunityTraitId);
+            }
             if (rank.Id != DragonkinRanks.Half)
             {
                 AddTrait(actor, DragonkinTraits.WingsTraitId);
@@ -73,13 +81,22 @@ namespace DivineGodMod
                     Main.LogWarning("Dragonkin kingdom join skipped: " + e.Message);
                 }
             }
+            DragonkinEvolution.Register(actor);
             DragonkinSuzerain.RegisterVassalKingdom(rank.KingdomId);
             if (rank.Id == DragonkinRanks.God || rank.Id == DragonkinRanks.King)
             {
                 AddTrait(actor, "dragonkin_vassal_of_olympus");
             }
 
-            DragonkinVisual.ApplySummonVisual(new Vector2(tile.pos.x, tile.pos.y), rank.Id, element.Id);
+            if (rank.Id == DragonkinRanks.God)
+            {
+                DragonGodVisual.ApplySummon(actor, element.Id);
+                DivineEventManager.OnDragonGodSummoned();
+            }
+            else
+            {
+                DragonkinVisual.ApplySummonVisual(new Vector2(tile.pos.x, tile.pos.y), rank.Id, element.Id);
+            }
             Main.LogInfo("Dragonkin summoned: " + rank.DisplayName + " — " + element.DisplayName
                 + " at (" + tile.pos.x + "," + tile.pos.y + ") actor id=" + actor.id);
             return actor;

@@ -97,7 +97,9 @@ namespace DivineGodMod
                 DeityDef deity = ordered[i];
                 try
                 {
-                    Sprite icon = SpriteTextureLoader.getSprite(deity.IconPath);
+                    Sprite icon = deity.DeityId == "zeus_olympian"
+                        ? ZeusVisual.CreateIcon()
+                        : SpriteTextureLoader.getSprite(deity.IconPath);
                     if (icon == null)
                     {
                         icon = CreateProceduralIcon(deity.DeityId);
