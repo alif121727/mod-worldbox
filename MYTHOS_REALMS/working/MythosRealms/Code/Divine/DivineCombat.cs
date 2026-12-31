@@ -437,6 +437,7 @@ namespace DivineGodMod
 
             state.Favor = 0;
             state.LastWrath = now;
+            try { DivineVisuals.Wrath(deity, center, actor); } catch (Exception) { }
             MapBox.spawnLightningBig(center, 0.30f, actor);
 
             if (deity.SummonEffect != DivineSummonEffect.None)
@@ -548,6 +549,7 @@ namespace DivineGodMod
 
             if (actor.current_tile != null)
             {
+                try { DivineVisuals.Duel(deity, actor, actor.current_tile); } catch (Exception) { }
                 MapBox.spawnLightningBig(actor.current_tile, 0.24f, actor);
             }
             Main.LogInfo("Divine duel begins: " + deity.DisplayName + " ("
