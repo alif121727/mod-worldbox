@@ -2,7 +2,7 @@
 
 Working area for the audit and integration of **Divine God Mod 2.9.1** and **Fantasy Realms 2.5.0**.
 
-Current status: **v3.0.0 published. Runtime testing is still blocked without WorldBox 0.51.x assemblies.**
+Current status: **v3.0.1 published — WorldBox 0.51.2 compile fix. Runtime testing is still blocked without WorldBox 0.51.2 assemblies.**
 
 ## Layout
 
@@ -13,7 +13,7 @@ Current status: **v3.0.0 published. Runtime testing is still blocked without Wor
 - `evidence/` — hashes, API usage, Harmony target list.
 - `working/MythosRealms/` — merged mod source and assets.
 - `tests/` — static validation.
-- `release/` — `MythosRealms-3.0.0.zip`, checksum, and release notes.
+- `release/` — `MythosRealms-3.0.1.zip`, checksum, and release notes.
 
 ## Read first
 
@@ -25,4 +25,4 @@ Current status: **v3.0.0 published. Runtime testing is still blocked without Wor
 6. `docs/04_INTEGRATION.md`
 7. `docs/NEXT_ACTIONS.md`
 
-Published at https://github.com/alif121727/mod-worldbox/releases/tag/v3.0.0. No game installation change has been made.
+Published at https://github.com/alif121727/mod-worldbox/releases/tag/v3.0.1. No game installation change has been made.

@@ -14,6 +14,6 @@ This build contains work from two WorldBox mods.
 - Source: `DivineGodMod-2.9.1.zip`
 - Owned by the project owner.
 
-The integration layer, manifest, merged locale, and build scripts are part of Mythos Realms 3.0.0.
+The integration layer, manifest, merged locale, and build scripts are part of Mythos Realms 3.0.1.
 
 No license text was present in either original archive. This notice records attribution and the owner's permission; it does not replace a formal license chosen by the authors.

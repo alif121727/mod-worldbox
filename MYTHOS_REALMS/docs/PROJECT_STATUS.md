@@ -2,7 +2,7 @@
 
 Phase: 3 — Published
 Status: **RELEASED / RUNTIME BLOCKED**
-Last updated: 2026-12-31 (published)
+Last updated: 2026-12-31 (3.0.1 compile fix)
 
 ## Completed
 
@@ -29,6 +29,12 @@ Last updated: 2026-12-31 (published)
 - Tagged `v3.0.0`.
 - Published GitHub release: https://github.com/alif121727/mod-worldbox/releases/tag/v3.0.0
 - Release asset `MythosRealms-3.0.0.zip` (4.9 MB, SHA-256 `7e1f66a3114202c9d48f95eb4b08f7eb918afff634dca63b40f3348fe897a97e`).
+
+## 3.0.1 — WorldBox 0.51.2 compile fix
+
+- User `Player.log` confirmed `CS1061` at `Code/Divine/DragonkinManager.cs` lines 195, 216, and 352: `ActorAsset` has no `race` in 0.51.2.
+- Removed compile-time `ActorAsset.race` use; added id-based detection and reflection fallback.
+- Rebuilt `MythosRealms-3.0.1.zip`, SHA-256 `18878e1e6d7fd5ff5ac700f0b7b8b8c4b91deec0d209e9830b9312dd12a3fa07`.
 
 ## Still not verified
 
