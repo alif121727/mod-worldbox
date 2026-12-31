@@ -14,6 +14,21 @@ namespace DivineGodMod
         private static bool _checked;
         private static bool _available;
 
+        private static readonly string[] DivineSkillTraits =
+        {
+            "sakuga_genesis_fist",
+            "sakuga_judgment_rain",
+            "sakuga_heavens_hand",
+            "sakuga_avatar_ascendant",
+            "sakuga_primordial_roar",
+            "sakuga_eclipse",
+            "sakuga_world_tree_pillar",
+            "sakuga_heavens_gate",
+            "sakuga_starfall",
+            "sakuga_zero_moment",
+            "sakuga_last_light"
+        };
+
         public static void Apply(Actor actor, DeityDef deity)
         {
             if (actor == null || deity == null || !Available())
@@ -23,6 +38,13 @@ namespace DivineGodMod
 
             AddTrait(actor, TierTrait(deity), deity.DeityId);
             AddTrait(actor, SchoolTrait(deity), deity.DeityId);
+
+            // Every deity is a god first: the eight Combat Gods Divine Arts are
+            // granted explicitly so a school affinity can never hide them.
+            for (int i = 0; i < DivineSkillTraits.Length; i++)
+            {
+                AddTrait(actor, DivineSkillTraits[i], deity.DeityId);
+            }
         }
 
         private static bool Available()
@@ -74,17 +96,10 @@ namespace DivineGodMod
 
         private static string TierTrait(DeityDef deity)
         {
-            switch (DivineCombat.RankOf(deity))
-            {
-                case DivineRank.Supreme:
-                case DivineRank.Elder:
-                    return "sakuga_tier_god";
-                case DivineRank.Greater:
-                case DivineRank.Lesser:
-                    return "sakuga_tier_grandmaster";
-                default:
-                    return "sakuga_tier_master";
-            }
+            // Divine ranks stay visible in the tooltip and stats, but every
+            // deity enters Combat Gods at its top tier so the complete God
+            // ability and Divine Arts set is available.
+            return "sakuga_tier_god";
         }
 
         private static string SchoolTrait(DeityDef deity)

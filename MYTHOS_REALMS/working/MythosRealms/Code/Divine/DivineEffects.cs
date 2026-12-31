@@ -21,6 +21,7 @@ namespace DivineGodMod
                 Actor attacker = self.a;
                 Actor victim = target.a;
                 WorldTile center = target.current_tile != null ? target.current_tile : tile;
+                try { DivineVisuals.Combat(deity, center, victim); } catch (Exception) { }
 
                 switch (deity.AttackEffect)
                 {

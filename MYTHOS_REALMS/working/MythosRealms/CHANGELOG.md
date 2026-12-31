@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.3.0 — Divine effects and full Combat Gods power
+
+- Added `DivineVisuals`: generated pixel sprites for summon sigils, rings, vertical light pillars, stars, slashes, and orbiting motes.
+- Good deities summon with gold/white radiance; evil deities with crimson/violet pressure; neutral deities with teal/silver geometry. Each deity also gets a stable hue shift from its id.
+- Added a visible divine death burst, light pillar, and colored remains when a deity dies.
+- Added new wrath and duel bursts, plus per-attack sparks from the same palette.
+- Every deity now enters Combat Gods at Combat God tier.
+- Every deity explicitly receives all eight Divine Arts: Genesis Fist, Judgment Rain, Heaven's Hand, Avatar Ascendant, Primordial Roar, Eclipse, World Tree Pillar, and Heaven's Gate.
+- Every deity explicitly receives Starfall, Zero Moment, and Last Light, so the God abilities are available in addition to their school.
+- Combat Gods visual choreography remains the source of the large skill animations; the new layer adds a readable divine arrival and death around it.
+
 ## 3.2.0 — Combat Gods integration
 
 - Bundled Combat Gods 1.0.7 as a separate `CombatGods` mod folder; install both folders under `WorldBox/Mods`.

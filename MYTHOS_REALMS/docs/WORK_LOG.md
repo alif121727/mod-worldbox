@@ -91,3 +91,10 @@
 - Updated `CombatGodsBridge` to use Divine rank for tiers: Supreme/Elder → Combat God, Greater/Lesser → Grandmaster, Demigod → Master.
 - Mapped deity attack domains to Combat Gods schools; verified ids against `Tiers.cs` and `Schools.cs`.
 - Built `MythosRealms-3.2.0.zip` with both `MythosRealms/` and `CombatGods/` roots; SHA-256 `a3e5521f49d020af2aa41ca83335190ec367465256271ae0ad66fc02525584c2`.
+
+## 2027-01-01 — 3.3.0 divine effects and full Combat Gods power
+
+- Added `Code/Divine/DivineVisuals.cs`: generated pixel sigil, rings, beams, stars, slashes, motes, and a Harmony death burst.
+- Wired summon, attack, wrath, duel, death, and world-reset paths.
+- All deities now receive `sakuga_tier_god`, eight Divine Arts, and Starfall/Zero Moment/Last Light.
+- Built `MythosRealms-3.3.0.zip`; SHA-256 `f4555100fa2020241aa6927e14f701a548a0781034542d2023383bd38b5b1879`.

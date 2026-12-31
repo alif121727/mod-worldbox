@@ -130,6 +130,15 @@ namespace DivineGodMod
             }
 
             string actualSpecies = actor.asset != null ? actor.asset.id : "unknown";
+            try
+            {
+                DivineVisuals.Summon(deity, spawnTile, actor);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Summon visuals skipped for " + deityId + ": " + e.Message);
+            }
+
             Main.LogInfo("Summoned " + deity.DeityId + " as species=" + actualSpecies
                 + ", scale=" + deity.Scale + ", gender=" + deity.Gender
                 + " at (" + spawnTile.pos.x + ", " + spawnTile.pos.y + ") actor id=" + actor.id);

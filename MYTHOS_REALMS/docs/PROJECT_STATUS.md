@@ -2,7 +2,7 @@
 
 Phase: 3 — Published
 Status: **RELEASED / RUNTIME BLOCKED**
-Last updated: 2027-01-01 (3.2.0 Combat Gods integration)
+Last updated: 2027-01-01 (3.3.0 divine effects and full Combat Gods power)
 
 ## Completed
 
@@ -52,6 +52,13 @@ Last updated: 2027-01-01 (3.2.0 Combat Gods integration)
 - `CombatGodsBridge` grants every deity a Combat Gods tier and school based on Divine rank and attack domain.
 - Supreme/Elder → Combat God; Greater/Lesser → Grandmaster; Demigod → Master.
 - Fallback Divine Combat remains when Combat Gods is absent.
+## 3.3.0 — Divine effects and full Combat Gods power
+
+- Added `DivineVisuals` with generated sprite particles, sigils, rings, beams and death bursts.
+- Summon colors follow alignment and divine authority, with a stable per-deity hue.
+- Added death, wrath, duel, and attack visuals.
+- All deities now receive `sakuga_tier_god`, all eight Divine Arts, and Starfall/Zero Moment/Last Light.
+
 ## Still not verified
 
 - Real game compile, startup, save/load, UI, and performance.

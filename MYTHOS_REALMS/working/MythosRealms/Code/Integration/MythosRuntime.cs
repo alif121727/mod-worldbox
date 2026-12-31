@@ -12,6 +12,7 @@ namespace MythosRealms
             if (_initialized) return;
             _initialized = true;
             MedievalFantasy.WorldHooks.AddReadyHandler("mythos divine", OnWorldReady);
+            try { DivineVisuals.Install(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Divine visuals install failed: " + e.Message); }
             DivineGodMod.Main.LogInfo("Mythos Realms integration runtime ready");
         }
         public static void Reset()
@@ -20,6 +21,7 @@ namespace MythosRealms
             try { DivineKingdomManager.Reset(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Divine kingdom reset failed: " + e.Message); }
             try { DragonkinManager.Reset(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Dragonkin reset failed: " + e.Message); }
             try { TiamatManager.Reset(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Tiamat reset failed: " + e.Message); }
+            try { DivineVisuals.Clear(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Divine visuals reset failed: " + e.Message); }
         }
         public static void OnWorldReady()
         {

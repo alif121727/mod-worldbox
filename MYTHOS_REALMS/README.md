@@ -2,7 +2,7 @@
 
 Working area for the audit and integration of **Divine God Mod 2.9.1** and **Fantasy Realms 2.5.0**.
 
-Current status: **v3.2.0 source update — Combat Gods integration, Good/Evil/Neutral tabs, rank groups, clearer powers, Wukong humanoid fix, and Tiamat dragon fix. Runtime testing is still blocked without WorldBox 0.51.2 assemblies.**
+Current status: **v3.3.0 source update — full Combat Gods power, all Divine Arts, procedural summon/wrath/duel/death effects, Good/Evil/Neutral tabs, Wukong humanoid fix, and Tiamat dragon fix. Runtime testing is still blocked without WorldBox 0.51.2 assemblies.**
 
 ## Install
 
@@ -13,7 +13,7 @@ WorldBox/Mods/MythosRealms/mod.json
 WorldBox/Mods/CombatGods/mod.json
 ```
 
-Combat Gods is bundled because the deities use its tier, school, tactical AI, duel, and God-ability systems. If Combat Gods is missing, Mythos Realms falls back to its own simpler Divine Combat aura.
+Combat Gods is bundled because the deities use its tier, school, tactical AI, duel, Divine Arts, and God-ability systems. If Combat Gods is missing, Mythos Realms falls back to its own simpler Divine Combat aura and the new procedural summon/death effects still run.
 
 ## Layout
 
@@ -24,7 +24,7 @@ Combat Gods is bundled because the deities use its tier, school, tactical AI, du
 - `evidence/` — hashes, API usage, Harmony target list.
 - `working/MythosRealms/` — merged mod source and assets.
 - `tests/` — static validation.
-- `release/` — `MythosRealms-3.2.0.zip`, checksum, and release notes.
+- `release/` — `MythosRealms-3.3.0.zip`, checksum, and release notes.
 
 ## Read first
 
@@ -36,4 +36,4 @@ Combat Gods is bundled because the deities use its tier, school, tactical AI, du
 6. `docs/04_INTEGRATION.md`
 7. `docs/NEXT_ACTIONS.md`
 
-Published at https://github.com/alif121727/mod-worldbox/releases/tag/v3.1.0. The 3.2.0 source update is prepared for a new release. No game installation change has been made.
+Published at https://github.com/alif121727/mod-worldbox/releases/tag/v3.2.0. The 3.3.0 source update is prepared for a new release. No game installation change has been made.
