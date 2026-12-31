@@ -12,6 +12,7 @@ namespace DivineGodMod
         private static readonly Dictionary<long, int> Kills = new Dictionary<long, int>();
         private static readonly Dictionary<long, float> Born = new Dictionary<long, float>();
         private static readonly Dictionary<long, int> Rituals = new Dictionary<long, int>();
+        private static readonly HashSet<long> CreditedKills = new HashSet<long>();
         private static float _next;
         public static bool Enabled = true;
 
@@ -20,6 +21,7 @@ namespace DivineGodMod
             Kills.Clear();
             Born.Clear();
             Rituals.Clear();
+            CreditedKills.Clear();
             _next = 0f;
         }
 
@@ -38,6 +40,7 @@ namespace DivineGodMod
         {
             if (killer == null || victim == null) return;
             if (!IsEvolvable(killer)) return;
+            if (!CreditedKills.Add(victim.id)) return;
             int count;
             Kills.TryGetValue(killer.id, out count);
             Kills[killer.id] = count + 1;
@@ -99,6 +102,19 @@ namespace DivineGodMod
             if (nextRank == null) return;
             if (actor.hasTrait(oldTrait)) actor.removeTrait(oldTrait);
             actor.addTrait(nextRank.TraitId(element));
+            if (nextRank.Id != DragonkinRanks.Half)
+            {
+                actor.addTrait(DragonkinTraits.WingsTraitId);
+                actor.addTrait(DragonkinTraits.ShapeshiftTraitId);
+            }
+            if (nextRank.Id == DragonkinRanks.God)
+            {
+                actor.addTrait(DragonkinTraits.DragonGodDivineTraitId);
+                actor.addTrait(DragonkinTraits.DragonGodImmortalTraitId);
+                actor.addTrait(DragonkinTraits.DragonGodSkillsTraitId);
+                actor.addTrait(DragonkinTraits.DragonGodServantTraitId);
+                actor.addTrait(DragonkinTraits.DragonGodImmunityTraitId);
+            }
             actor.setActorScale(nextRank.Scale);
             if (actor.current_tile != null)
             {

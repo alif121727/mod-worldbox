@@ -241,7 +241,18 @@ namespace DivineGodMod
 
         private static bool IsEmpty(Sprite[] frames)
         {
-            return frames == null || frames.Length == 0;
+            if (frames == null || frames.Length == 0)
+            {
+                return true;
+            }
+            for (int i = 0; i < frames.Length; i++)
+            {
+                if (frames[i] != null)
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         private static string SourceFor(string assetId)
@@ -414,6 +425,11 @@ namespace DivineGodMod
             Sprite[] result = new Sprite[frames.Length];
             for (int i = 0; i < frames.Length; i++)
             {
+                if (frames[i] == null)
+                {
+                    result[i] = null;
+                    continue;
+                }
                 string key = source + "|" + element + "|" + state + "|" + variant + "|" + frames[i].name;
                 Sprite cached;
                 if (TintCache.TryGetValue(key, out cached) && cached != null)
@@ -521,21 +537,24 @@ namespace DivineGodMod
             RenderTexture previous = RenderTexture.active;
             RenderTexture temporary = RenderTexture.GetTemporary(
                 source.width, source.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Default);
+            Texture2D readable = null;
             try
             {
                 Graphics.Blit(source, temporary);
                 RenderTexture.active = temporary;
-                Texture2D readable = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
+                readable = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
                 readable.ReadPixels(new Rect(0f, 0f, source.width, source.height), 0, 0);
                 readable.Apply();
-                Color32[] pixels = readable.GetPixels32();
-                UnityEngine.Object.Destroy(readable);
-                return pixels;
+                return readable.GetPixels32();
             }
             finally
             {
                 RenderTexture.active = previous;
                 RenderTexture.ReleaseTemporary(temporary);
+                if (readable != null)
+                {
+                    UnityEngine.Object.Destroy(readable);
+                }
             }
         }
 

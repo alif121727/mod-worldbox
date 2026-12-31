@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.7.1 — Dragonkin runtime fixes
+
+- Mount bonds now tick even before the first visual effect creates the visual root, so riders can bond from world start.
+- Bonds are cleared when the world changes, and a broken bond removes `dragonkin_rider` / `dragonkin_mount` from the surviving unit so it can bond again.
+- A rider cannot be claimed by two dragons, and a dead dragon or rider releases the partner cleanly.
+- Dragonkin kill credit is recorded once per victim, preventing a dead target from counting repeatedly on every attack callback.
+- Evolving a Dragonkin now grants the missing `dragonkin_wings` and `dragonkin_shapeshift` traits, and evolution into Dragon God grants the full Dragon God trait set.
+- Frame tinting now treats all-null frame arrays as empty, guards null sprite entries, and destroys the temporary readback texture in a `finally` block.
+- Verified against `Assembly-CSharp-Publicized.dll` and `NeoModLoader.dll` with 0 compile errors.
+
 ## 3.7.0 — Native-animated Dragonkin bodies
 
 - Replaced the small procedural 32×32 Dragonkin sheets with WorldBox's own animated `dragon` frames for Adult through Dragon God ranks.

@@ -1,6 +1,15 @@
-# Mythos Realms 3.7.0
+# Mythos Realms 3.7.1
 
 This release was prepared by an AI agent (OpenHands) on behalf of the repository owner.
+
+## 3.7.1 fixes
+
+- Mount bonds tick before the first visual effect creates the visual root.
+- Stale bonds are cleared on world change; broken bonds remove their traits from the surviving unit.
+- One rider cannot be claimed by two dragons.
+- Kill credit is counted once per victim.
+- Evolved Dragonkin receive `dragonkin_wings`, `dragonkin_shapeshift`, and the full Dragon God trait set when they reach that rank.
+- Null frames are treated as empty and temporary readback textures are destroyed in `finally`.
 
 ## Highlights
 
@@ -21,7 +30,7 @@ This release was prepared by an AI agent (OpenHands) on behalf of the repository
 
 ## Install
 
-Extract `MythosRealms-3.7.0.zip` into `WorldBox/Mods` so both folders exist:
+Extract `MythosRealms-3.7.1.zip` into `WorldBox/Mods` so both folders exist:
 
 ```text
 WorldBox/Mods/MythosRealms/mod.json

@@ -37,6 +37,8 @@ namespace DivineGodMod
             try { DivineProphecy.Reset(); } catch (Exception) { }
             try { OuterGodManager.Reset(); } catch (Exception) { }
             try { DragonGodSuzerain.Reset(); } catch (Exception) { }
+            try { DragonkinMountManager.Reset(); } catch (Exception) { }
+            try { DragonkinManager.Reset(); } catch (Exception) { }
         }
 
         public static void Tick(float dt)

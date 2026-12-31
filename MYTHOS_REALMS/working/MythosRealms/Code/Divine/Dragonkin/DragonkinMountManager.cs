@@ -17,10 +17,18 @@ namespace DivineGodMod
 
         private static readonly Dictionary<long, long> Bonds = new Dictionary<long, long>();
         private static float _next;
+        private static object _boundWorld;
 
         public static void Initialize()
         {
             Main.LogInfo("Mount system initialized: Dragonkin can bond with nearby humanoid riders");
+        }
+
+        public static void Reset()
+        {
+            Bonds.Clear();
+            _next = 0f;
+            _boundWorld = null;
         }
 
         public static void Tick(float dt)
@@ -34,6 +42,11 @@ namespace DivineGodMod
             if (!MedievalFantasy.MfeConfig.DragonkinMount || World.world == null || World.world.units == null)
             {
                 return;
+            }
+            if (!ReferenceEquals(_boundWorld, World.world))
+            {
+                _boundWorld = World.world;
+                Bonds.Clear();
             }
 
             try
@@ -54,6 +67,16 @@ namespace DivineGodMod
                     Bonds[rider.id] = dragon.id;
                     rider.addTrait(RiderTraitId);
                     dragon.addTrait(MountTraitId);
+                    if (rider.kingdom != null)
+                    {
+                        try
+                        {
+                            dragon.joinKingdom(rider.kingdom);
+                        }
+                        catch (Exception)
+                        {
+                        }
+                    }
                     Main.LogInfo(rider.getName() + " mounts " + dragon.getName() + "; bond established.");
                     bonded++;
                     if (bonded >= 2)
@@ -105,7 +128,8 @@ namespace DivineGodMod
                     continue;
                 }
                 if (candidate.current_tile == null || candidate.asset == null
-                    || DragonkinManager.IsDragonkin(candidate) || candidate.hasTrait(RiderTraitId))
+                    || DragonkinManager.IsDragonkin(candidate) || candidate.hasTrait(RiderTraitId)
+                    || Bonds.ContainsKey(candidate.id))
                 {
                     continue;
                 }
@@ -136,18 +160,20 @@ namespace DivineGodMod
                         broken = new List<long>();
                     }
                     broken.Add(pair.Key);
+                    ReleasePair(pair.Key, pair.Value);
                     continue;
                 }
 
-                if (rider.kingdom != null && dragon.kingdom != rider.kingdom)
+                try
                 {
-                    dragon.joinKingdom(rider.kingdom);
+                    BaseSimObject attacker = rider.attackedBy;
+                    if (attacker != null && attacker.isActor() && attacker.a != null)
+                    {
+                        dragon.addAggro(attacker.a);
+                    }
                 }
-
-                BaseSimObject attacker = rider.attackedBy;
-                if (attacker != null && attacker.isActor() && attacker.a != null)
+                catch (Exception)
                 {
-                    dragon.addAggro(attacker.a);
                 }
             }
             if (broken != null)
@@ -156,6 +182,26 @@ namespace DivineGodMod
                 {
                     Bonds.Remove(broken[i]);
                 }
+            }
+        }
+
+        private static void ReleasePair(long riderId, long dragonId)
+        {
+            try
+            {
+                Actor rider = World.world != null ? World.world.units.get(riderId) : null;
+                Actor dragon = World.world != null ? World.world.units.get(dragonId) : null;
+                if (rider != null)
+                {
+                    rider.removeTrait(RiderTraitId);
+                }
+                if (dragon != null)
+                {
+                    dragon.removeTrait(MountTraitId);
+                }
+            }
+            catch (Exception)
+            {
             }
         }
 
@@ -173,6 +219,7 @@ namespace DivineGodMod
                         broken = new List<long>();
                     }
                     broken.Add(pair.Key);
+                    ReleasePair(pair.Key, pair.Value);
                 }
             }
             if (broken != null)

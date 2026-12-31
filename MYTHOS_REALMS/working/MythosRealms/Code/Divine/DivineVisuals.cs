@@ -529,7 +529,19 @@ namespace DivineGodMod
 
         public static void Update(float dt)
         {
-            if (_root == null || dt <= 0f)
+            if (dt <= 0f)
+            {
+                return;
+            }
+            // Mount state must advance even before the first visual effect creates _root.
+            try
+            {
+                DragonkinMountManager.Tick(dt);
+            }
+            catch (Exception)
+            {
+            }
+            if (_root == null)
             {
                 return;
             }
@@ -538,7 +550,6 @@ namespace DivineGodMod
                 DragonGodSuzerain.Update(dt);
                 DivineScreenEffects.Tick(dt);
                 DivineAmbientEffects.Tick(dt);
-                DragonkinMountManager.Tick(dt);
                 DivineInteractionEffects.Tick(dt);
                 DivineSystemsRegistry.Tick(dt);
                 OuterGodManager.Tick(dt);

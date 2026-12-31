@@ -6,7 +6,7 @@ quests and rise to Legendary Hero, dungeons appear in the wilds, and kingdoms ra
 royal citadels as they grow.
 
 
-## Dragonkin bodies and mounts (v3.7.0)
+## Dragonkin bodies and mounts (v3.7.1)
 - Dragonkin ranks use the hand-drawn Game Of Dragons red-dragon frames (idle, walk, fly, bite attack, death) bundled under
   `GameResources/actors_special/divine_fallback/`. If those frames cannot be loaded, the mod falls back to the native
   WorldBox `dragon` animation and finally to the generated sheet.
