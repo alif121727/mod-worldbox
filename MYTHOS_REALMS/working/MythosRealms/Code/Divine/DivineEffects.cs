@@ -110,6 +110,10 @@ namespace DivineGodMod
                     case DivineSummonEffect.PoisonMist:
                         PoisonMist(tile, 4f, source);
                         break;
+                    case DivineSummonEffect.None:
+                    default:
+                        SummonShockwave(tile, deity, source);
+                        break;
                 }
             }
             catch (Exception e)
@@ -273,6 +277,44 @@ namespace DivineGodMod
             {
                 Main.LogWarning("Status " + statusId + " skipped: " + e.Message);
                 return false;
+            }
+        }
+
+        /// <summary>
+        /// Every summon must feel like a divine arrival, including deities
+        /// whose kit has no bespoke area effect. The shockwave is deliberately
+        /// visual plus a short lightning pressure, not a full board wipe.
+        /// </summary>
+        public static void SummonShockwave(WorldTile center, DeityDef deity, Actor source)
+        {
+            if (center == null)
+            {
+                return;
+            }
+
+            try
+            {
+                EffectsLibrary.spawnAtTile("fx_explosion_wave", center, 0.65f);
+                MapBox.spawnLightningBig(center, 0.35f, source);
+
+                int radius = 4 + (int)DivineCombat.RankOf(deity);
+                foreach (Actor other in Finder.getUnitsFromChunk(center, 1, radius))
+                {
+                    if (other == null || other == source || !other.isAlive() || other.current_tile == null)
+                    {
+                        continue;
+                    }
+                    if (source != null && source.kingdom != null && other.kingdom == source.kingdom)
+                    {
+                        continue;
+                    }
+
+                    MapBox.spawnLightningSmall(other.current_tile, 0.20f, source);
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Summon shockwave skipped for " + (deity != null ? deity.DeityId : "unknown") + ": " + e.Message);
             }
         }
 

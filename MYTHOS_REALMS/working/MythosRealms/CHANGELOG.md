@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.1.0 — Divine presentation and power pass
+
+- Split the summon menu into three explicit tabs: Good, Evil, and Neutral, so death, war, trickster, and primordial deities no longer sit in the good tab by default.
+- Reclassified 18 ambiguous deities as Neutral and corrected several good/evil assignments.
+- Replaced the 19 mythos groups inside each tab with five rank groups: Supreme God, Elder God, Greater God, Lesser God, Demigod.
+- Removed the old in-tab mythos text separators that made the power strip uneven.
+- Added rank, alignment, summon effect, attack effect, and exact stat bonuses to every summon tooltip.
+- Added a divine arrival shockwave for deities without a bespoke summon effect.
+- Strengthened the divine aura: pressure applies every pulse, lightning follows most enemy contacts, allied healing is more frequent, and wrath triggers sooner.
+- Changed Sun Wukong from the plain animal `monkey` species to a scaled human deity so he is playable as a humanoid monkey king.
+- Changed Tiamat from a snake form on water to a dragon form; her water and land forms now remain dragon.
+- Kept 75 deities, 32 kingdoms, 75 powers, and all Fantasy Realms systems.
+
 ## 3.0.1 — WorldBox 0.51.2 compile fix
 
 - Removed the compile-time dependency on `ActorAsset.race`, which no longer exists in WorldBox 0.51.2.

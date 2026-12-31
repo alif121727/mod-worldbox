@@ -75,6 +75,7 @@ namespace DivineGodMod
         {
             int good = 0;
             int evil = 0;
+            int neutral = 0;
             for (int i = 0; i < DivineData.All.Count; i++)
             {
                 DeityDef deity = DivineData.All[i];
@@ -82,15 +83,19 @@ namespace DivineGodMod
                 {
                     good++;
                 }
-                else
+                else if (deity.Alignment == "evil")
                 {
                     evil++;
+                }
+                else
+                {
+                    neutral++;
                 }
                 RankOf(deity);
                 AuthorityOf(deity);
             }
             Main.LogInfo("Divine combat layer ready: " + DivineData.All.Count
-                + " deities (" + good + " good, " + evil + " evil), ranks, authorities, favor, wrath, and divine duels");
+                + " deities (" + good + " good, " + evil + " evil, " + neutral + " neutral), ranks, authorities, favor, wrath, and divine duels");
         }
 
         public static void OnSummon(Actor actor, DeityDef deity)
@@ -328,7 +333,7 @@ namespace DivineGodMod
 
                     if (IsFriendly(actor, other))
                     {
-                        if (other.current_tile != null && Randy.randomChance(0.45f))
+                        if (other.current_tile != null && Randy.randomChance(0.65f))
                         {
                             ActionLibrary.healingAuraEffect(other, other.current_tile);
                         }
@@ -336,13 +341,17 @@ namespace DivineGodMod
                     }
 
                     enemies++;
-                    if (other.current_tile != null && Randy.randomChance(0.40f))
+                    if (other.current_tile != null)
                     {
                         ApplyAuthority(actor, deity, other);
+                        if (Randy.randomChance(0.70f))
+                        {
+                            MapBox.spawnLightningSmall(other.current_tile, 0.20f, actor);
+                        }
                     }
                 }
 
-                if (deity.Alignment == "good" && Randy.randomChance(0.35f))
+                if (deity.Alignment == "good" && Randy.randomChance(0.65f))
                 {
                     ActionLibrary.healingAuraEffect(actor, center);
                 }
@@ -406,7 +415,7 @@ namespace DivineGodMod
 
         private static void TryWrath(Actor actor, DeityDef deity, State state, WorldTile center, double now)
         {
-            float cooldown = Math.Max(20f, WrathCooldown - (int)RankOf(deity) * 3f);
+            float cooldown = Math.Max(12f, WrathCooldown - (int)RankOf(deity) * 4f);
             if (now - state.LastWrath < cooldown)
             {
                 return;
@@ -415,7 +424,7 @@ namespace DivineGodMod
             float health = actor.getHealth();
             float maxHealth = actor.getMaxHealth();
             bool lowHealth = maxHealth > 0f && health / maxHealth <= 0.40f;
-            if (!lowHealth && state.Favor < 3)
+            if (!lowHealth && state.Favor < 1)
             {
                 return;
             }

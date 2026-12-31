@@ -1,33 +1,34 @@
-# Mythos Realms 3.0.1 — WorldBox 0.51.2 compile fix
+# Mythos Realms 3.1.0 — Divine presentation and power pass
 
-Released 2026-12-31.
+Released 2027-01-01.
 
 ## Release
 
-https://github.com/alif121727/mod-worldbox/releases/tag/v3.0.1
+https://github.com/alif121727/mod-worldbox/releases/tag/v3.1.0
 
 ## Contents
 
-- `MythosRealms-3.0.1.zip` — install into `WorldBox/Mods/`; NML compiles `Code/` on startup.
+- `MythosRealms-3.1.0.zip` — install into `WorldBox/Mods/`; NML compiles `Code/` on startup.
 - `SHA256SUMS.txt` — archive checksum.
-- SHA-256: `18878e1e6d7fd5ff5ac700f0b7b8b8c4b91deec0d209e9830b9312dd12a3fa07`
+- SHA-256: `534b3daf7994cf411672a050f967e2b1e607fbbbaa7751b9fc806d866250f181`
 
-## Fixed
+## Changed
 
-WorldBox 0.51.2 removed `ActorAsset.race`. The 3.0.0 build failed to compile with:
+- Added three separate summon tabs: **Dewa Baik**, **Dewa Jahat**, and **Dewa Netral**.
+- Moved 18 ambiguous deities to Neutral: death, war, trickster, and primordial figures no longer sit in the good tab by default.
+- Replaced the 19 mythos groups with five rank groups: Supreme God, Elder God, Greater God, Lesser God, Demigod.
+- Removed the old mythos text separators that made the power strip uneven.
+- Every summon tooltip now shows rank, alignment, summon effect, attack effect, HP, damage, armor, and speed.
+- Every summon now has a visible arrival: deities without a bespoke summon effect create a divine shockwave.
+- Divine auras apply pressure on every pulse, add lightning pressure to most enemy contacts, heal allies more often, and trigger wrath sooner.
+- Sun Wukong now spawns as a scaled human deity instead of a plain animal monkey.
+- Tiamat now keeps a dragon form on water and land instead of becoming a snake.
 
-```text
-Code\Divine\DragonkinManager.cs(195,51): error CS1061: 'ActorAsset' does not contain a definition for 'race'
-Code\Divine\DragonkinManager.cs(216,63): error CS1061: 'ActorAsset' does not contain a definition for 'race'
-Code\Divine\DragonkinManager.cs(352,18): error CS1061: 'ActorAsset' does not contain a definition for 'race'
-```
+## Preserved
 
-3.0.1:
-
-- Detects dragons by species id, with a reflection fallback for older games that still have `race`.
-- Replaces the direct `form.race = "dragon"` assignment with a reflection helper.
-- Uses `name_taxonomic_species` when the old `race` member is unavailable.
-- Keeps the Dragonkin and Tiamat content; no feature was removed.
+- 75 deities, 75 summon powers, 32 divine kingdoms, 19 mythologies.
+- Dragonkin, Tiamat forms, divine combat, divine duels, divine artifacts.
+- Fantasy Realms 2.5.0: guilds, buildings, castles, professions, heroes, magic schools, weapons, armor, goods, dungeons, knight orders, Temple Order, and world systems.
 
 ## Install
 
@@ -40,24 +41,23 @@ WorldBox/Mods/MythosRealms/mod.json
 Do not leave the ZIP wrapper:
 
 ```text
-WorldBox/Mods/MythosRealms-3.0.1/MythosRealms/mod.json
+WorldBox/Mods/MythosRealms-3.1.0/MythosRealms/mod.json
 ```
 
-## Merged content
+Clear the NML compiled cache after replacing the folder:
 
-- Divine God 2.9.1: 75 deities, 32 divine kingdoms, 75 summon powers, Dragonkin, Tiamat forms, Divine combat, 96 traits.
-- Fantasy Realms 2.5.0: 10 guilds, 42 buildings, 21 castles, 31 professions, 13 hero classes, 7 magic schools, 104 weapons, 27 armor pieces, 32 goods, 6 rarities, 41 world systems, 39 Harmony patches.
-- Integration: patron-to-deity aspects, Temple Order Chronicle, Divine Champion at level 31, domain-to-school mapping, divine artifacts, dungeon Chronicle, persisted divine kingdom IDs, world-reset cleanup, idempotent registration.
+```text
+WorldBox/worldbox_Data/StreamingAssets/mods/NML/CompiledMods
+```
 
 ## Verification performed
 
-- Original 3.0.0 `Player.log` confirmed the exact four `CS1061` errors at `DragonkinManager.cs` lines 195, 216, and 352.
-- All direct compile-time uses of `ActorAsset.race` are removed.
 - Static check: 119 C# files, 75 deities, 6,008 assets, 0 errors, 0 warnings.
-- Archive contains 6,134 entries with root `mod.json` and the fixed `DragonkinManager.cs`.
+- Locale JSON parses and contains the new neutral tab keys plus 75 updated summon tooltips.
+- Archive contains 6,134 entries with root `mod.json` and the 3.1.0 source.
+- No game installation change is made by this workspace.
 
 ## Not verified here
 
-- No WorldBox 0.51.2 assemblies are available in this workspace, so the fixed source has not been recompiled locally against the real game.
-- Runtime startup, save/load, UI layout, and performance still need an in-game test.
-- The supplied Fantasy asset archive is incomplete; 6,008 readable assets were imported.
+- No WorldBox 0.51.2 assemblies are available in this workspace, so the changed source has not been recompiled locally against the real game.
+- Real in-game tab layout, summon behavior, save/load, and performance still need a test on the game machine.
