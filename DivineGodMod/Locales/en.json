@@ -1,4 +1,8 @@
 {
+  "trait_divine_duelist": "Divine Duelist",
+  "trait_divine_duelist_info": "A temporary surge while two gods settle a divine duel.",
+  "trait_divine_champion": "Divine Champion",
+  "trait_divine_champion_info": "A god who has won a divine duel and claimed its authority.",
   "divine_gods_tab": "Divine Gods",
   "divine_gods_tab_desc": "Summon 75 deities with unique bodies, attacks, and summon effects.",
   "trait_divine_core": "Divine Core",

@@ -13,7 +13,7 @@ namespace DivineGodMod
 
         protected override void OnModLoad()
         {
-            LogInfo("Divine God Mod 2.7.0 loading");
+            LogInfo("Divine God Mod 2.8.0 loading");
             try
             {
                 DivineTraits.Register();
@@ -21,6 +21,15 @@ namespace DivineGodMod
             catch (Exception e)
             {
                 LogError("Trait registration failed: " + e.Message);
+            }
+
+            try
+            {
+                DivineCombat.Initialize();
+            }
+            catch (Exception e)
+            {
+                LogError("Divine combat initialization failed: " + e.Message);
             }
 
             try

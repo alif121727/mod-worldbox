@@ -3,10 +3,10 @@ using System;
 namespace DivineGodMod
 {
     /// <summary>
-    /// Optional bridge to the bundled Combat Gods mod. Combat Gods registers its
-    /// tier and school traits at load time; this bridge gives every summoned deity
-    /// the matching tier and a suitable school without taking a compile-time
-    /// dependency on the Sakuga assembly.
+    /// Optional bridge to Combat Gods. Divine God's own DivineCombat layer is
+    /// always active; when Combat Gods is installed, this bridge additionally
+    /// gives each summoned deity its tier and a suitable school. There is no
+    /// compile-time dependency on the Sakuga assembly.
     /// </summary>
     public static class CombatGodsBridge
     {
@@ -37,7 +37,7 @@ namespace DivineGodMod
                 _available = AssetManager.traits != null && AssetManager.traits.get("sakuga_tier_god") != null;
                 if (_available)
                 {
-                    Main.LogInfo("Combat Gods bridge active: summoned deities receive a combat tier and school.");
+                    Main.LogInfo("Combat Gods bridge active: optional tier and school added on top of Divine Combat.");
                 }
             }
             catch (Exception e)

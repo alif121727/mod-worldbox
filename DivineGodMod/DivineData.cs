@@ -627,6 +627,23 @@ namespace DivineGodMod
 
         private static Dictionary<string, DeityDef> _byId;
 
+        public static DeityDef FindForActor(Actor actor)
+        {
+            if (actor == null)
+            {
+                return null;
+            }
+
+            for (int i = 0; i < All.Count; i++)
+            {
+                if (actor.hasTrait(All[i].TraitId))
+                {
+                    return All[i];
+                }
+            }
+            return null;
+        }
+
         public static DeityDef Get(string deityId)
         {
             if (_byId == null)

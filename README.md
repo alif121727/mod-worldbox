@@ -1,6 +1,6 @@
 # mod-worldbox — Divine God Mod
 
-**Download:** [DivineGodMod-2.7.0.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.7.0/DivineGodMod-2.7.0.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.7.0)
+**Download:** [DivineGodMod-2.8.0.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.8.0/DivineGodMod-2.8.0.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.8.0)
 
 Mod **NeoModLoader (NML)** untuk WorldBox yang menambahkan **75 dewa** dari
 mitologi dunia dan fiksi: **46 dewa baik** dan **29 dewa jahat** yang
@@ -14,8 +14,8 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
 - Bahasa: C#
 - Entry point: `NeoModLoader.api.BasicMod<Main>`
 - Nama folder mod: `DivineGodMod`
-- Versi: `2.7.0`
-- GUID: `divine_god_mod_v27_openhand_20261231`
+- Versi: `2.8.0`
+- GUID: `divine_god_mod_v28_openhand_20261231`
 
 ## Fitur
 
@@ -23,7 +23,7 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
   Hindu, Cthulhu/Lovecraft, Middle-earth, Warhammer Fantasy, Roman, Slavic,
   Aztec, Mesopotamian, Chinese Fiction, Vodou, Star Wars, Warhammer 40k,
   Celtic, Persian.
-- **1 `divine_core` + 75 trait dewa** dengan stat unik.
+- **1 `divine_core` + 75 trait dewa** dengan stat unik, ditambah **2 trait tempur** (`divine_duelist`, `divine_champion`).
 - **75 GodPower summon** dengan id seragam `summon_<deity_id>`, ditambah **1 GodPower `divine_holy_war`** sebagai fallback perang manual.
 - **Opsi C: 2 tab utama** `Dewa Baik` dan `Dewa Jahat`. Di dalam setiap tab,
   dewa diurutkan per mythos dan dipisahkan label visual `— Greek —`,
@@ -49,11 +49,25 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
   animasi sehingga tiap dewa tetap berbeda.
 - **Perang Suci manual**: GodPower `divine_holy_war` memaksa semua kerajaan
   good dan evil yang aktif berperang jika diplomasi otomatis gagal.
-- **Combat Gods 1.0.7 dibundel**: folder `CombatGods/` disertakan dalam ZIP.
-  Jembatan `CombatGodsBridge` memberi setiap dewa tier tempur (God,
-  Grandmaster, Master, atau Expert) dan satu school yang cocok dengan tipe
-  serangannya. Ini memberi dewa teknik anime, duel, aura, dan God ability
-  dari Combat Gods tanpa mengubah trait ilahi Divine God.
+- **Divine Combat Layer mandiri**: Divine God sekarang punya sistem tempur
+  sendiri yang tidak membutuhkan Combat Gods. Setiap dewa mendapat
+  **Divine Rank** (Demigod, Lesser God, Greater God, Elder God, Supreme God),
+  **Divine Authority** (Storm, War, Death, Wisdom, Life, Chaos, Shadow,
+  Dragon, Trickster), **Divine Favor**, **Divine Wrath**, dan **Divine Duel**.
+- **Aura ilahi**: setiap 4 detik dewa memancarkan aura sesuai rank dan
+  authority. Dewa baik menyembuhkan sekutu dan menekan musuh; dewa jahat
+  menyebarkan plague, fear, atau madness dan menekan musuh.
+- **Divine Wrath**: saat health di bawah 40% atau Divine Favor penuh, dewa
+  melepaskan efek summon/serangan signature miliknya. Efek ini memakai data
+  `AttackEffect` dan `SummonEffect` yang sudah dimiliki setiap dewa, jadi
+  Zeus, Hades, Isis, Shiva, Cthulhu, dan 70 dewa lain punya hasil berbeda.
+- **Divine Duel**: dewa baik dan jahat yang berdekatan dapat memulai duel
+  ilahi. Keduanya mendapat trait sementara `divine_duelist`; pemenang
+  mendapat `divine_champion`. Efek visual dan pulse duel ditangani sendiri.
+- **Combat Gods 1.0.7 opsional**: folder `CombatGods/` tetap ada di repo
+  sebagai bonus, tetapi tidak disertakan di ZIP utama v2.8.0. Jika dipasang,
+  `CombatGodsBridge` menambahkan tier dan school Combat Gods di atas sistem
+  Divine God. Jika tidak dipasang, seluruh fitur Divine God tetap berjalan.
 - **32 kerajaan mitologis**: setiap dewa otomatis bergabung dengan kerajaan
   mythos-nya, misalnya Zeus, Athena, Ares, dan Hades ke **Olympus**; Odin,
   Thor, Freya, Tyr, dan Hel ke **Asgard**; Typhon, Kronos, dan Eris ke
@@ -100,15 +114,15 @@ pasangan baiknya.
 ## Instalasi (PC)
 
 1. Pasang **NeoModLoader** untuk WorldBox 0.51.2.
-2. Salin **dua folder** `DivineGodMod` dan `CombatGods` ke:
+2. Salin folder `DivineGodMod` ke:
 
    ```text
    worldbox_Data/StreamingAssets/Mods/DivineGodMod/
-   worldbox_Data/StreamingAssets/Mods/CombatGods/
    ```
 
-   `DivineGodMod` tetap bisa dipakai sendiri. `CombatGods` diperlukan bila
-   ingin dewa memakai tier, school, teknik, duel, dan God ability Combat Gods.
+   `CombatGods` **tidak wajib**. Salin juga folder `CombatGods` ke
+   `worldbox_Data/StreamingAssets/Mods/CombatGods/` hanya jika ingin
+   tambahan tier, school, teknik, dan God ability dari Combat Gods.
 
    Struktur akhirnya:
 
@@ -159,11 +173,12 @@ Log yang diharapkan setelah startup:
 [Divine God Mod]: Button attached: summon_zeus_olympian
 ...
 [Divine God Mod]: Summoned zeus_olympian as species=human, scale=1, gender=male ...
+[Divine God Mod]: Divine combat assigned: Zeus rank=Supreme God authority=Storm
 ```
 
 Jumlah yang benar: **1** `divine_core`, **75** trait dewa, **75** power, dan
-**75** button. Jumlah trait tambahan mencakup trait bentuk visual dan trait
-Tiamat.
+**75** button. Jumlah trait tambahan mencakup trait bentuk visual, trait
+Tiamat, dan dua trait tempur (`divine_duelist`, `divine_champion`).
 
 ## Animasi
 
@@ -190,12 +205,14 @@ dari hash nama animasi (kilat, api, slash, spark, atau explosion wave).
 │   ├── DivineKingdomData.cs      # 32 kerajaan mitologis
 │   ├── DivineKingdomManager.cs   # pendirian, keanggotaan, perang
 │   ├── TiamatManager.cs          # transformasi + kingdom Tiamat
+│   ├── DivineCombat.cs           # rank, authority, aura, favor, wrath, duel
+│   ├── CombatGodsBridge.cs       # integrasi opsional Combat Gods
 │   ├── Locales/en.json           # nama tombol, tooltip, trait
 │   ├── icon.png
 │   └── GameResources/
 │       ├── icons/                # 75 ikon
 │       └── effects/              # 75 folder animasi
-├── CombatGods/                  # companion mod Combat Gods 1.0.7
+├── CombatGods/                  # opsional, bukan syarat Divine God
 └── tools/                        # harness offline, bukan bagian mod
     ├── compile-check/
     │   ├── stubs.cs
@@ -215,11 +232,11 @@ python3 tools/validate.py
 ```
 
 Hasil validasi data terakhir: **OK** (75 dewa: 46 good + 29 evil; 19
-kelompok mitologi; 32 kerajaan; 405 key locale; 75 ikon). Compile-check
-DivineGodMod v2.6.0 lulus **0 error**; bridge `CombatGodsBridge.cs` dan
-companion Combat Gods belum dapat dikompilasi ulang oleh harness ini karena
-compiler Mono tidak tersedia di sesi build. Harness memakai stub API, jadi
-hasil compile-check bukan validasi akhir terhadap assembly game.
+kelompok mitologi; 32 kerajaan; 409 key locale; 75 ikon). Compile-check
+DivineGodMod v2.8.0, termasuk `DivineCombat.cs`, lulus **0 error**.
+Companion Combat Gods tidak dikompilasi oleh harness ini. Harness memakai
+stub API, jadi hasil compile-check bukan validasi akhir terhadap assembly
+game.
 
 Yang belum diuji:
 
@@ -229,6 +246,8 @@ Yang belum diuji:
 - Keseimbangan stat terhadap unit vanilla pada save yang sudah lama.
 - Perubahan bentuk Tiamat dan pendirian kingdom di runtime.
 - Kompilasi dan pemuatan `CombatGods` serta bridge tier/school di runtime.
+- Aura, Divine Wrath, dan Divine Duel di dalam game; keseimbangannya perlu
+  diuji pada save baru dan save lama.
 
 ## Risiko dan asumsi yang diketahui
 

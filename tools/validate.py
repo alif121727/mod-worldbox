@@ -185,6 +185,21 @@ def main():
         if deity_id not in icon_names:
             return fail("missing icon for " + deity_id)
 
+    combat = ROOT / "DivineGodMod" / "DivineCombat.cs"
+    if not combat.exists():
+        return fail("missing DivineCombat.cs")
+    combat_source = combat.read_text(encoding="utf-8")
+    for marker in ("enum DivineRank", "enum DivineAuthority", "TryWrath", "TryDuel", "divine_duelist"):
+        if marker not in combat_source:
+            return fail("Divine combat layer missing marker: " + marker)
+    if "Sakuga" in combat_source or "CombatGods" in combat_source:
+        return fail("Divine combat layer must not depend on Combat Gods")
+    core_source = (ROOT / "DivineGodMod" / "DivineTraits.cs").read_text(encoding="utf-8")
+    if "DivineCombat.Tick" not in core_source:
+        return fail("divine_core does not run DivineCombat.Tick")
+    if "DivineCombat.OnSummon" not in (ROOT / "DivineGodMod" / "DivineSummoner.cs").read_text(encoding="utf-8"):
+        return fail("DivineSummoner does not call DivineCombat.OnSummon")
+
     bridge = ROOT / "DivineGodMod" / "CombatGodsBridge.cs"
     if not bridge.exists():
         return fail("missing CombatGodsBridge.cs")
@@ -196,8 +211,8 @@ def main():
     if "CombatGodsBridge.Apply" not in summoner_source:
         return fail("DivineSummoner does not call CombatGodsBridge.Apply")
     companion = ROOT / "CombatGods" / "mod.json"
-    if not companion.exists():
-        return fail("missing bundled CombatGods/mod.json")
+    if companion.exists() and "TURBO_SAKUGA" not in companion.read_text(encoding="utf-8"):
+        return fail("CombatGods/mod.json is not the expected companion")
 
     trait_source = TRAITS.read_text(encoding="utf-8")
     if "action_attack_target" not in trait_source:

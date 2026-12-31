@@ -126,6 +126,21 @@ namespace UnityEngine
             x = pX;
             y = pY;
         }
+
+        public float sqrMagnitude
+        {
+            get { return x * x + y * y; }
+        }
+
+        public static Vector2 operator -(Vector2 pA, Vector2 pB)
+        {
+            return new Vector2(pA.x - pB.x, pA.y - pB.y);
+        }
+
+        public static float Distance(Vector2 pA, Vector2 pB)
+        {
+            return (pA - pB).sqrMagnitude;
+        }
     }
 
     public struct Vector3
@@ -590,6 +605,26 @@ public class Actor : BaseSimObject
     public bool hasTrait(string pTraitId)
     {
         return false;
+    }
+
+    public int getHealth()
+    {
+        return 1;
+    }
+
+    public int getMaxHealth()
+    {
+        return 1;
+    }
+
+    public bool hasHealth()
+    {
+        return true;
+    }
+
+    public string getName()
+    {
+        return "actor";
     }
 
     public void removeTrait(string pTraitId)

@@ -87,6 +87,15 @@ namespace DivineGodMod
 
             try
             {
+                DivineCombat.OnSummon(actor, deity);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Divine combat setup skipped for " + deityId + ": " + e.Message);
+            }
+
+            try
+            {
                 DivineKingdomManager.JoinKingdom(actor, deity);
             }
             catch (Exception e)

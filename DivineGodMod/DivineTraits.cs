@@ -30,6 +30,7 @@ namespace DivineGodMod
 
             RegisterTiamatForms();
             RegisterVisualForms();
+            RegisterCombatTraits();
         }
 
         private static void RegisterCore()
@@ -43,6 +44,8 @@ namespace DivineGodMod
                 core.base_stats["lifespan"] = 500f;
                 core.base_stats["multiplier_lifespan"] = 5f;
                 core.base_stats["multiplier_health"] = 0.5f;
+                core.action_special_effect = DivineCombat.Tick;
+                core.special_effect_interval = 4f;
                 AssetManager.traits.add(core);
                 Main.LogInfo("Registered trait: " + DivineData.CoreTraitId);
             }
@@ -90,6 +93,12 @@ namespace DivineGodMod
             AddSimpleTrait("divine_tiamat_wanderer", 1000f, 10f, 5f, 12f, 0f, null);
             AddSimpleTrait("divine_tiamat_dragon_form", 3000f, 30f, 15f, 0f, 0f, null);
             AddSimpleTrait("divine_tiamat_follower", 200f, 10f, 2f, 0f, 0f, null);
+        }
+
+        private static void RegisterCombatTraits()
+        {
+            AddSimpleTrait(DivineCombat.DuelistTraitId, 500f, 25f, 10f, 1f, 0f, null);
+            AddSimpleTrait(DivineCombat.ChampionTraitId, 1000f, 50f, 15f, 1f, 0f, null);
         }
 
         private static void RegisterVisualForms()
