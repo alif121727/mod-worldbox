@@ -442,7 +442,7 @@ namespace DivineGodMod
                 "Dewa bawah tanah; undead dan pasukan tulang.", "immortal"),
             new DeityDef(
                 "typhon_greek", "Typhon", "Greek", "human", 2.0f, "male", "evil", "typhon_storm_blast", "typhon_greek_summon",
-                DivineAttackEffect.AreaBlast, DivineSummonEffect.PoisonMist, "", "arrow",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "", "arrow",
                 "", "divine_typhon_form", false,
                 10000.0f, 125.0f, 3.0f, 30.0f, 4.0f, 8.0f,
                 "Musuh terbesar Zeus; badai api dan racun.", "immortal"),
