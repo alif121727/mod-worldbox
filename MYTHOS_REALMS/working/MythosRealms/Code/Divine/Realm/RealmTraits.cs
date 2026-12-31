@@ -17,7 +17,6 @@ namespace DivineGodMod
                 if (AssetManager.traits.get(id) != null) return;
                 ActorTrait trait = new ActorTrait();
                 trait.id = id;
-                trait.name = id;
                 trait.type = health < 0f ? TraitType.Negative : TraitType.Positive;
                 trait.base_stats["health"] = health;
                 trait.base_stats["damage"] = damage;

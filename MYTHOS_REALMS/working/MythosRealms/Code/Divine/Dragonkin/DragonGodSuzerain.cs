@@ -110,7 +110,7 @@ namespace DivineGodMod
             }
         }
 
-        public static void OnZeusAttacked(Actor zeus, Actor attacker)
+        public static void OnZeusAttacked(Actor zeus, BaseSimObject attacker)
         {
             try
             {

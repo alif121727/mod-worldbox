@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.4 — Real-assembly compile fixes
+
+- Removed `ActorTrait.name` assignments from artifact, blessing, temple, and realm traits; WorldBox 0.51.2 has no such member.
+- Changed the Dragon God aid callback to accept `BaseSimObject`, matching `Actor.attack_target`.
+- Added the missing three-colour `Particle.Color` overload and interpolate from → mid → transparent.
+- Made the standalone root Dragonkin manager use the same reflection-safe `ActorAsset.race` helper as the merged mod.
+- Verified the merged 164-file source tree and the standalone mod against `Assembly-CSharp-Publicized.dll`, `NeoModLoader.dll`, and Unity 2022.3 reference assemblies: 0 errors.
+
 ## 3.6.3 — Dragonkin spawn and runtime fixes
 
 - Dragonkin race/rank traits now register before `DragonkinManager.Initialize`, so existing dragons can actually receive `dragonkin_core` and `dragonkin_tiamat_lineage`.

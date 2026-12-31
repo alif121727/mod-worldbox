@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 
 namespace DivineGodMod
 {
@@ -187,7 +188,7 @@ namespace DivineGodMod
                 {
                     continue;
                 }
-                if (asset.id == "dragon" || asset.race == "dragon")
+                if (IsDragonAsset(asset))
                 {
                     AddTrait(asset, TraitId);
                     AddTrait(asset, LineageTraitId);
@@ -208,7 +209,7 @@ namespace DivineGodMod
                 {
                     continue;
                 }
-                if (actor.asset.id == "dragon" || actor.asset.race == "dragon")
+                if (IsDragonAsset(actor.asset))
                 {
                     actor.addTrait(TraitId);
                     actor.addTrait(LineageTraitId);
@@ -344,7 +345,7 @@ namespace DivineGodMod
 
         private static void Configure(ActorAsset form, string formId)
         {
-            form.race = "dragon";
+            SetRace(form, "dragon");
             form.name_locale = formId == HybridSpeciesId ? HybridSpeciesId : BaseSpeciesId;
             AddTrait(form, TraitId);
             AddTrait(form, LineageTraitId);
@@ -365,5 +366,56 @@ namespace DivineGodMod
                 asset.traits.Add(traitId);
             }
         }
+
+        private static bool IsDragonAsset(ActorAsset asset)
+        {
+            if (asset == null || string.IsNullOrEmpty(asset.id))
+            {
+                return false;
+            }
+            if (asset.id == "dragon" || asset.id.StartsWith("dragonkin", StringComparison.Ordinal))
+            {
+                return true;
+            }
+            object race = ReadMember(asset, "race");
+            return race is string && string.Equals((string)race, "dragon", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static void SetRace(ActorAsset asset, string race)
+        {
+            if (asset == null)
+            {
+                return;
+            }
+            Type type = asset.GetType();
+            FieldInfo field = type.GetField("race", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            if (field != null && field.FieldType == typeof(string))
+            {
+                field.SetValue(asset, race);
+                return;
+            }
+            PropertyInfo property = type.GetProperty("race", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            if (property != null && property.CanWrite && property.PropertyType == typeof(string))
+            {
+                property.SetValue(asset, race, null);
+            }
+        }
+
+        private static object ReadMember(object instance, string name)
+        {
+            if (instance == null)
+            {
+                return null;
+            }
+            Type type = instance.GetType();
+            FieldInfo field = type.GetField(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            if (field != null)
+            {
+                return field.GetValue(instance);
+            }
+            PropertyInfo property = type.GetProperty(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            return property != null ? property.GetValue(instance, null) : null;
+        }
+
     }
 }

@@ -579,7 +579,11 @@ namespace DivineGodMod
                     p.Renderer.transform.rotation = Quaternion.Euler(0f, 0f, p.Rot);
                     float size = Mathf.Lerp(p.Size0, p.Size1, 1f - (1f - k) * (1f - k));
                     p.Renderer.transform.localScale = new Vector3(size, size, 1f);
-                    Color color = Color.Lerp(p.From, p.To, k);
+                    Color color = p.HasMid
+                        ? (k < 0.5f
+                            ? Color.Lerp(p.From, p.Mid, k * 2f)
+                            : Color.Lerp(p.Mid, p.To, (k - 0.5f) * 2f))
+                        : Color.Lerp(p.From, p.To, k);
                     color.a *= 1f - k * 0.25f;
                     p.Renderer.color = color;
                 }
@@ -809,12 +813,22 @@ namespace DivineGodMod
             public float Size0, Size1;
             public float Age, Life, Delay;
             public float Rot, Spin;
-            public Color From, To;
+            public Color From, Mid, To;
+            public bool HasMid;
 
             public void Color(Color from, Color to)
             {
                 From = from;
                 To = to;
+                HasMid = false;
+            }
+
+            public void Color(Color from, Color mid, Color to)
+            {
+                From = from;
+                Mid = mid;
+                To = to;
+                HasMid = true;
             }
         }
 

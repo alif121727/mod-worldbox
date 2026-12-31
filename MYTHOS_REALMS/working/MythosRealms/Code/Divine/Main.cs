@@ -20,7 +20,7 @@ namespace DivineGodMod
             }
             _loaded = true;
 
-            LogInfo("Divine God Mod 3.2.0 module loading inside Mythos Realms 3.6.3");
+            LogInfo("Divine God Mod 3.2.0 module loading inside Mythos Realms 3.6.4");
             try
             {
                 DivineLooks.Register();

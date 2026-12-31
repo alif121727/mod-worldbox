@@ -14,7 +14,6 @@ namespace DivineGodMod
                     if (AssetManager.traits.get(artifact.TraitId) != null) continue;
                     ActorTrait trait = new ActorTrait();
                     trait.id = artifact.TraitId;
-                    trait.name = artifact.DisplayName;
                     trait.type = TraitType.Positive;
                     trait.base_stats["health"] = artifact.Health;
                     trait.base_stats["damage"] = artifact.Damage;

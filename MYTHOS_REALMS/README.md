@@ -2,11 +2,11 @@
 
 Working area for the audit and integration of **Divine God Mod 2.9.1** and **Fantasy Realms 2.5.0**.
 
-Current status: **v3.6.3 source update — 85 good/evil deities, seven-rank hierarchy with Zeus as Father of Gods, 66 Dragonkin rank-element summons in their own tab, Dragonkin vassals of Olympus, elemental auras, and Primordial Combat Gods power. Runtime testing is still blocked without WorldBox 0.51.2 assemblies.**
+Current status: **v3.6.4 source update — 85 good/evil deities, seven-rank hierarchy with Zeus as Father of Gods, 66 Dragonkin rank-element summons in their own tab, Dragonkin vassals of Olympus, elemental auras, and Primordial Combat Gods power. Runtime testing is still blocked without WorldBox 0.51.2 assemblies.**
 
 ## Install
 
-Extract `MythosRealms-3.6.3.zip` into `WorldBox/Mods` so both folders exist:
+Extract `MythosRealms-3.6.4.zip` into `WorldBox/Mods` so both folders exist:
 
 ```text
 WorldBox/Mods/MythosRealms/mod.json
@@ -24,7 +24,7 @@ Combat Gods is bundled because the deities use its tier, school, tactical AI, du
 - `evidence/` — hashes, API usage, Harmony target list.
 - `working/MythosRealms/` — merged mod source and assets.
 - `tests/` — static validation.
-- `release/` — `MythosRealms-3.6.3.zip`, checksum, and release notes.
+- `release/` — `MythosRealms-3.6.4.zip`, checksum, and release notes.
 
 ## Read first
 

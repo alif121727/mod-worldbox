@@ -21,7 +21,6 @@ namespace DivineGodMod
                 {
                     ActorTrait keeper = new ActorTrait();
                     keeper.id = "temple_keeper";
-                    keeper.name = "Temple Keeper";
                     keeper.type = TraitType.Positive;
                     keeper.base_stats["health"] = 500f;
                     keeper.base_stats["damage"] = 10f;
