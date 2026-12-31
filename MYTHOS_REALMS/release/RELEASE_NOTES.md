@@ -1,6 +1,10 @@
 # Mythos Realms 3.0.0 — Divine Civilization
 
-Local release candidate, 2026-12-31.
+Released 2026-12-31.
+
+## Release
+
+https://github.com/alif121727/mod-worldbox/releases/tag/v3.0.0
 
 ## Contents
 

@@ -2,7 +2,7 @@
 
 Working area for the audit and integration of **Divine God Mod 2.9.1** and **Fantasy Realms 2.5.0**.
 
-Current status: **Phase 2 integration complete; local release candidate built. Runtime testing is still blocked without WorldBox 0.51.x assemblies.**
+Current status: **v3.0.0 published. Runtime testing is still blocked without WorldBox 0.51.x assemblies.**
 
 ## Layout
 
@@ -25,4 +25,4 @@ Current status: **Phase 2 integration complete; local release candidate built. R
 6. `docs/04_INTEGRATION.md`
 7. `docs/NEXT_ACTIONS.md`
 
-No commit, push, publication, or game installation change has been made.
+Published at https://github.com/alif121727/mod-worldbox/releases/tag/v3.0.0. No game installation change has been made.

@@ -1,8 +1,8 @@
 # PROJECT STATUS — MYTHOS REALMS
 
-Phase: 2 — Integration
-Status: **RELEASE CANDIDATE / RUNTIME BLOCKED**
-Last updated: 2026-12-31
+Phase: 3 — Published
+Status: **RELEASED / RUNTIME BLOCKED**
+Last updated: 2026-12-31 (published)
 
 ## Completed
 
@@ -25,13 +25,16 @@ Last updated: 2026-12-31
 - Divine kingdom ID persistence and world-reset cleanup.
 - Idempotent Divine trait/power registration.
 - Merged locale (532 keys).
-- Local release candidate `MythosRealms-3.0.0.zip` (4.9 MB, SHA-256 `7e1f66a3114202c9d48f95eb4b08f7eb918afff634dca63b40f3348fe897a97e`).
+- Merged PR #1 into `main` at `017a16f`.
+- Tagged `v3.0.0`.
+- Published GitHub release: https://github.com/alif121727/mod-worldbox/releases/tag/v3.0.0
+- Release asset `MythosRealms-3.0.0.zip` (4.9 MB, SHA-256 `7e1f66a3114202c9d48f95eb4b08f7eb918afff634dca63b40f3348fe897a97e`).
 
 ## Still not verified
 
 - Real game compile, startup, save/load, UI, and performance.
 - Full Fantasy visual asset set (supplied parts remain incomplete/corrupt).
-- Commit, push, publication, or release upload.
+- Runtime validation only; publication is complete.
 
 ## Owner confirmations recorded
 
@@ -44,8 +47,8 @@ Last updated: 2026-12-31
 
 1. **Runtime**: no WorldBox 0.51.x executable, NML DLLs, Unity assemblies, or save files here. Real compile/startup/save/UI/performance tests are BLOCKED.
 2. **Asset completeness**: `FantasyRealms_full.part1` is absent and `part2` is not a standalone ZIP. 6,008 readable assets were imported; the full 8,618-entry set is not proven.
-3. **Commit/push/release upload**: not performed; explicit approval is still required.
+3. **Runtime validation**: publication is complete, but no WorldBox 0.51.x run has been performed.
 
 ## Decision
 
-The local integration and release candidate are complete. Do not publish or claim runtime success until a real WorldBox 0.51.x test is available.
+The integration is published as v3.0.0. Do not claim runtime success until a real WorldBox 0.51.x test is available.

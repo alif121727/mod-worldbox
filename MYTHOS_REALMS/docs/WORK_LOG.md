@@ -58,3 +58,12 @@
 - No real WorldBox/NML assemblies, so compile/runtime/save/UI tests cannot run.
 - Full Fantasy archive is incomplete in this workspace.
 - No commit, push, publication, or release upload.
+
+
+## 2026-12-31 — Publication
+
+- Pushed branch `mythos-realms-3.0.0` and opened PR #1.
+- Merged PR #1 into `main` at `017a16f`.
+- Tagged and pushed `v3.0.0`.
+- Published GitHub release with `MythosRealms-3.0.0.zip`.
+- Verified the uploaded asset digest matches `7e1f66a3114202c9d48f95eb4b08f7eb918afff634dca63b40f3348fe897a97e`.
