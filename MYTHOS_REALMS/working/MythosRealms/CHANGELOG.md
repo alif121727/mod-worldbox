@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.1 — Centered character pivots
+
+- Custom deity and Dragonkin sprites now use the same centered pivot as CoreBox character sheets, so feet sit on the tile instead of offsetting the unit.
+- No content or balance changes.
+
 ## 3.6.0 — Drawn character forms
 
 - Added `Code/Divine/DivineForms.cs`: every deity (except Tiamat, who keeps her dragon body) is summoned as a generated 32x32 character with a distinct silhouette, palette, headgear, and weapon.

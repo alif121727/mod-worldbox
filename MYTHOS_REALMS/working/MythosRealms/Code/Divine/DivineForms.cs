@@ -925,7 +925,7 @@ namespace DivineGodMod
             texture.wrapMode = TextureWrapMode.Clamp;
             texture.SetPixels32(pixels);
             texture.Apply(false, false);
-            Sprite sprite = Sprite.Create(texture, new Rect(0f, 0f, Size, Size), new Vector2(0.5f, 0f), 2f);
+            Sprite sprite = Sprite.Create(texture, new Rect(0f, 0f, Size, Size), new Vector2(0.5f, 0.5f), 2f);
             sprite.name = name;
             return sprite;
         }
