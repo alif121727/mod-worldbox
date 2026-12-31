@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.1 — WorldBox 0.51.2 compile fix
+
+- Removed the compile-time dependency on `ActorAsset.race`, which no longer exists in WorldBox 0.51.2.
+- Dragon detection now uses the species id, with a reflection fallback for older game versions.
+- Dragonkin form setup uses `name_taxonomic_species` when `race` is unavailable.
+
 ## 3.0.0 — Mythos Realms
 
 - Merged Divine God 2.9.1 into Fantasy Realms 2.5.0 under one NML entry point.

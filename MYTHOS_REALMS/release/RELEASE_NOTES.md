@@ -1,16 +1,47 @@
-# Mythos Realms 3.0.0 — Divine Civilization
+# Mythos Realms 3.0.1 — WorldBox 0.51.2 compile fix
 
 Released 2026-12-31.
 
 ## Release
 
-https://github.com/alif121727/mod-worldbox/releases/tag/v3.0.0
+https://github.com/alif121727/mod-worldbox/releases/tag/v3.0.1
 
 ## Contents
 
-- `MythosRealms-3.0.0.zip` — install into `WorldBox/Mods/`; NML compiles `Code/` on startup.
+- `MythosRealms-3.0.1.zip` — install into `WorldBox/Mods/`; NML compiles `Code/` on startup.
 - `SHA256SUMS.txt` — archive checksum.
-- SHA-256: `7e1f66a3114202c9d48f95eb4b08f7eb918afff634dca63b40f3348fe897a97e`
+- SHA-256: `18878e1e6d7fd5ff5ac700f0b7b8b8c4b91deec0d209e9830b9312dd12a3fa07`
+
+## Fixed
+
+WorldBox 0.51.2 removed `ActorAsset.race`. The 3.0.0 build failed to compile with:
+
+```text
+Code\Divine\DragonkinManager.cs(195,51): error CS1061: 'ActorAsset' does not contain a definition for 'race'
+Code\Divine\DragonkinManager.cs(216,63): error CS1061: 'ActorAsset' does not contain a definition for 'race'
+Code\Divine\DragonkinManager.cs(352,18): error CS1061: 'ActorAsset' does not contain a definition for 'race'
+```
+
+3.0.1:
+
+- Detects dragons by species id, with a reflection fallback for older games that still have `race`.
+- Replaces the direct `form.race = "dragon"` assignment with a reflection helper.
+- Uses `name_taxonomic_species` when the old `race` member is unavailable.
+- Keeps the Dragonkin and Tiamat content; no feature was removed.
+
+## Install
+
+Extract so the final path is exactly:
+
+```text
+WorldBox/Mods/MythosRealms/mod.json
+```
+
+Do not leave the ZIP wrapper:
+
+```text
+WorldBox/Mods/MythosRealms-3.0.1/MythosRealms/mod.json
+```
 
 ## Merged content
 
@@ -20,14 +51,13 @@ https://github.com/alif121727/mod-worldbox/releases/tag/v3.0.0
 
 ## Verification performed
 
-- 119 C# files parse without syntax errors (tree-sitter).
-- 75 unique deity IDs; 75 deity icons present.
-- 532 locale keys (417 Divine + 115 Fantasy, zero overwrite).
-- One `BasicMod` entry point.
-- Manifest and locale JSON valid.
-- Release ZIP extracts with 119 C# files, 6,008 assets, root `mod.json`, and icon.
+- Original 3.0.0 `Player.log` confirmed the exact four `CS1061` errors at `DragonkinManager.cs` lines 195, 216, and 352.
+- All direct compile-time uses of `ActorAsset.race` are removed.
+- Static check: 119 C# files, 75 deities, 6,008 assets, 0 errors, 0 warnings.
+- Archive contains 6,134 entries with root `mod.json` and the fixed `DragonkinManager.cs`.
 
-## Not verified
+## Not verified here
 
-- No WorldBox 0.51.x runtime or assemblies in this workspace, so compile against the real game, startup, save/load, UI layout, and performance remain untested.
-- The supplied full Fantasy archive is incomplete/corrupt in this workspace (part1 absent, part2 not a standalone ZIP). 6,008 readable assets were imported; the complete visual asset set is not proven.
+- No WorldBox 0.51.2 assemblies are available in this workspace, so the fixed source has not been recompiled locally against the real game.
+- Runtime startup, save/load, UI layout, and performance still need an in-game test.
+- The supplied Fantasy asset archive is incomplete; 6,008 readable assets were imported.

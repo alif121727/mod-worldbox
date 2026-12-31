@@ -67,3 +67,9 @@
 - Tagged and pushed `v3.0.0`.
 - Published GitHub release with `MythosRealms-3.0.0.zip`.
 - Verified the uploaded asset digest matches `7e1f66a3114202c9d48f95eb4b08f7eb918afff634dca63b40f3348fe897a97e`.
+
+## 2026-12-31 — 3.0.1 compile fix
+
+- User log: `CS1061` at `DragonkinManager.cs` 195, 216, 352 — `ActorAsset.race` absent in WorldBox 0.51.2.
+- Replaced direct race access with id detection and reflection compatibility.
+- Rebuilt `MythosRealms-3.0.1.zip`; SHA-256 `18878e1e6d7fd5ff5ac700f0b7b8b8c4b91deec0d209e9830b9312dd12a3fa07`.
