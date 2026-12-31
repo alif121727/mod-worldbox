@@ -83,6 +83,8 @@ namespace DivineGodMod
                 AddTrait(actor, deity.VisualFormTrait, deityId);
             }
 
+            CombatGodsBridge.Apply(actor, deity);
+
             try
             {
                 DivineKingdomManager.JoinKingdom(actor, deity);

@@ -185,6 +185,20 @@ def main():
         if deity_id not in icon_names:
             return fail("missing icon for " + deity_id)
 
+    bridge = ROOT / "DivineGodMod" / "CombatGodsBridge.cs"
+    if not bridge.exists():
+        return fail("missing CombatGodsBridge.cs")
+    bridge_source = bridge.read_text(encoding="utf-8")
+    for marker in ("sakuga_tier_god", "sakuga_school_", "public static void Apply"):
+        if marker not in bridge_source:
+            return fail("Combat Gods bridge missing marker: " + marker)
+    summoner_source = (ROOT / "DivineGodMod" / "DivineSummoner.cs").read_text(encoding="utf-8")
+    if "CombatGodsBridge.Apply" not in summoner_source:
+        return fail("DivineSummoner does not call CombatGodsBridge.Apply")
+    companion = ROOT / "CombatGods" / "mod.json"
+    if not companion.exists():
+        return fail("missing bundled CombatGods/mod.json")
+
     trait_source = TRAITS.read_text(encoding="utf-8")
     if "action_attack_target" not in trait_source:
         return fail("DivineTraits.cs never assigns action_attack_target")

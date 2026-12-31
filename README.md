@@ -1,6 +1,6 @@
 # mod-worldbox — Divine God Mod
 
-**Download:** [DivineGodMod-2.6.0.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.6.0/DivineGodMod-2.6.0.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.6.0)
+**Download:** [DivineGodMod-2.7.0.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.7.0/DivineGodMod-2.7.0.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.7.0)
 
 Mod **NeoModLoader (NML)** untuk WorldBox yang menambahkan **75 dewa** dari
 mitologi dunia dan fiksi: **46 dewa baik** dan **29 dewa jahat** yang
@@ -14,8 +14,8 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
 - Bahasa: C#
 - Entry point: `NeoModLoader.api.BasicMod<Main>`
 - Nama folder mod: `DivineGodMod`
-- Versi: `2.6.0`
-- GUID: `divine_god_mod_v26_openhand_20261231`
+- Versi: `2.7.0`
+- GUID: `divine_god_mod_v27_openhand_20261231`
 
 ## Fitur
 
@@ -49,6 +49,11 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
   animasi sehingga tiap dewa tetap berbeda.
 - **Perang Suci manual**: GodPower `divine_holy_war` memaksa semua kerajaan
   good dan evil yang aktif berperang jika diplomasi otomatis gagal.
+- **Combat Gods 1.0.7 dibundel**: folder `CombatGods/` disertakan dalam ZIP.
+  Jembatan `CombatGodsBridge` memberi setiap dewa tier tempur (God,
+  Grandmaster, Master, atau Expert) dan satu school yang cocok dengan tipe
+  serangannya. Ini memberi dewa teknik anime, duel, aura, dan God ability
+  dari Combat Gods tanpa mengubah trait ilahi Divine God.
 - **32 kerajaan mitologis**: setiap dewa otomatis bergabung dengan kerajaan
   mythos-nya, misalnya Zeus, Athena, Ares, dan Hades ke **Olympus**; Odin,
   Thor, Freya, Tyr, dan Hel ke **Asgard**; Typhon, Kronos, dan Eris ke
@@ -95,11 +100,15 @@ pasangan baiknya.
 ## Instalasi (PC)
 
 1. Pasang **NeoModLoader** untuk WorldBox 0.51.2.
-2. Salin folder `DivineGodMod` ke:
+2. Salin **dua folder** `DivineGodMod` dan `CombatGods` ke:
 
    ```text
    worldbox_Data/StreamingAssets/Mods/DivineGodMod/
+   worldbox_Data/StreamingAssets/Mods/CombatGods/
    ```
+
+   `DivineGodMod` tetap bisa dipakai sendiri. `CombatGods` diperlukan bila
+   ingin dewa memakai tier, school, teknik, duel, dan God ability Combat Gods.
 
    Struktur akhirnya:
 
@@ -168,7 +177,7 @@ dari hash nama animasi (kilat, api, slash, spark, atau explosion wave).
 
 ```text
 .
-├── DivineGodMod/                 # folder yang disalin ke Mods/
+├── DivineGodMod/                 # mod utama
 │   ├── mod.json
 │   ├── Main.cs                   # entry point + tab/button
 │   ├── DivineData.cs             # 75 record DeityDef
@@ -186,6 +195,7 @@ dari hash nama animasi (kilat, api, slash, spark, atau explosion wave).
 │   └── GameResources/
 │       ├── icons/                # 75 ikon
 │       └── effects/              # 75 folder animasi
+├── CombatGods/                  # companion mod Combat Gods 1.0.7
 └── tools/                        # harness offline, bukan bagian mod
     ├── compile-check/
     │   ├── stubs.cs
@@ -204,10 +214,12 @@ bash tools/compile-check/compile-check.sh
 python3 tools/validate.py
 ```
 
-Hasil terakhir: **0 error** pada compile-check dan **OK** pada validasi data
-(75 dewa: 46 good + 29 evil; 19 kelompok mitologi; 32 kerajaan; 405 key locale; 75 ikon). Harness memakai stub API, jadi
-ia memeriksa sintaks dan konsistensi tipe, bukan validitas akhir terhadap
-assembly game.
+Hasil validasi data terakhir: **OK** (75 dewa: 46 good + 29 evil; 19
+kelompok mitologi; 32 kerajaan; 405 key locale; 75 ikon). Compile-check
+DivineGodMod v2.6.0 lulus **0 error**; bridge `CombatGodsBridge.cs` dan
+companion Combat Gods belum dapat dikompilasi ulang oleh harness ini karena
+compiler Mono tidak tersedia di sesi build. Harness memakai stub API, jadi
+hasil compile-check bukan validasi akhir terhadap assembly game.
 
 Yang belum diuji:
 
@@ -216,6 +228,7 @@ Yang belum diuji:
 - Efek visual/audio summon dan animasi di runtime.
 - Keseimbangan stat terhadap unit vanilla pada save yang sudah lama.
 - Perubahan bentuk Tiamat dan pendirian kingdom di runtime.
+- Kompilasi dan pemuatan `CombatGods` serta bridge tier/school di runtime.
 
 ## Risiko dan asumsi yang diketahui
 
