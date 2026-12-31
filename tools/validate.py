@@ -15,6 +15,7 @@ DATA = ROOT / "DivineGodMod" / "DivineData.cs"
 LOCALE = ROOT / "DivineGodMod" / "Locales" / "en.json"
 ICONS = ROOT / "DivineGodMod" / "GameResources" / "icons"
 TRAITS = ROOT / "DivineGodMod" / "DivineTraits.cs"
+KINGDOMS = ROOT / "DivineGodMod" / "DivineKingdomData.cs"
 
 EXPECTED_DEITIES = 75
 MIN_MYTHOS = 19
@@ -23,6 +24,12 @@ DEITY_RE = re.compile(
     r'\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*DivineAttackEffect\.(\w+)\s*,\s*DivineSummonEffect\.(\w+)',
     re.MULTILINE,
 )
+
+KINGDOM_RE = re.compile(
+    r'new KingdomDef\("([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*new\[\]\s*\{([^}]*)\}\)',
+    re.S,
+)
+RESOLVE_RE = re.compile(r'if \(target == "([^"]+)"\) return "([^"]+)";')
 
 FEMALE_IDS = {
     "athena_olympian",
@@ -84,6 +91,46 @@ def main():
     if len(good) != 41 or len(evil) != 34:
         return fail("expected 41 good + 34 evil, found %d good + %d evil" % (len(good), len(evil)))
 
+    kingdom_source = KINGDOMS.read_text(encoding="utf-8")
+    kingdom_rows = KINGDOM_RE.findall(kingdom_source)
+    if len(kingdom_rows) != 32:
+        return fail("expected 32 divine kingdoms, found %d" % len(kingdom_rows))
+    kingdom_by_id = {}
+    member_to_kingdom = {}
+    for kingdom_id, display, mythos_name, alignment, capital, members_text in kingdom_rows:
+        members = re.findall(r'"([^"]+)"', members_text)
+        if not members:
+            return fail("kingdom has no members: " + kingdom_id)
+        if capital not in members:
+            return fail("capital not in members: " + kingdom_id)
+        if kingdom_id in kingdom_by_id:
+            return fail("duplicate kingdom id: " + kingdom_id)
+        kingdom_by_id[kingdom_id] = (alignment, mythos_name, capital, members)
+        for member in members:
+            if member in member_to_kingdom:
+                return fail("deity in multiple kingdoms: " + member)
+            member_to_kingdom[member] = kingdom_id
+
+    if len(member_to_kingdom) != EXPECTED_DEITIES:
+        return fail("kingdoms cover %d deities, expected %d" % (len(member_to_kingdom), EXPECTED_DEITIES))
+    for deity_id in ids:
+        if deity_id not in member_to_kingdom:
+            return fail("deity missing from kingdom table: " + deity_id)
+
+    resolve = dict(RESOLVE_RE.findall(kingdom_source))
+    for deity_id, name, mythos_name, species, scale, gender, alignment, attack_anim, summon_anim, attack, summon in deities:
+        target = (alignment + "|" + mythos_name).lower()
+        if target not in resolve:
+            return fail("kingdom resolver missing target: " + target)
+        kingdom_id = resolve[target]
+        if kingdom_id not in kingdom_by_id:
+            return fail("resolver points to unknown kingdom: " + kingdom_id)
+        if member_to_kingdom.get(deity_id) != kingdom_id:
+            return fail("deity mapped to wrong kingdom: " + deity_id)
+
+    if "public string KingdomId;" not in source:
+        return fail("DeityDef has no KingdomId field")
+
     locale = json.loads(LOCALE.read_text(encoding="utf-8"))
     missing = []
     for deity_id, name, mythos_name, species, scale, gender, alignment, attack_anim, summon_anim, attack, summon in deities:
@@ -122,7 +169,7 @@ def main():
     if "DivineEffects.RunAttack" not in trait_source:
         return fail("DivineTraits.cs does not call DivineEffects.RunAttack")
 
-    print("OK: %d deities, %d mythologies, %d locale keys, %d icons" % (
+    print("OK: %d deities, %d mythologies, 32 kingdoms, %d locale keys, %d icons" % (
         len(deities), len(mythos), len(locale), len(icons)))
     return 0
 

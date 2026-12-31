@@ -1,6 +1,6 @@
 # mod-worldbox — Divine God Mod
 
-**Download:** [DivineGodMod-2.4.0.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.4.0/DivineGodMod-2.4.0.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.4.0)
+**Download:** [DivineGodMod-2.5.0.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.5.0/DivineGodMod-2.5.0.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.5.0)
 
 Mod **NeoModLoader (NML)** untuk WorldBox yang menambahkan **75 dewa** dari
 mitologi dunia dan fiksi: **55 dewa baik/netral** dan **20 dewa jahat** yang
@@ -14,8 +14,8 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
 - Bahasa: C#
 - Entry point: `NeoModLoader.api.BasicMod<Main>`
 - Nama folder mod: `DivineGodMod`
-- Versi: `2.4.0`
-- GUID: `divine_god_mod_v24_openhand_20261231`
+- Versi: `2.5.0`
+- GUID: `divine_god_mod_v25_openhand_20261231`
 
 ## Fitur
 
@@ -44,6 +44,10 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
 - **Animasi pertarungan** lewat `DivineAnimations`: mencoba API efek native
   via reflection, lalu fallback ke efek vanilla yang dipilih dari hash nama
   animasi sehingga tiap dewa tetap berbeda.
+- **32 kerajaan mitologis**: setiap dewa otomatis bergabung dengan kerajaan
+  mythos-nya, misalnya Zeus dan Athena ke **Olympus**, Odin dan Thor ke
+  **Asgard**, Typhon ke **Tartarus**, Surtr ke **Jotunheim**. Kerajaan good
+  dan evil otomatis dinyatakan berperang.
 - **Tiamat khusus**: berubah bentuk otomatis antara dragon, human, elf, orc,
   dan snake berdasarkan terrain; dapat mendirikan kingdom **Tiamat's Domain**
   dan memanggil pengikut.
@@ -163,6 +167,8 @@ dari hash nama animasi (kilat, api, slash, spark, atau explosion wave).
 │   ├── DivineEffects.cs          # serangan, summon, efek gelap
 │   ├── DivineAnimations.cs       # animasi native/fallback
 │   ├── DivineTabs.cs             # tab Baik/Jahat per mythos
+│   ├── DivineKingdomData.cs      # 32 kerajaan mitologis
+│   ├── DivineKingdomManager.cs   # pendirian, keanggotaan, perang
 │   ├── TiamatManager.cs          # transformasi + kingdom Tiamat
 │   ├── Locales/en.json           # nama tombol, tooltip, trait
 │   ├── icon.png
@@ -188,7 +194,7 @@ python3 tools/validate.py
 ```
 
 Hasil terakhir: **0 error** pada compile-check dan **OK** pada validasi data
-(75 dewa, 19 kelompok mitologi, 41 good + 34 evil, 398 key locale, 75 ikon). Harness memakai stub API, jadi
+(75 dewa, 19 kelompok mitologi, 41 good + 34 evil, 32 kerajaan, 398 key locale, 75 ikon). Harness memakai stub API, jadi
 ia memeriksa sintaks dan konsistensi tipe, bukan validitas akhir terhadap
 assembly game.
 
@@ -217,38 +223,39 @@ Yang belum diuji:
    `ActorManager.spawnNewUnit`, `Actor.setAsset`, dan
    `KingdomManager.makeNewCivKingdom` sudah dicocokkan dengan source decompile
    0.51.x, tetapi belum dijalankan di game.
-4. **Tab terpisah.** Kode memakai `TabManager.CreateTab` untuk tab datar per
+4. **Kerajaan mitologis.** Kode memakai `makeNewCivKingdom`, `CityManager.newCity`, `Actor.joinCity`, `Kingdom.setKing`, dan reflection ke `DiplomacyManager.startWar`. Signature-nya sudah dicocokkan dengan source decompile 0.51.x, tetapi belum dijalankan di game. Jika kerajaan gagal dibuat, dewa tetap spawn sebagai unit liar.
+5. **Tab terpisah.** Kode memakai `TabManager.CreateTab` untuk tab datar per
    `(alignment, mythos)`. Jika NML tidak menerima pembuatan tab itu, rantai
    fallback membuat satu tab **Divine Gods**, lalu memakai tab **Other Powers**.
    Semua 75 tombol tetap dipasang selama salah satu tab tersedia.
-5. **Gender.** Setter memakai reflection ke `Actor.data` lalu properti
+6. **Gender.** Setter memakai reflection ke `Actor.data` lalu properti
    `ActorData.sex` (`ActorSex.Female`/`Male`). Jika field/properti itu berubah,
    kode mencoba field `Actor.sex` dan method `setGender`; jika semuanya gagal,
    gender tidak diubah dan warning dicatat.
-6. **Animasi.** Method `spawnEffect`/`PlayEffect` pada `World.world` **belum
+7. **Animasi.** Method `spawnEffect`/`PlayEffect` pada `World.world` **belum
    terverifikasi**. Kode memeriksa via reflection; jika tidak ada, fallback ke
    `EffectsLibrary.spawnAtTile` dengan efek vanilla. Format sprite sheet NML
    diasumsikan `frame_1.png`, `frame_2.png`, dst.
-7. **Spesies `demon`.** Spawn `demon` bisa menolak trait ilahi pada sebagian
+8. **Spesies `demon`.** Spawn `demon` bisa menolak trait ilahi pada sebagian
    build. Kode mendeteksi kegagalan trait, menghapus spawn gagal, lalu
    fallback ke `human` dengan `Scale` dan trait bentuk.
-8. **Efek gelap.** `DarkCorruption`, `PoisonMist`, `FearWave`, `MadnessPulse`,
+9. **Efek gelap.** `DarkCorruption`, `PoisonMist`, `FearWave`, `MadnessPulse`,
    `BoneSpikes`, `SoulDrain`, `PlagueCloud`, dan `BlackFlame` memakai efek
    vanilla yang tersedia; belum ada partikel khusus gelap. Damage memakai
    kilat/area blast vanilla.
-9. **`multiplier_damage` bersifat aditif.** Nilai `3.0` berarti **+300%**
+10. **`multiplier_damage` bersifat aditif.** Nilai `3.0` berarti **+300%**
    (total sekitar 4x), bukan "3x".
-10. **Unit liar.** `spawnNewUnit` tanpa kingdom membuat dewa menjadi unit liar.
+11. **Unit liar.** `spawnNewUnit` tanpa kingdom membuat dewa menjadi unit liar.
    Mereka tidak otomatis masuk kota pemain. Ini disengaja agar dewa terasa
    seperti kekuatan alam, tetapi bisa membuat peta cepat kacau.
-11. **Trait `immortal`.** Sebagian dewa mendapat trait vanilla `immortal`.
+12. **Trait `immortal`.** Sebagian dewa mendapat trait vanilla `immortal`.
     Trait ini mencegah kematian karena usia, bukan kebal dari damage.
-12. **Tiamat.** Transformasi memakai `Actor.setAsset` dan membutuhkan aset
+13. **Tiamat.** Transformasi memakai `Actor.setAsset` dan membutuhkan aset
     spesies vanilla. `makeNewCivKingdom` dan akses `Kingdom.data.name` sudah
     dicocokkan dengan source decompile, tetapi belum diuji runtime.
-13. **Ikon.** Ikon PNG disediakan per dewa; jika NML tidak memuatnya, ikon
+14. **Ikon.** Ikon PNG disediakan per dewa; jika NML tidak memuatnya, ikon
     prosedural dibuat saat runtime.
-14. **Lokalisasi.** Hanya `Locales/en.json` yang disediakan. Nama dewa dan
+15. **Lokalisasi.** Hanya `Locales/en.json` yang disediakan. Nama dewa dan
     tooltip berbahasa Inggris; catatan otoritas di tooltip masih berbahasa
     Indonesia.
 

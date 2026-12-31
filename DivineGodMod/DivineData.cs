@@ -26,6 +26,7 @@ namespace DivineGodMod
         public float Scale;
         public string Gender;
         public string Alignment;
+        public string KingdomId;
         public string AttackAnimationId;
         public string SummonAnimationId;
         public float AttackAnimationFps;
@@ -614,6 +615,14 @@ namespace DivineGodMod
                 }
             }
             return result;
+        }
+
+        static DivineData()
+        {
+            for (int i = 0; i < All.Count; i++)
+            {
+                All[i].KingdomId = DivineKingdomData.Resolve(All[i].Alignment, All[i].Mythos);
+            }
         }
 
         private static Dictionary<string, DeityDef> _byId;

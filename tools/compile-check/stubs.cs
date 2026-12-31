@@ -329,6 +329,16 @@ public class TileType
 
 public class City : Asset
 {
+    public Kingdom kingdom;
+    public bool isAlive() { return true; }
+    public void joinAnotherKingdom(Kingdom pKingdom, bool pCaptured = false, bool pRebellion = false) { }
+    public void newCityEvent(Actor pActor) { }
+    public void setUnitMetas(Actor pActor) { }
+}
+
+public class CityManager
+{
+    public City newCity(Kingdom pKingdom, TileZone pZone, Actor pOriginalActor) { return null; }
 }
 
 public class TileZone
@@ -339,6 +349,8 @@ public class TileZone
 public class WorldTile
 {
     public UnityEngine.Vector2Int pos;
+    public int x;
+    public int y;
     public TileType Type;
     public TileZone zone;
 
@@ -356,6 +368,21 @@ public class Kingdom : Asset
 {
     public KingdomData data = new KingdomData();
     public bool wild;
+    public City capital;
+    public bool isAlive() { return true; }
+    public bool isCiv() { return true; }
+    public bool isNeutral() { return false; }
+    public void setName(string pName, bool pTrack = true) { }
+    public void setKing(Actor pActor, bool pFromLoad = false) { }
+    public void setCapital(City pCity) { }
+    public void setUnitMetas(Actor pActor) { }
+    public System.Collections.Generic.IEnumerable<War> getWars(bool pRandom = false) { yield break; }
+}
+
+public class War
+{
+    public bool isMainAttacker(Kingdom pKingdom) { return false; }
+    public bool isMainDefender(Kingdom pKingdom) { return false; }
 }
 
 public class KingdomManager
@@ -402,6 +429,8 @@ public class MapBox
     public ActorManager units;
     public ProjectileManager projectiles = new ProjectileManager();
     public KingdomManager kingdoms = new KingdomManager();
+    public CityManager cities = new CityManager();
+    public DiplomacyManager diplomacy = new DiplomacyManager();
 
     public WorldTile GetTile(int pX, int pY)
     {
@@ -439,7 +468,19 @@ public class ActorManager
 
 public enum AttackType
 {
+    None,
     Other
+}
+
+public class DiplomacyManager
+{
+    internal War startWar(Kingdom pAttacker, Kingdom pDefender, WarTypeAsset pAsset, bool pLog = true) { return null; }
+}
+
+public class WarTypeAsset { }
+public static class WarTypeLibrary
+{
+    public static WarTypeAsset normal = new WarTypeAsset();
 }
 
 public class BaseSimObject : UnityEngine.Object
@@ -479,6 +520,9 @@ public class Actor : BaseSimObject
     {
     }
 
+    public void joinKingdom(Kingdom pKingdom) { }
+    public void joinCity(City pCity) { }
+    public void createDefaultCultureAndLanguageAndClan(string pCultureName = null) { }
     public void dieAndDestroy(AttackType pType)
     {
     }

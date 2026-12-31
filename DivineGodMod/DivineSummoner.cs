@@ -83,6 +83,16 @@ namespace DivineGodMod
                 Main.LogWarning("Failed to name " + deityId + ": " + e.Message);
             }
 
+            try
+            {
+                DivineKingdomManager.EnsureKingdom(deity.KingdomId, deity.DeityId, spawnTile);
+                DivineKingdomManager.JoinKingdom(actor, deity);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Kingdom join skipped for " + deityId + ": " + e.Message);
+            }
+
             if (deity.DeityId == DivineData.TiamatId)
             {
                 TiamatManager.Register(actor);
