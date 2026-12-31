@@ -24,6 +24,8 @@ namespace MythosRealms
             try { DragonkinManager.Reset(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Dragonkin reset failed: " + e.Message); }
             try { TiamatManager.Reset(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Tiamat reset failed: " + e.Message); }
             try { DivineVisuals.Clear(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Divine visuals reset failed: " + e.Message); }
+            try { DivineScreenEffects.Reset(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Screen effects reset failed: " + e.Message); }
+            try { DivineSystemsRegistry.Reset(); } catch (Exception e) { DivineGodMod.Main.LogWarning("Systems reset failed: " + e.Message); }
         }
         public static void OnWorldReady()
         {

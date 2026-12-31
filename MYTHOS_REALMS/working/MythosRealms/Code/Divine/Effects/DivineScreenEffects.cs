@@ -51,6 +51,17 @@ namespace DivineGodMod
             }
         }
 
+        public static void Reset()
+        {
+            try
+            {
+                Time.timeScale = 1f;
+            }
+            catch (Exception) { }
+            _slowActive = false;
+            _restoreAt = -1f;
+        }
+
         public static void Tick(float dt)
         {
             if (!_slowActive) return;

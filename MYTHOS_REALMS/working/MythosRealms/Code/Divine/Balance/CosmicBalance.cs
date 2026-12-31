@@ -7,6 +7,12 @@ namespace DivineGodMod
         public static float Value;
         private static float _next;
 
+        public static void Reset()
+        {
+            Value = 0f;
+            _next = 0f;
+        }
+
         public static void Initialize()
         {
             Main.LogInfo("CosmicBalance initialized. Value: 0 (Neutral).");

@@ -20,12 +20,50 @@ namespace DivineGodMod
 
         public static void Enter(string mythos)
         {
-            Main.LogInfo("Divine Realm entered: " + mythos + " by its pantheon.");
+            try
+            {
+                int count = 0;
+                if (World.world != null)
+                {
+                    foreach (Actor actor in World.world.units.getSimpleList())
+                    {
+                        if (actor == null || !actor.isAlive() || !actor.hasTrait("divine_core")) continue;
+                        DeityDef def = DivineData.FindForActor(actor);
+                        if (def == null || def.Mythos != mythos) continue;
+                        actor.addTrait("divine_realm_blessing");
+                        count++;
+                    }
+                }
+                Main.LogInfo("Divine Realm entered: " + mythos + " by " + count + " gods.");
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Divine Realm enter skipped: " + e.Message);
+            }
         }
 
         public static void Exit(string mythos)
         {
-            Main.LogInfo("Divine Realm exited: " + mythos);
+            try
+            {
+                int count = 0;
+                if (World.world != null)
+                {
+                    foreach (Actor actor in World.world.units.getSimpleList())
+                    {
+                        if (actor == null || !actor.isAlive() || !actor.hasTrait("divine_realm_blessing")) continue;
+                        DeityDef def = DivineData.FindForActor(actor);
+                        if (def == null || def.Mythos != mythos) continue;
+                        actor.removeTrait("divine_realm_blessing");
+                        count++;
+                    }
+                }
+                Main.LogInfo("Divine Realm exited: " + mythos + " by " + count + " gods.");
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Divine Realm exit skipped: " + e.Message);
+            }
         }
     }
 }

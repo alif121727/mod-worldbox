@@ -16,6 +16,12 @@ namespace DivineGodMod
         private static readonly Dictionary<string, float> Triggered = new Dictionary<string, float>();
         private static float _next;
 
+        public static void Reset()
+        {
+            Triggered.Clear();
+            _next = 0f;
+        }
+
         public static void Initialize()
         {
             Main.LogInfo("DivineEventManager initialized. 10 events registered.");

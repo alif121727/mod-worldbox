@@ -52,6 +52,12 @@ namespace DivineGodMod
             }
         }
 
+        public static void Reset()
+        {
+            PendingRevives.Clear();
+            _aidTimer = 0f;
+        }
+
         public static void OnDeath(Actor actor)
         {
             try

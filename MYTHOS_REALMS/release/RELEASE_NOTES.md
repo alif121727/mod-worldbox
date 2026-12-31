@@ -26,7 +26,7 @@ Delete `worldbox_Data/StreamingAssets/mods/NML/CompiledMods` after replacing the
 ## Verification
 
 - Static checks: 162 C# files, 85 deities, 6,018 assets, 0 errors, 0 warnings.
-- Archive: 7150 entries, 8055208 bytes.
-- SHA-256: `8aa965403d2c1fbbc66a492109a7502ec22a647f93f48e8d976ff3e6d75049c1`.
+- Archive: 7150 entries, 8056072 bytes.
+- SHA-256: `82555bd77bcc9723a7dcaf883991ad74eaf3b98df7d1a14f09442a827efdf19c`.
 - Runtime compilation in WorldBox 0.51.2 is still required; the repository does not contain the game assemblies.
 - Optional systems use reflection, periodic healing, or log/particle fallbacks where the game API is not stable.

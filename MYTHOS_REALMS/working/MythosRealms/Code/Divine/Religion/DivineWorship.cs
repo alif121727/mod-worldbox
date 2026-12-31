@@ -10,6 +10,12 @@ namespace DivineGodMod
         public static readonly Dictionary<string, int> Points = new Dictionary<string, int>();
         private static float _next;
 
+        public static void Reset()
+        {
+            Points.Clear();
+            _next = 0f;
+        }
+
         public static void Initialize()
         {
             Main.LogInfo("DivineWorship initialized. 46 good deities tracked.");
@@ -39,6 +45,17 @@ namespace DivineGodMod
                     Points.TryGetValue(def.DeityId, out points);
                     points += followers;
                     Points[def.DeityId] = points;
+                    if (points >= 500)
+                    {
+                        foreach (Actor mortal in Finder.getUnitsFromChunk(deity.current_tile, 1, 10f))
+                        {
+                            if (mortal != null && mortal.isAlive() && !mortal.hasTrait("divine_core")
+                                && !mortal.hasTrait("temple_keeper"))
+                            {
+                                mortal.addTrait("temple_keeper");
+                            }
+                        }
+                    }
                     if (points % 100 < followers)
                     {
                         Main.LogInfo(def.DisplayName + " worship reached " + points + " points");

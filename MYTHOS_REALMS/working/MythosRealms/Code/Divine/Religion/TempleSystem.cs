@@ -8,8 +8,32 @@ namespace DivineGodMod
     {
         private static float _next;
 
+        public static void Reset()
+        {
+            _next = 0f;
+        }
+
         public static void Initialize()
         {
+            try
+            {
+                if (AssetManager.traits.get("temple_keeper") == null)
+                {
+                    ActorTrait keeper = new ActorTrait();
+                    keeper.id = "temple_keeper";
+                    keeper.name = "Temple Keeper";
+                    keeper.type = TraitType.Positive;
+                    keeper.base_stats["health"] = 500f;
+                    keeper.base_stats["damage"] = 10f;
+                    keeper.can_be_given = true;
+                    AssetManager.traits.add(keeper);
+                    Main.LogInfo("Registered trait: temple_keeper");
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Temple keeper trait skipped: " + e.Message);
+            }
             Main.LogInfo("TempleSystem initialized. Temple keeper fallback active.");
         }
 

@@ -15,6 +15,14 @@ namespace DivineGodMod
         private static float _next;
         public static bool Enabled = true;
 
+        public static void Reset()
+        {
+            Kills.Clear();
+            Born.Clear();
+            Rituals.Clear();
+            _next = 0f;
+        }
+
         public static void Initialize()
         {
             Main.LogInfo("DragonkinEvolution initialized.");

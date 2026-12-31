@@ -129,10 +129,13 @@ namespace DivineGodMod
 
         private static void RegisterDragonGodTraits()
         {
-            RegisterExtra(DragonGodDivineTraitId, 20000f, 250f, 30f, 4f);
+            RegisterExtra(DragonGodDivineTraitId, 16000f, 195f, 30f, 4f);
             RegisterExtra(DragonGodImmortalTraitId, 5000f, 50f, 25f, 3f);
             RegisterExtra(DragonGodSkillsTraitId, 3000f, 30f, 10f, 2f);
             RegisterExtra(DragonGodServantTraitId, 0f, 0f, 0f, 0f);
+            SetDamageMultiplier(DragonGodDivineTraitId, 6.5f);
+            SetDamageMultiplier(DragonGodImmortalTraitId, 3f);
+            SetDamageMultiplier(DragonGodSkillsTraitId, 2f);
             try
             {
                 if (AssetManager.traits.get(DragonGodImmunityTraitId) == null)
@@ -149,6 +152,19 @@ namespace DivineGodMod
             catch (Exception e)
             {
                 Main.LogError("Failed to register " + DragonGodImmunityTraitId + ": " + e.Message);
+            }
+        }
+
+        private static void SetDamageMultiplier(string id, float value)
+        {
+            try
+            {
+                ActorTrait trait = AssetManager.traits.get(id);
+                if (trait != null) trait.base_stats["multiplier_damage"] = value;
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Damage multiplier for " + id + " skipped: " + e.Message);
             }
         }
 

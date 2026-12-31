@@ -9,6 +9,11 @@ namespace DivineGodMod
     {
         private static float _next;
 
+        public static void Reset()
+        {
+            _next = 0f;
+        }
+
         public static void Initialize()
         {
             Register("divine_blessing", 500f, 20f, 2f);
@@ -57,7 +62,7 @@ namespace DivineGodMod
                 ActorTrait trait = new ActorTrait();
                 trait.id = id;
                 trait.name = id;
-                trait.type = TraitType.Positive;
+                trait.type = health < 0f ? TraitType.Negative : TraitType.Positive;
                 trait.base_stats["health"] = health;
                 trait.base_stats["damage"] = damage;
                 trait.base_stats["speed"] = speed;

@@ -12,6 +12,13 @@ namespace DivineGodMod
         private static readonly Dictionary<string, int> X = new Dictionary<string, int>();
         private static readonly Dictionary<string, int> Y = new Dictionary<string, int>();
 
+        public static void Reset()
+        {
+            Pending.Clear();
+            X.Clear();
+            Y.Clear();
+        }
+
         public static void Initialize()
         {
             Main.LogInfo("OuterGodManager initialized. Azathoth, Cthulhu, and Nyarlathotep are beyond death.");

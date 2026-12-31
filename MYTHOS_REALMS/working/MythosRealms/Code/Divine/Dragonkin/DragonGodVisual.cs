@@ -75,8 +75,6 @@ namespace DivineGodMod
                 if (actor == null || target == null || target.current_tile == null) return;
                 Color affinity = DragonkinVisual.GetAuraColor(elementId);
                 DivineVisuals.DragonkinHit(new Vector2(target.current_tile.pos.x, target.current_tile.pos.y), affinity);
-                DivineVisuals.DragonGodSummon(new Vector2(actor.current_tile.pos.x, actor.current_tile.pos.y),
-                    affinity, new Color(1f, 0.78f, 0.18f));
             }
             catch (Exception) { }
         }

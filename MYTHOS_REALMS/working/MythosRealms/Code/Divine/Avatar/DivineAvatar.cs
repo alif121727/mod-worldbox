@@ -8,6 +8,11 @@ namespace DivineGodMod
     {
         private static readonly Dictionary<string, float> Returning = new Dictionary<string, float>();
 
+        public static void Reset()
+        {
+            Returning.Clear();
+        }
+
         public static void Initialize()
         {
             Main.LogInfo("DivineAvatar initialized.");

@@ -13,6 +13,12 @@ namespace DivineGodMod
         public static string Active;
         private static float _next = 300f;
 
+        public static void Reset()
+        {
+            Active = null;
+            _next = 300f;
+        }
+
         public static void Initialize()
         {
             Main.LogInfo("DivineProphecy initialized. 10 prophecies registered.");

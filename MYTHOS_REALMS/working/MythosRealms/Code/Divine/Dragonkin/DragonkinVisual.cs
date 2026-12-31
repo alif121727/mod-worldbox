@@ -177,7 +177,7 @@ namespace DivineGodMod
             {
                 if (attacker != null && target != null)
                 {
-                    if (!target.isAlive()) DragonkinEvolution.OnKill(attacker, target);
+                    DragonkinEvolution.OnKill(attacker, target);
                     DivineScreenEffects.AttackTrail(attacker, target, GetAuraColor(elementId));
                     if (target.current_tile != null) DivineScreenEffects.HitSpark(target.current_tile, GetBreathColor(elementId));
                     if (Randy.randomChance(0.1f)) DivineScreenEffects.CriticalHit(target);

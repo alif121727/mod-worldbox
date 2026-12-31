@@ -25,6 +25,20 @@ namespace DivineGodMod
             Main.LogInfo("v3.2 systems initialized: evolution, worship, events, artifacts, balance, avatar, outer god, realm, prophecy.");
         }
 
+        public static void Reset()
+        {
+            try { DragonkinEvolution.Reset(); } catch (Exception) { }
+            try { DivineWorship.Reset(); } catch (Exception) { }
+            try { DivineBlessing.Reset(); } catch (Exception) { }
+            try { TempleSystem.Reset(); } catch (Exception) { }
+            try { MythicEventManager.Reset(); } catch (Exception) { }
+            try { CosmicBalance.Reset(); } catch (Exception) { }
+            try { DivineAvatar.Reset(); } catch (Exception) { }
+            try { DivineProphecy.Reset(); } catch (Exception) { }
+            try { OuterGodManager.Reset(); } catch (Exception) { }
+            try { DragonGodSuzerain.Reset(); } catch (Exception) { }
+        }
+
         public static void Tick(float dt)
         {
             try { DragonkinEvolution.Tick(dt); } catch (Exception) { }
