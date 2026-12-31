@@ -28,7 +28,10 @@ namespace DivineGodMod
                 Main.LogWarning("Dragonkin kingdom ensure skipped for " + rank.Id + ": " + e.Message);
             }
 
-            Actor actor = Spawn(rank.Id == DragonkinRanks.Half ? "human" : "dragonkin", tile);
+            string species = rank.Id == DragonkinRanks.Half
+                ? DragonkinManager.FormId("human")
+                : "dragonkin";
+            Actor actor = Spawn(species, tile);
             if (actor == null && rank.Id != DragonkinRanks.Half)
             {
                 actor = Spawn("dragon", tile);
@@ -220,7 +223,9 @@ namespace DivineGodMod
             {
                 foreach (Actor actor in Finder.getUnitsFromChunk(tile, 1, radius))
                 {
-                    if (actor == null || actor == skip || !actor.isAlive() || !actor.hasTrait(DragonkinTraits.RaceTraitId))
+                    if (actor == null || actor == skip || !actor.isAlive()
+                        || !DragonkinManager.IsDragonkin(actor)
+                        || actor.hasTrait(DivineData.TiamatTraitId))
                     {
                         continue;
                     }

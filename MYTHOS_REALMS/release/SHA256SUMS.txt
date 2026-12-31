@@ -2,3 +2,4 @@
 8e41ac923e688fec495585c33db84908760f5d31e7d147166dae8dd91eb0f66f  MYTHOS_REALMS/release/MythosRealms-3.5.1.zip
 50138c12a0436a84f086cd6b3c6b13b7976a3dd3f77c8464146261df2ce50758  MYTHOS_REALMS/release/MythosRealms-3.6.0.zip
 b0159cbaca4cfca65429ca091aa93617cf0c13f4dada9cae9bbda3e189cfca91  MYTHOS_REALMS/release/MythosRealms-3.6.1.zip
+bfaf2f7b4a29184afb69c7f0f2831a795972bbda15c1aa89068a919a82171867  MYTHOS_REALMS/release/MythosRealms-3.6.2.zip

@@ -26,7 +26,11 @@ namespace DivineGodMod
             {
                 string species = DivineForms.SpeciesFor(def);
                 Actor avatar = World.world.units.spawnNewUnit(species, tile, true, true, 6f, null, true, true);
-                if (avatar == null && species != "human")
+                if (avatar == null && species != def.SpeciesId)
+                {
+                    avatar = World.world.units.spawnNewUnit(def.SpeciesId, tile, true, true, 6f, null, true, true);
+                }
+                if (avatar == null && def.SpeciesId != "human")
                 {
                     avatar = World.world.units.spawnNewUnit("human", tile, true, true, 6f, null, true, true);
                 }

@@ -39,7 +39,7 @@ namespace DivineGodMod
             try
             {
                 Actor actor = target as Actor;
-                if (actor == null || !actor.hasTrait(DivineData.TiamatId))
+                if (actor == null || !actor.hasTrait(DivineData.TiamatTraitId))
                 {
                     return false;
                 }
@@ -115,12 +115,16 @@ namespace DivineGodMod
                 return false;
             }
 
-            if (actor.asset != null && actor.asset.id == DragonkinManager.FormId(species))
+            string targetAsset = species == "dragon" ? "dragon" : DragonkinManager.FormId(species);
+            if (actor.asset != null && actor.asset.id == targetAsset)
             {
                 return false;
             }
 
-            if (!DragonkinManager.ShiftTo(actor, species))
+            bool shifted = species == "dragon"
+                ? DragonkinManager.ShiftToDragon(actor)
+                : DragonkinManager.ShiftTo(actor, species);
+            if (!shifted)
             {
                 Main.LogWarning("Tiamat dragonkin shift failed for " + species);
                 return false;

@@ -28,8 +28,8 @@ def check_manifest():
     for key in ("name", "GUID", "author", "version", "description", "iconPath"):
         if not data.get(key):
             fail("mod.json missing " + key)
-    if data.get("version") != "3.6.1":
-        fail("mod.json version is not 3.6.1")
+    if data.get("version") != "3.6.2":
+        fail("mod.json version is not 3.6.2")
     if not (ROOT / data.get("iconPath", "")).is_file():
         fail("mod.json iconPath does not exist")
 
@@ -88,6 +88,29 @@ def check_guards(sources):
         fail("DivinePowers has no duplicate guard")
 
 
+def check_forms(sources):
+    forms = sources[ROOT / "Code" / "Divine" / "DivineForms.cs"]
+    data = sources[ROOT / "Code" / "Divine" / "DivineData.cs"]
+    tiamat = sources[ROOT / "Code" / "Divine" / "TiamatManager.cs"]
+    joined = "\n".join(sources.values())
+    if "hasTrait(DivineData.TiamatId)" in joined:
+        fail("TiamatId is a deity id, not a trait id")
+    if "TiamatTraitId" not in data or "TiamatTraitId" not in forms:
+        fail("Divine forms do not use the Tiamat trait id")
+    mythos = set(re.findall(r'new DeityDef\(\s*\n\s*"[^"]+",\s*"[^"]+",\s*"([^"]+)"', data))
+    missing = sorted(m for m in mythos if '"' + m + '"' not in forms)
+    if missing:
+        fail("DivineForms has no palette for: " + ", ".join(missing))
+    for rank in ("primordial", "outer_god", "father_of_gods"):
+        if '"' + rank + '"' not in forms:
+            fail("DivineForms does not recognise GodRank id: " + rank)
+    for element in ("wind",):
+        if '"' + element + '"' not in forms:
+            fail("DivineForms has no visual for Dragonkin element: " + element)
+    if "DragonkinManager.ShiftToDragon" not in tiamat:
+        fail("TiamatManager does not use the native dragon form")
+
+
 def check_locale():
     locale = json.loads((ROOT / "Locales" / "en.json").read_text())
     if len(locale) < 532:
@@ -114,6 +137,7 @@ def main():
     check_entry_points(sources)
     ids = check_deities(sources)
     check_guards(sources)
+    check_forms(sources)
     check_locale()
     check_bridge()
 

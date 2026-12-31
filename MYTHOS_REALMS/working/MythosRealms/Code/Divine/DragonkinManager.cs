@@ -76,7 +76,7 @@ namespace DivineGodMod
                 }
 
                 // Tiamat has her own terrain-driven transformation cycle.
-                if (actor.hasTrait(DivineData.TiamatId))
+                if (actor.hasTrait(DivineData.TiamatTraitId))
                 {
                     return false;
                 }
@@ -168,6 +168,38 @@ namespace DivineGodMod
             }
         }
 
+        /// <summary>
+        /// Tiamat's true dragon form uses the native dragon asset instead of
+        /// the humanoid dragonkin base, so she keeps her dragon silhouette.
+        /// </summary>
+        public static bool ShiftToDragon(Actor actor)
+        {
+            if (actor == null || AssetManager.actor_library == null)
+            {
+                return false;
+            }
+
+            try
+            {
+                ActorAsset dragon = AssetManager.actor_library.get("dragon");
+                if (dragon == null)
+                {
+                    return false;
+                }
+
+                actor.setAsset(dragon);
+                actor.addTrait(TraitId);
+                actor.addTrait(LineageTraitId);
+                Main.LogInfo("Dragonkin shifted: " + actor.getName() + " -> dragon (native body)");
+                return true;
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Dragonkin shift to native dragon failed: " + e.Message);
+                return false;
+            }
+        }
+
         public static string FormId(string sourceId)
         {
             if (string.IsNullOrEmpty(sourceId) || sourceId == "dragon")
@@ -190,6 +222,12 @@ namespace DivineGodMod
 
             string clean = sourceId.Replace(".", "_").Replace("/", "_").Replace(" ", "_");
             return "dragonkin_" + clean;
+        }
+
+        public static bool IsDragonkin(Actor actor)
+        {
+            return actor != null
+                && (actor.hasTrait(TraitId) || actor.hasTrait(DragonkinTraits.RaceTraitId));
         }
 
         public static bool IsHumanForm(Actor actor)

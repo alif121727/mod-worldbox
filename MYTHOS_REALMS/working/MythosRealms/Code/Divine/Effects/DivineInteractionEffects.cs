@@ -40,11 +40,12 @@ namespace DivineGodMod
                 foreach (Actor actor in World.world.units.getSimpleList())
                 {
                     if (actor == null || !actor.isAlive() || actor.current_tile == null) continue;
-                    if (actor.hasTrait("dragonkin_race") && checkedActors < 2)
+                    if (DragonkinManager.IsDragonkin(actor) && checkedActors < 2)
                     {
-                        if (actor.hasTrait("dragonkin_adult") || actor.hasTrait("dragonkin_elder")
-                            || actor.hasTrait("dragonkin_superior") || actor.hasTrait("dragonkin_king")
-                            || actor.hasTrait("dragonkin_god"))
+                        string rank = DragonkinVisual.RankOf(actor);
+                        if (rank == DragonkinRanks.Adult || rank == DragonkinRanks.Elder
+                            || rank == DragonkinRanks.Superior || rank == DragonkinRanks.King
+                            || rank == DragonkinRanks.God)
                         {
                             DivineEffects.ApplyStatusArea(actor.current_tile, 4f, "fear");
                             Main.LogInfo("Dragonkin roar: " + actor.getName());
@@ -88,7 +89,13 @@ namespace DivineGodMod
             {
                 float now = Time.unscaledTime;
                 string key = (_lastPower ?? "") + ">" + (powerId ?? "");
-                if (now - _lastPowerAt <= 3f && KnownCombos.Contains(key))
+                bool combo = KnownCombos.Contains(key);
+                if (!combo && _lastPower != null && powerId != null)
+                {
+                    combo = _lastPower.StartsWith("summon_dragonkin_dragon_god_", StringComparison.Ordinal)
+                        && powerId.StartsWith("summon_dragonkin_dragon_king_", StringComparison.Ordinal);
+                }
+                if (now - _lastPowerAt <= 3f && combo)
                 {
                     Main.LogInfo("Feature 50 (GodPower Combo): combo detected — " + key);
                     DivineScreenEffects.PlayScreenShake(0.5f, 0.3f);

@@ -52,12 +52,12 @@ namespace DivineGodMod
             {
                 return;
             }
-            _deitiesReady = true;
             if (AssetManager.actor_library == null)
             {
                 Main.LogWarning("Divine forms skipped: actor library unavailable");
                 return;
             }
+            _deitiesReady = true;
 
             int made = 0;
             for (int i = 0; i < DivineData.All.Count; i++)
@@ -81,28 +81,27 @@ namespace DivineGodMod
                     continue;
                 }
 
-                ActorAsset form;
                 try
                 {
-                    form = AssetManager.actor_library.clone(formId, sourceId);
+                    ActorAsset form = AssetManager.actor_library.clone(formId, sourceId);
+                    if (form == null)
+                    {
+                        Main.LogWarning("Divine form clone returned null for " + deity.DeityId);
+                        continue;
+                    }
+
+                    Sprite sprite = DeitySprite(deity, i);
+                    Configure(form, formId, sprite);
+                    AssetManager.actor_library.add(form);
+                    InvalidateLibrary();
+                    LM.AddToCurrentLocale(formId, deity.DisplayName);
+                    LM.AddToCurrentLocale(formId + "_description", deity.SpecialNote);
+                    made++;
                 }
                 catch (Exception e)
                 {
-                    Main.LogWarning("Divine form clone failed for " + deity.DeityId + ": " + e.Message);
-                    continue;
+                    Main.LogWarning("Divine form failed for " + deity.DeityId + ": " + e.Message);
                 }
-                if (form == null)
-                {
-                    continue;
-                }
-
-                Sprite sprite = DeitySprite(deity, i);
-                Configure(form, formId, sprite);
-                AssetManager.actor_library.add(form);
-                InvalidateLibrary();
-                LM.AddToCurrentLocale(formId, deity.DisplayName);
-                LM.AddToCurrentLocale(formId + "_description", deity.SpecialNote);
-                made++;
             }
 
             Main.LogInfo("Divine forms ready: " + made + " deity character sheets");
@@ -114,12 +113,12 @@ namespace DivineGodMod
             {
                 return;
             }
-            _dragonReady = true;
             if (AssetManager.actor_library == null || AssetManager.actor_library.list == null)
             {
                 Main.LogWarning("Dragonkin forms skipped: actor library unavailable");
                 return;
             }
+            _dragonReady = true;
 
             for (int r = 0; r < DragonkinRanks.All.Count; r++)
             {
@@ -143,18 +142,25 @@ namespace DivineGodMod
                     continue;
                 }
 
-                asset.has_override_sprite = true;
-                asset.get_override_sprite = DragonkinSprite;
-                asset.has_override_avatar_frames = true;
-                asset.get_override_avatar_frames = actor => new[] { DragonkinSprite(actor) };
-                asset.animation_walk_speed = 8f;
-                asset.need_colored_sprite = false;
-                asset.use_phenotypes = false;
-                asset.use_items = false;
-                asset.use_tool_items = false;
-                asset.take_items = false;
-                asset.can_edit_equipment = false;
-                made++;
+                try
+                {
+                    asset.get_override_sprite = DragonkinSprite;
+                    asset.get_override_avatar_frames = actor => new[] { DragonkinSprite(actor) };
+                    asset.animation_walk_speed = 8f;
+                    asset.need_colored_sprite = false;
+                    asset.use_phenotypes = false;
+                    asset.use_items = false;
+                    asset.use_tool_items = false;
+                    asset.take_items = false;
+                    asset.can_edit_equipment = false;
+                    asset.has_override_avatar_frames = true;
+                    asset.has_override_sprite = true;
+                    made++;
+                }
+                catch (Exception e)
+                {
+                    Main.LogWarning("Dragonkin form failed for " + asset.id + ": " + e.Message);
+                }
             }
 
             Main.LogInfo("Divine forms ready: " + made + " Dragonkin body sheets");
@@ -186,9 +192,7 @@ namespace DivineGodMod
         {
             form.id = formId;
             form.name_locale = formId;
-            form.has_override_sprite = true;
             form.get_override_sprite = actor => sprite;
-            form.has_override_avatar_frames = true;
             form.get_override_avatar_frames = actor => new[] { sprite };
             form.animation_walk_speed = 8f;
             form.need_colored_sprite = false;
@@ -200,6 +204,8 @@ namespace DivineGodMod
             form.can_evolve_into_new_species = false;
             form.evolution_id = "";
             form.needs_to_be_explored = false;
+            form.has_override_avatar_frames = true;
+            form.has_override_sprite = true;
         }
 
         private static void InvalidateLibrary()
@@ -257,7 +263,7 @@ namespace DivineGodMod
             string element = "fire";
             if (actor != null)
             {
-                if (actor.hasTrait(DivineData.TiamatId))
+                if (actor.hasTrait(DivineData.TiamatTraitId))
                 {
                     rank = DragonkinRanks.God;
                     element = "void";
@@ -374,7 +380,7 @@ namespace DivineGodMod
                 p.Weapon = Weapon.Trident;
                 p.Cape = true;
             }
-            else if (mythos == "Cthulhu" || mythos == "Outer")
+            else if (mythos == "Cthulhu" || mythos == "Cthulhu/Lovecraft" || mythos == "Outer")
             {
                 p.Cloth = C(58, 34, 82);
                 p.ClothDark = C(28, 16, 42);
@@ -384,6 +390,52 @@ namespace DivineGodMod
                 p.Skin = C(116, 84, 132);
                 p.Hat = Hat.Tentacle;
                 p.Weapon = Weapon.Orb;
+                p.Cape = true;
+            }
+            else if (mythos == "Vodou")
+            {
+                p.Cloth = C(38, 28, 46);
+                p.ClothDark = C(18, 12, 24);
+                p.Trim = C(214, 190, 150);
+                p.Metal = C(132, 120, 104);
+                p.Glow = C(190, 120, 255);
+                p.Skin = C(120, 82, 58);
+                p.Hat = Hat.Hood;
+                p.Weapon = Weapon.Staff;
+                p.Cape = true;
+            }
+            else if (mythos == "Celtic")
+            {
+                p.Cloth = C(42, 92, 62);
+                p.ClothDark = C(24, 54, 36);
+                p.Trim = C(210, 176, 82);
+                p.Metal = C(160, 174, 154);
+                p.Glow = C(142, 255, 176);
+                p.Hat = Hat.Laurel;
+                p.Weapon = Weapon.Spear;
+                p.Cape = true;
+            }
+            else if (mythos == "Persian")
+            {
+                p.Cloth = C(30, 78, 92);
+                p.ClothDark = C(16, 44, 54);
+                p.Trim = C(226, 184, 76);
+                p.Metal = C(196, 174, 104);
+                p.Glow = C(255, 214, 128);
+                p.Hat = Hat.Crown;
+                p.Weapon = Weapon.Spear;
+                p.Cape = true;
+            }
+            else if (mythos == "African")
+            {
+                p.Cloth = C(156, 88, 38);
+                p.ClothDark = C(96, 52, 24);
+                p.Trim = C(232, 190, 84);
+                p.Metal = C(184, 142, 72);
+                p.Glow = C(255, 210, 120);
+                p.Skin = C(120, 78, 52);
+                p.Hat = Hat.Feather;
+                p.Weapon = Weapon.Staff;
                 p.Cape = true;
             }
             else if (mythos == "Middle-earth")
@@ -465,7 +517,7 @@ namespace DivineGodMod
                 p.Cape = true;
             }
 
-            if (deity.GodRank == "Primordial" || deity.GodRank == "OuterGod" || deity.GodRank == "FatherOfGods")
+            if (deity.GodRank == "primordial" || deity.GodRank == "outer_god" || deity.GodRank == "father_of_gods")
             {
                 p.Cape = true;
                 p.Trim = p.Glow;
@@ -824,7 +876,7 @@ namespace DivineGodMod
             Line(pixels, 22, 7, 29, 5, scale);
             Line(pixels, 29, 5, 31, 8, scale);
 
-            int top = 16 + tier;
+            int top = Mathf.Min(16 + tier, 18);
             Rect(pixels, 12, 4, 15, top - 7, dark);
             Rect(pixels, 17, 4, 20, top - 7, dark);
             Rect(pixels, 11, 3, 15, 5, metal);
@@ -882,6 +934,13 @@ namespace DivineGodMod
             {
                 Line(pixels, 23, top - 5, 27, top - 8, aura);
                 Line(pixels, 27, top - 8, 29, top - 5, aura);
+            }
+            else if (elementId == "wind")
+            {
+                Line(pixels, 8, top + 1, 4, top + 6, aura);
+                Line(pixels, 23, top + 1, 27, top + 6, aura);
+                Set(pixels, 3, top + 7, aura);
+                Set(pixels, 28, top + 7, aura);
             }
             else if (elementId == "shadow")
             {

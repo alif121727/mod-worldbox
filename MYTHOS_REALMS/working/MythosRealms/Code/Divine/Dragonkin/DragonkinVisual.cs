@@ -4,10 +4,9 @@ using UnityEngine;
 namespace DivineGodMod
 {
     /// <summary>
-    /// Rank x element appearance for the sixty Dragonkin powers. The game does
-    /// not expose a safe runtime sprite replacement API for actors, so the
-    /// logical appearance is expressed through generated icons, auras, breath
-    /// colours, and summon/attack/death effects; the actor keeps a dragon body.
+    /// Rank x element appearance for the sixty Dragonkin powers. DivineForms
+    /// supplies the procedural 32x32 body sheet; this class adds descriptions,
+    /// generated icons, auras, breath colours, and summon/attack/death effects.
     /// </summary>
     public static class DragonkinVisual
     {

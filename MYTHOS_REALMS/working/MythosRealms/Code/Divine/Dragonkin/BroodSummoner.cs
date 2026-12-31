@@ -26,6 +26,11 @@ namespace DivineGodMod
                 }
                 actor.addTrait(DragonkinTraits.RaceTraitId);
                 actor.addTrait(brood.TraitId);
+                DragonkinRankDef adult = DragonkinRanks.Get(DragonkinRanks.Adult);
+                if (adult != null)
+                {
+                    actor.addTrait(adult.TraitId(brood.Affinity));
+                }
                 actor.addTrait(DragonkinTraits.FireproofTraitId);
                 actor.setActorScale(brood.Scale);
                 actor.setName(brood.DisplayName, false);

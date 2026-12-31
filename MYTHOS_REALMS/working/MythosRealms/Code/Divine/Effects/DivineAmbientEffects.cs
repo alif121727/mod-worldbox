@@ -29,7 +29,7 @@ namespace DivineGodMod
                 foreach (Actor actor in World.world.units.getSimpleList())
                 {
                     if (actor == null || !actor.isAlive() || actor.current_tile == null) continue;
-                    if (!actor.hasTrait("divine_core") && !actor.hasTrait("dragonkin_race")) continue;
+                    if (!actor.hasTrait("divine_core") && !DragonkinManager.IsDragonkin(actor)) continue;
                     if (shown >= 3) break;
                     DivineScreenEffects.AuraPulse(actor,
                         actor.hasTrait("divine_core") ? new Color(1f, 0.8f, 0.25f) : new Color(0.8f, 0.45f, 1f));

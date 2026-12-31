@@ -37,7 +37,7 @@ namespace DivineGodMod
         public static void OnKill(Actor killer, Actor victim)
         {
             if (killer == null || victim == null) return;
-            if (!killer.hasTrait(DragonkinTraits.RaceTraitId)) return;
+            if (!IsEvolvable(killer)) return;
             int count;
             Kills.TryGetValue(killer.id, out count);
             Kills[killer.id] = count + 1;
@@ -45,11 +45,18 @@ namespace DivineGodMod
 
         public static void AddRitual(Actor actor)
         {
-            if (actor == null || !actor.hasTrait(DragonkinTraits.RaceTraitId)) return;
+            if (!IsEvolvable(actor)) return;
             int count;
             Rituals.TryGetValue(actor.id, out count);
             Rituals[actor.id] = count + 1;
             Main.LogInfo("Dragonkin ritual recorded: " + actor.getName() + " (" + (count + 1) + ")");
+        }
+
+        private static bool IsEvolvable(Actor actor)
+        {
+            return actor != null
+                && DragonkinManager.IsDragonkin(actor)
+                && !actor.hasTrait(DivineData.TiamatTraitId);
         }
 
         public static void Tick(float dt)
@@ -63,7 +70,7 @@ namespace DivineGodMod
                 if (World.world == null) return;
                 foreach (Actor actor in World.world.units.getSimpleList())
                 {
-                    if (actor == null || !actor.isAlive() || !actor.hasTrait(DragonkinTraits.RaceTraitId)) continue;
+                    if (actor == null || !actor.isAlive() || !IsEvolvable(actor)) continue;
                     Register(actor);
                     TryEvolve(actor);
                 }

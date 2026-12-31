@@ -1000,7 +1000,7 @@ namespace DivineGodMod
                     DragonGodSuzerain.OnDeath(__instance);
                     return;
                 }
-                if (__instance.hasTrait("dragonkin_race"))
+                if (!__instance.hasTrait(DivineData.CoreTraitId) && DragonkinManager.IsDragonkin(__instance))
                 {
                     string rankId = DragonkinVisual.RankOf(__instance);
                     string elementId = DragonkinVisual.ElementOf(__instance);

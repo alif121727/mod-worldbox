@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.6.2 — Tiamat and Dragonkin form fixes
+
+- Fixed Tiamat's transformation checks, which compared the deity id `tiamat_mesopotamian` against traits and therefore never matched. Tiamat now uses `divine_tiamat_mesopotamian`.
+- Tiamat's true dragon form now restores the native `dragon` asset instead of the humanoid Dragonkin base; shifted forms keep `race = dragon` and her deity death path.
+- The Dragonkin base asset and Half-Dragon summons now use the generated 32×32 body sheets; Brood summons receive their rank/element trait so they render with the correct elemental body.
+- Fixed Dragonkin rank checks in interaction effects and the Zeus trait lookup used by the Dragon God; both referenced ids that are never registered.
+- Shifted Dragonkin now keep evolution, shapeshift, and breeding eligibility; Tiamat is excluded from those utility targets so her three-form cycle stays authoritative.
+- Added static checks for Tiamat trait routing, native dragon restoration, mythos palettes, GodRank ids, and Dragonkin element coverage.
+
 ## 3.6.1 — Centered character pivots
 
 - Custom deity and Dragonkin sprites now use the same centered pivot as CoreBox character sheets, so feet sit on the tile instead of offsetting the unit.

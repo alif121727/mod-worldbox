@@ -140,7 +140,7 @@ namespace DivineGodMod
             {
                 foreach (Actor unit in World.world.units.getSimpleList())
                 {
-                    if (unit != null && unit.isAlive() && unit.hasTrait("divine_zeus") && unit.isFighting())
+                    if (unit != null && unit.isAlive() && unit.hasTrait(DivineData.ZeusTraitId) && unit.isFighting())
                     {
                         OnZeusAttacked(unit, unit.attack_target);
                         return;
