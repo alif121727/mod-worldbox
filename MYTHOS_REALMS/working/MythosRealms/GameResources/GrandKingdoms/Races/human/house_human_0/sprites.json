@@ -1,0 +1,33 @@
+{
+ "Default": {
+  "PivotX": 0.5,
+  "PivotY": 0.1562,
+  "PixelsPerUnit": 1.0,
+  "RectX": 0,
+  "RectY": 0,
+  "RectW": -1,
+  "RectH": -1
+ },
+ "Specific": [
+  {
+   "PivotX": 0.5,
+   "PivotY": 0.5,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "mini_0.png"
+  },
+  {
+   "PivotX": 0.5,
+   "PivotY": 0.5,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "mini_1.png"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+Divine C#:
+CombatGodsBridge.cs
+DivineAnimations.cs
+DivineCombat.cs
+DivineData.cs
+DivineEffects.cs
+DivineKingdomData.cs
+DivineKingdomManager.cs
+DivinePowers.cs
+DivineSummoner.cs
+DivineTabs.cs
+DivineTraits.cs
+DragonkinManager.cs
+Main.cs
+TiamatManager.cs
+
+Fantasy C# count:
+103
+Fantasy top-level:
+Code
+Fantasy Realms
+GameResources
+Locales
+README.md
+default_config.json
+mod.json

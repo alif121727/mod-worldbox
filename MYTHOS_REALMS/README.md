@@ -1,0 +1,28 @@
+# MYTHOS REALMS — Divine Civilization
+
+Working area for the audit and integration of **Divine God Mod 2.9.1** and **Fantasy Realms 2.5.0**.
+
+Current status: **Phase 2 integration complete; local release candidate built. Runtime testing is still blocked without WorldBox 0.51.x assemblies.**
+
+## Layout
+
+- `originals/DivineGod/DivineGodMod` — untouched Divine source.
+- `originals/FantasyRealms/Fantasy Realms` — untouched Fantasy source.
+- `backups/` — source archives.
+- `docs/` — audit, status, tests, and conflict reports.
+- `evidence/` — hashes, API usage, Harmony target list.
+- `working/MythosRealms/` — merged mod source and assets.
+- `tests/` — static validation.
+- `release/` — `MythosRealms-3.0.0.zip`, checksum, and release notes.
+
+## Read first
+
+1. `docs/00_SOURCE_AUDIT.md`
+2. `docs/01_FEATURE_INVENTORY.md`
+3. `docs/02_COMPATIBILITY_MATRIX.md`
+4. `docs/03_CONFLICT_REPORT.md`
+5. `docs/PROJECT_STATUS.md`
+6. `docs/04_INTEGRATION.md`
+7. `docs/NEXT_ACTIONS.md`
+
+No commit, push, publication, or game installation change has been made.

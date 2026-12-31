@@ -1,0 +1,357 @@
+{
+  "mfe_systems": [
+    {
+      "Id": "mfe.professions",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/professions",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.guilds",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/guilds",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.buildings",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/buildings",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.castles",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/castles",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.city_tiers",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/city_tiers",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.smithing",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/smithing",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.farming",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/farming",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.economy",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/economy",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.trade",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/trade",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.adventurers",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/adventurers",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.quests",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/quests",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.dungeons",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/dungeons",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.magic",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/magic",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.notifications",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/notifications",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.vanilla_crafting",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/vanilla_crafting",
+      "BoolVal": false,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    }
+  ],
+  "mfe_balance": [
+    {
+      "Id": "mfe.resource_rate",
+      "Type": "INT_SLIDER",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/economy",
+      "IntVal": 100,
+      "MinIntVal": 25,
+      "MaxIntVal": 300,
+      "Callback": "MedievalFantasy.MfeConfig:OnSliderChanged"
+    },
+    {
+      "Id": "mfe.rare_rate",
+      "Type": "INT_SLIDER",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/rare",
+      "IntVal": 100,
+      "MinIntVal": 0,
+      "MaxIntVal": 400,
+      "Callback": "MedievalFantasy.MfeConfig:OnSliderChanged"
+    },
+    {
+      "Id": "mfe.monster_difficulty",
+      "Type": "INT_SLIDER",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/dungeons",
+      "IntVal": 100,
+      "MinIntVal": 25,
+      "MaxIntVal": 300,
+      "Callback": "MedievalFantasy.MfeConfig:OnSliderChanged"
+    },
+    {
+      "Id": "mfe.guild_frequency",
+      "Type": "INT_SLIDER",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/guilds",
+      "IntVal": 100,
+      "MinIntVal": 0,
+      "MaxIntVal": 400,
+      "Callback": "MedievalFantasy.MfeConfig:OnSliderChanged"
+    },
+    {
+      "Id": "mfe.city_speed",
+      "Type": "INT_SLIDER",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/city_tiers",
+      "IntVal": 100,
+      "MinIntVal": 25,
+      "MaxIntVal": 400,
+      "Callback": "MedievalFantasy.MfeConfig:OnSliderChanged"
+    },
+    {
+      "Id": "mfe.rarity_luck",
+      "Type": "INT_SLIDER",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/rarity",
+      "IntVal": 100,
+      "MinIntVal": 0,
+      "MaxIntVal": 400,
+      "Callback": "MedievalFantasy.MfeConfig:OnSliderChanged"
+    },
+    {
+      "Id": "mfe.building_frequency",
+      "Type": "INT_SLIDER",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/buildings",
+      "IntVal": 150,
+      "MinIntVal": 0,
+      "MaxIntVal": 300,
+      "Callback": "MedievalFantasy.MfeConfig:OnSliderChanged"
+    },
+    {
+      "Id": "mfe.castle_speed",
+      "Type": "INT_SLIDER",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/castles",
+      "IntVal": 100,
+      "MinIntVal": 25,
+      "MaxIntVal": 400,
+      "Callback": "MedievalFantasy.MfeConfig:OnSliderChanged"
+    },
+    {
+      "Id": "mfe.dungeon_max",
+      "Type": "INT_SLIDER",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/dungeons",
+      "IntVal": 4,
+      "MinIntVal": 0,
+      "MaxIntVal": 12,
+      "Callback": "MedievalFantasy.MfeConfig:OnSliderChanged"
+    },
+    {
+      "Id": "mfe.adventurer_share",
+      "Type": "INT_SLIDER",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/adventurers",
+      "IntVal": 8,
+      "MinIntVal": 0,
+      "MaxIntVal": 30,
+      "Callback": "MedievalFantasy.MfeConfig:OnSliderChanged"
+    }
+  ],
+  "gk_city": [
+    {
+      "Id": "gk.density",
+      "Type": "INT_SLIDER",
+      "IconPath": "GrandKingdoms/Icons/townhouse",
+      "IntVal": 2,
+      "MinIntVal": 0,
+      "MaxIntVal": 3,
+      "Callback": "GrandKingdoms.GkConfig:OnSliderChanged"
+    },
+    {
+      "Id": "gk.housing",
+      "Type": "INT_SLIDER",
+      "IconPath": "GrandKingdoms/Icons/rowhouse",
+      "IntVal": 250,
+      "MinIntVal": 100,
+      "MaxIntVal": 500,
+      "Callback": "GrandKingdoms.GkConfig:OnSliderChanged"
+    },
+    {
+      "Id": "gk.build_pace",
+      "Type": "INT_SLIDER",
+      "IconPath": "GrandKingdoms/Icons/bell_tower",
+      "IntVal": 300,
+      "MinIntVal": 100,
+      "MaxIntVal": 500,
+      "Callback": "GrandKingdoms.GkConfig:OnSliderChanged"
+    },
+    {
+      "Id": "gk.construction_speed",
+      "Type": "INT_SLIDER",
+      "IconPath": "GrandKingdoms/Icons/noble_manor",
+      "IntVal": 300,
+      "MinIntVal": 100,
+      "MaxIntVal": 500,
+      "Callback": "GrandKingdoms.GkConfig:OnSliderChanged"
+    }
+  ],
+  "gk_fantasy": [
+    {
+      "Id": "gk.townhouses",
+      "Type": "SWITCH",
+      "IconPath": "GrandKingdoms/Icons/townhouse",
+      "BoolVal": true,
+      "Callback": "GrandKingdoms.GkConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "gk.landmarks",
+      "Type": "SWITCH",
+      "IconPath": "GrandKingdoms/Icons/grand_spire",
+      "BoolVal": true,
+      "Callback": "GrandKingdoms.GkConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "gk.decorations",
+      "Type": "INT_SLIDER",
+      "IconPath": "GrandKingdoms/Icons/decor_market_stall",
+      "IntVal": 100,
+      "MinIntVal": 0,
+      "MaxIntVal": 200,
+      "Callback": "GrandKingdoms.GkConfig:OnSliderChanged"
+    },
+    {
+      "Id": "gk.plazas",
+      "Type": "SWITCH",
+      "IconPath": "GrandKingdoms/Icons/decor_fountain",
+      "BoolVal": true,
+      "Callback": "GrandKingdoms.GkConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "gk.roads",
+      "Type": "SWITCH",
+      "IconPath": "GrandKingdoms/Icons/roads",
+      "BoolVal": true,
+      "Callback": "GrandKingdoms.GkConfig:OnSwitchChanged"
+    }
+  ],
+  "mfe_world": [
+    {
+      "Id": "mfe.siege_engines",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/castles",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.racial_crops",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/farming",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.fiction_dungeons",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/dungeons",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.cavalry",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/castles",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.tournaments",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/adventurers",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.royal_politics",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/castles",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.epic_quests",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/quests",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.heists",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/guilds",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.sea_threats",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/dungeons",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.mythic_creatures",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/magic",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    },
+    {
+      "Id": "mfe.caravans",
+      "Type": "SWITCH",
+      "IconPath": "ui/Icons/MedievalFantasy/Systems/trade",
+      "BoolVal": true,
+      "Callback": "MedievalFantasy.MfeConfig:OnSwitchChanged"
+    }
+  ]
+}

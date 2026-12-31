@@ -1,0 +1,60 @@
+# WORK LOG — MYTHOS REALMS
+
+## 2026-12-31 — Phase 0 audit
+
+### Completed
+
+- Created `MYTHOS_REALMS/` workspace with `originals/`, `working/`, `backups/`, `docs/`, `tests/`, `evidence/`, `release/`.
+- Copied `DivineGodMod-2.9.1.zip` and `FantasyRealms_source_only.zip` into `backups/`.
+- Extracted Divine God to `originals/DivineGod/DivineGodMod` (14 C# files).
+- Extracted Fantasy Realms to `originals/FantasyRealms/Fantasy Realms` (103 C# files, 229 source assets).
+- Recorded archive hashes in `evidence/archive_sha256.txt`.
+- Recorded Divine API usage and Fantasy Harmony targets in `evidence/`.
+- Audited entry points, load order, namespaces, IDs, locales, config, assets, reflection, and licensing.
+- Wrote audit documents 00–03 and project status documents.
+
+### Findings
+
+- Both mods are 0.51.x-era source; 0.21.0 is not a supported target.
+- Two `BasicMod<Main>` entry points must be reduced to one.
+- No exact ID or locale collisions found.
+- Conceptual duplicate god systems must be unified, not deleted.
+- Divine static state is not reset on world clear/load.
+- Fantasy has no license text; full asset parts are incomplete.
+- No runtime or game DLLs available, so compile/runtime/save/UI tests are BLOCKED.
+
+### Not done
+
+- No integration code.
+- No commit, push, release, or deployment.
+- No changes to either original mod or to a WorldBox installation.
+
+
+## 2026-12-31 — Integration implementation
+
+### Completed
+
+- Created `working/MythosRealms/` from Fantasy Realms 2.5.0, full readable assets, Divine God 2.9.1 code and assets.
+- Replaced the Fantasy manifest with `Mythos Realms — Divine Civilization` 3.0.0.
+- Kept one `BasicMod<Main>` entry point; converted Divine `Main` to a static module loader.
+- Added `MythosDivineBridge` and `MythosRuntime`.
+- Wired Divine load, world-ready rebuild, and world-reset cleanup into Fantasy core.
+- Added patron aspects, Divine Champion, domain-to-school, divine artifacts, and dungeon Chronicle hooks.
+- Added Divine kingdom persistence key and index rebuild.
+- Added duplicate guards to Divine traits/powers.
+- Merged locales without overwriting either set.
+- Added `THIRD_PARTY_NOTICES.md`, `CHANGELOG.md`, static check, release notes, and package.
+- Packaged `release/MythosRealms-3.0.0.zip` (4.9 MB).
+
+### Verification
+
+- 119 C# files parse without syntax errors.
+- 75 deity IDs, 75 icons, 532 locale keys.
+- One `BasicMod` entry point.
+- ZIP extracts with 119 C# files and 6,008 assets.
+
+### Still blocked
+
+- No real WorldBox/NML assemblies, so compile/runtime/save/UI tests cannot run.
+- Full Fantasy archive is incomplete in this workspace.
+- No commit, push, publication, or release upload.
