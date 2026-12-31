@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.0 — Drawn character forms
+
+- Added `Code/Divine/DivineForms.cs`: every deity (except Tiamat, who keeps her dragon body) is summoned as a generated 32x32 character with a distinct silhouette, palette, headgear, and weapon.
+- Dragonkin now use generated 32x32 bodies for all 6 ranks × 11 elements; rank controls body size, wings, horns, and tail, while element controls scale colour, glow, and breath.
+- Custom forms are exposed through `ActorAsset` sprite overrides, so normal WorldBox movement, combat, kingdom, and reproduction logic still runs.
+- Existing `UnitLooks` palettes remain as a fallback when a form asset cannot be created.
+- CoreBox is not merged: its entry point and UI would conflict. Its sprite-override technique was used instead, so CoreBox can stay installed as a separate mod.
+
 ## 3.5.1 — Individual divine and Dragonkin looks
 
 - Every deity receives a stable generated body palette and headgear based on its id, mythos, rank, and alignment.

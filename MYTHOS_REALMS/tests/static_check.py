@@ -28,8 +28,8 @@ def check_manifest():
     for key in ("name", "GUID", "author", "version", "description", "iconPath"):
         if not data.get(key):
             fail("mod.json missing " + key)
-    if data.get("version") != "3.5.1":
-        fail("mod.json version is not 3.5.1")
+    if data.get("version") != "3.6.0":
+        fail("mod.json version is not 3.6.0")
     if not (ROOT / data.get("iconPath", "")).is_file():
         fail("mod.json iconPath does not exist")
 

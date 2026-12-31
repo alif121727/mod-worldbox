@@ -58,7 +58,7 @@ namespace DivineGodMod
 
         public static void Apply(Actor actor, DeityDef deity)
         {
-            if (actor == null || actor.asset == null || deity == null)
+            if (actor == null || actor.asset == null || deity == null || actor.asset.has_override_sprite)
             {
                 return;
             }
@@ -74,7 +74,7 @@ namespace DivineGodMod
 
         public static void ApplyDragonkin(Actor actor, string rankId)
         {
-            if (actor == null || actor.asset == null || string.IsNullOrEmpty(rankId))
+            if (actor == null || actor.asset == null || string.IsNullOrEmpty(rankId) || actor.asset.has_override_sprite)
             {
                 return;
             }

@@ -34,20 +34,21 @@ namespace DivineGodMod
                 Main.LogWarning("Kingdom ensure skipped for " + deityId + ": " + e.Message);
             }
 
-            Actor actor = TrySpawn(deity.SpeciesId, spawnTile);
+            string spawnSpecies = DivineForms.SpeciesFor(deity);
+            Actor actor = TrySpawn(spawnSpecies, spawnTile);
             bool usedFallback = false;
             bool traitsOk = actor != null && AddTrait(actor, DivineData.CoreTraitId, deityId);
 
-            if (actor != null && !traitsOk && deity.SpeciesId != "human")
+            if (actor != null && !traitsOk && spawnSpecies != "human")
             {
-                Main.LogWarning("Species " + deity.SpeciesId + " did not accept divine traits, fallback to human with scale " + deity.Scale);
+                Main.LogWarning("Species " + spawnSpecies + " did not accept divine traits, fallback to human with scale " + deity.Scale);
                 try
                 {
                     actor.dieAndDestroy(AttackType.Other);
                 }
                 catch (Exception e)
                 {
-                    Main.LogWarning("Could not remove failed " + deity.SpeciesId + " spawn: " + e.Message);
+                    Main.LogWarning("Could not remove failed " + spawnSpecies + " spawn: " + e.Message);
                 }
 
                 actor = null;
@@ -56,9 +57,9 @@ namespace DivineGodMod
             if (actor == null || !traitsOk)
             {
                 string fallbackSpecies = deity.DeityId == DivineData.TiamatId ? "dragon" : "human";
-                if (actor == null || deity.SpeciesId != fallbackSpecies)
+                if (actor == null || spawnSpecies != fallbackSpecies)
                 {
-                    Main.LogWarning("Species " + deity.SpeciesId + " unsupported, fallback to " + fallbackSpecies + " with scale " + deity.Scale);
+                    Main.LogWarning("Species " + spawnSpecies + " unsupported, fallback to " + fallbackSpecies + " with scale " + deity.Scale);
                 }
 
                 actor = TrySpawn(fallbackSpecies, spawnTile);

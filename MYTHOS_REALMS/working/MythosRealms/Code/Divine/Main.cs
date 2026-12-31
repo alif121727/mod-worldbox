@@ -32,6 +32,15 @@ namespace DivineGodMod
 
             try
             {
+                DivineForms.RegisterDeities();
+            }
+            catch (Exception e)
+            {
+                LogWarning("Divine form registration skipped: " + e.Message);
+            }
+
+            try
+            {
                 DivineTraits.Register();
             }
             catch (Exception e)
@@ -44,6 +53,7 @@ namespace DivineGodMod
                 DragonkinManager.Initialize();
                 DragonkinManager.SetNeutralDiplomacy();
                 DragonkinTraits.Register();
+                DivineForms.RegisterDragonkin();
             }
             catch (Exception e)
             {

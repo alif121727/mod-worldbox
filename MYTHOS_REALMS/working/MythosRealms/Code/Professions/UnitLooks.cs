@@ -264,7 +264,7 @@ namespace MedievalFantasy
             foreach (string race in Races)
             {
                 ActorAsset asset = AssetManager.actor_library.get(race);
-                if (asset == null || asset.texture_asset == null || !asset.texture_asset.has_advanced_textures) continue;
+                if (asset == null || asset.has_override_sprite || asset.texture_asset == null || !asset.texture_asset.has_advanced_textures) continue;
                 ActorTextureSubAsset tex = asset.texture_asset;
                 try
                 {
@@ -936,6 +936,7 @@ namespace MedievalFantasy
         {
             pLook = null;
             if (!_ready || pActor == null || pActor.data == null || pActor.asset == null) return false;
+            if (pActor.asset.has_override_sprite) return false;
             if (!_actorLook.TryGetValue(pActor.data.id, out pLook)) return false;
             bool divine = pLook.StartsWith("divine_", StringComparison.Ordinal) || pLook.StartsWith("dragonkin_", StringComparison.Ordinal);
             if (pActor.isBaby() || (!divine && (pActor.isKing() || pActor.isCityLeader()))) return false;

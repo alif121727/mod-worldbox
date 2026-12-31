@@ -24,7 +24,12 @@ namespace DivineGodMod
             if (def == null || tile == null) return null;
             try
             {
-                Actor avatar = World.world.units.spawnNewUnit("human", tile, true, true, 6f, null, true, true);
+                string species = DivineForms.SpeciesFor(def);
+                Actor avatar = World.world.units.spawnNewUnit(species, tile, true, true, 6f, null, true, true);
+                if (avatar == null && species != "human")
+                {
+                    avatar = World.world.units.spawnNewUnit("human", tile, true, true, 6f, null, true, true);
+                }
                 if (avatar == null) return null;
                 avatar.addTrait("divine_core");
                 avatar.addTrait(def.TraitId);
