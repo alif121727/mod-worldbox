@@ -1,0 +1,155 @@
+Code/World/KingdomRepair.cs-        /// <summary>The vanilla "build a city here" step of a unit without a city.</summary>
+Code/World/KingdomRepair.cs:        [HarmonyPatch(typeof(BehCheckBuildCity), "execute")]
+Code/World/KingdomRepair.cs-        internal static class NoOrphanVillagePatch
+--
+Code/World/KnightOrderSystem.cs-
+Code/World/KnightOrderSystem.cs:        [HarmonyPatch(typeof(Kingdom), "getElementBackground")]
+Code/World/KnightOrderSystem.cs-        internal static class OrderBannerBackgroundPatch
+--
+Code/World/KnightOrderSystem.cs-
+Code/World/KnightOrderSystem.cs:        [HarmonyPatch(typeof(Kingdom), "getElementIcon")]
+Code/World/KnightOrderSystem.cs-        internal static class OrderBannerIconPatch
+--
+Code/World/KnightOrderSystem.cs-
+Code/World/KnightOrderSystem.cs:        [HarmonyPatch(typeof(Building), "initAnimationData")]
+Code/World/KnightOrderSystem.cs-        internal static class BannerPatch
+--
+Code/World/KnightOrderSystem.cs-
+Code/World/KnightOrderSystem.cs:        [HarmonyPatch(typeof(BuildOrder), "getBuildingAsset")]
+Code/World/KnightOrderSystem.cs-        internal static class OrderBuildingPatch
+--
+Code/World/KnightOrderSystem.cs-        /// <summary>Order nations found no new cities: the order is a base, not a realm.</summary>
+Code/World/KnightOrderSystem.cs:        [HarmonyPatch(typeof(Actor), "canBuildNewCity")]
+Code/World/KnightOrderSystem.cs-        internal static class BaseNoNewCityPatch
+--
+Code/World/KnightOrderSystem.cs-
+Code/World/KnightOrderSystem.cs:        [HarmonyPatch(typeof(BehKingCheckNewCityFoundation), "execute")]
+Code/World/KnightOrderSystem.cs-        internal static class BaseNoFoundationPatch
+--
+Code/World/KnightOrderSystem.cs-        /// <summary>Crusade kills pay the knight from the capital and add to the order's renown.</summary>
+Code/World/KnightOrderSystem.cs:        [HarmonyPatch(typeof(Actor), "newKillAction")]
+Code/World/KnightOrderSystem.cs-        internal static class CrusadeKillPatch
+--
+Code/Patches/MagicResistPatch.cs-    /// </summary>
+Code/Patches/MagicResistPatch.cs:    [HarmonyPatch(typeof(Actor), "getHit")]
+Code/Patches/MagicResistPatch.cs-    internal static class MagicResistPatch
+--
+Code/Patches/CompatibilityPatches.cs-        /// </summary>
+Code/Patches/CompatibilityPatches.cs:        [HarmonyPatch(typeof(Actor), "createNewWeapon")]
+Code/Patches/CompatibilityPatches.cs-        internal static class MissingWeaponIdPatch
+--
+Code/Crafting/EquipmentRegistry.cs-        /// <summary>Runs right after the game loads item sprites and before it packs them into the hand atlas.</summary>
+Code/Crafting/EquipmentRegistry.cs:        [HarmonyPatch(typeof(ItemLibrary), "loadSprites")]
+Code/Crafting/EquipmentRegistry.cs-        internal static class LoadSpritesPatch
+--
+Code/Crafting/EquipmentRegistry.cs-        /// </summary>
+Code/Crafting/EquipmentRegistry.cs:        [HarmonyPatch(typeof(ItemRendering), "getItemMainSpriteFrame")]
+Code/Crafting/EquipmentRegistry.cs-        internal static class RenderGuardPatch
+--
+Code/Crafting/Forge.cs-        /// </summary>
+Code/Crafting/Forge.cs:        [HarmonyPatch(typeof(Item), "calculateValues")]
+Code/Crafting/Forge.cs-        internal static class RarityPatch
+--
+Code/Adventurers/FerrySystem.cs-        /// every frame (heals units already stuck in a saved world too).</summary>
+Code/Adventurers/FerrySystem.cs:        [HarmonyPatch(typeof(Actor), "u1_checkInside")]
+Code/Adventurers/FerrySystem.cs-        internal static class StuckPassengerPatch
+--
+Code/Adventurers/FerrySystem.cs-        /// gold-sailed set. Any trouble switches the gold sails off for good rather than failing every frame.</summary>
+Code/Adventurers/FerrySystem.cs:        [HarmonyPatch(typeof(Boat), "getAnimationDataBoat")]
+Code/Adventurers/FerrySystem.cs-        internal static class GoldSailsPatch
+--
+Code/Adventurers/FerrySystem.cs-        /// <summary>Guild ships never take the game's own transport requests (armies boarding them).</summary>
+Code/Adventurers/FerrySystem.cs:        [HarmonyPatch(typeof(life.taxi.TaxiManager), "getNewRequestForBoat")]
+Code/Adventurers/FerrySystem.cs-        internal static class NoTaxiPatch
+--
+Code/Adventurers/HallOfHeroes.cs-
+Code/Adventurers/HallOfHeroes.cs:        [HarmonyPatch(typeof(Actor), "die")]
+Code/Adventurers/HallOfHeroes.cs-        internal static class DeathPatch
+--
+Code/Adventurers/AdventurerSystem.cs-
+Code/Adventurers/AdventurerSystem.cs:        [HarmonyPatch(typeof(Actor), "newKillAction")]
+Code/Adventurers/AdventurerSystem.cs-        internal static class KillPatch
+--
+Code/Races/RoadLibrary.cs-
+Code/Races/RoadLibrary.cs:        [HarmonyPatch(typeof(MapAction), "createRoadTile")]
+Code/Races/RoadLibrary.cs-        internal static class RoadPatch
+--
+Code/Core/Scheduler.cs-        /// <summary>Clearing the world invalidates every cached reference this mod holds.</summary>
+Code/Core/Scheduler.cs:        [HarmonyPatch(typeof(MapBox), "clearWorld")]
+Code/Core/Scheduler.cs-        internal static class ClearWorldPatch
+--
+Code/GrandKingdoms/Density/DensityPatches.cs-
+Code/GrandKingdoms/Density/DensityPatches.cs:    [HarmonyPatch(typeof(BuildingManager), "canBuildFrom")]
+Code/GrandKingdoms/Density/DensityPatches.cs-    internal static class CanBuildFromPatch
+--
+Code/GrandKingdoms/Density/DensityPatches.cs-    /// <summary>Vanilla's own spacing check (used at City Density 0) must not treat street decorations as neighbours.</summary>
+Code/GrandKingdoms/Density/DensityPatches.cs:    [HarmonyPatch(typeof(BuildingManager), "isBuildingNearby")]
+Code/GrandKingdoms/Density/DensityPatches.cs-    internal static class DecorIsNotANeighbourPatch
+--
+Code/GrandKingdoms/Density/DensityPatches.cs-
+Code/GrandKingdoms/Density/DensityPatches.cs:    [HarmonyPatch(typeof(City), "recalculateMaxHouses")]
+Code/GrandKingdoms/Density/DensityPatches.cs-    internal static class MaxHousesPatch
+--
+Code/GrandKingdoms/Density/DensityPatches.cs-
+Code/GrandKingdoms/Density/DensityPatches.cs:    [HarmonyPatch(typeof(CityBehBuild), "execute")]
+Code/GrandKingdoms/Density/DensityPatches.cs-    internal static class BuildTimerPatch
+--
+Code/GrandKingdoms/Density/DensityPatches.cs-
+Code/GrandKingdoms/Density/DensityPatches.cs:    [HarmonyPatch(typeof(Building), "updateBuild")]
+Code/GrandKingdoms/Density/DensityPatches.cs-    internal static class ConstructionSpeedPatch
+--
+Code/GrandKingdoms/Roads/RoadLibrary.cs-        /// <summary>Lay this mod's road instead of the vanilla (or Fantasy Realms) one.</summary>
+Code/GrandKingdoms/Roads/RoadLibrary.cs:        [HarmonyPatch(typeof(MapAction), "createRoadTile")]
+Code/GrandKingdoms/Roads/RoadLibrary.cs-        [HarmonyPriority(Priority.Low)]
+--
+Code/GrandKingdoms/Buildings/KingdomBuildings.cs-
+Code/GrandKingdoms/Buildings/KingdomBuildings.cs:        [HarmonyPatch(typeof(CityBehBuild), "canUseBuildAsset")]
+Code/GrandKingdoms/Buildings/KingdomBuildings.cs-        internal static class CanUseBuildAssetPatch
+--
+Code/Farming/FarmCrops.cs-        /// <summary>Farmsteads are farm centres like the windmill: their surroundings become the city's farmland.</summary>
+Code/Farming/FarmCrops.cs:        [HarmonyPatch(typeof(CityBehCheckFarms), "behFindTileForFarm")]
+Code/Farming/FarmCrops.cs-        internal static class FarmCentrePatch
+--
+Code/Farming/FarmCrops.cs-        /// <summary>Cities whose only farm centres are farmsteads still hire farmers (vanilla only does for windmills).</summary>
+Code/Farming/FarmCrops.cs:        [HarmonyPatch(typeof(CityBehCheckCitizenTasks), "execute")]
+Code/Farming/FarmCrops.cs-        internal static class FarmerJobsPatch
+--
+Code/Farming/FarmCrops.cs-        /// <summary>Farmers sow the crop of the farmstead whose fields they work.</summary>
+Code/Farming/FarmCrops.cs:        [HarmonyPatch(typeof(BehPlantCrops), "execute")]
+Code/Farming/FarmCrops.cs-        internal static class PlantPatch
+--
+Code/Farming/FarmCrops.cs-        /// <summary>Harvesting a ripe crop pays out the farm's good.</summary>
+Code/Farming/FarmCrops.cs:        [HarmonyPatch(typeof(Building), "extractResources")]
+Code/Farming/FarmCrops.cs-        internal static class HarvestPatch
+--
+Code/UI/SpawnTabs.cs-        /// <summary>Selected-power icon in the toolbar: our icons don't live under ui/Icons, so supply them directly.</summary>
+Code/UI/SpawnTabs.cs:        [HarmonyPatch(typeof(GodPower), "getIconSprite")]
+Code/UI/SpawnTabs.cs-        internal static class IconPatch
+--
+Code/Professions/UnitLooks.cs-
+Code/Professions/UnitLooks.cs:        [HarmonyPatch(typeof(ActorTextureSubAsset), "getUnitTexturePath")]
+Code/Professions/UnitLooks.cs-        internal static class BodyPatch
+--
+Code/Professions/UnitLooks.cs-
+Code/Professions/UnitLooks.cs:        [HarmonyPatch(typeof(Actor), "checkSpriteHead")]
+Code/Professions/UnitLooks.cs-        internal static class HeadPatch
+--
+Code/Professions/WorkSystem.cs-        // ---- the city offers the jobs it has workplaces for ------------------------------------------------------------
+Code/Professions/WorkSystem.cs:        [HarmonyPatch(typeof(CityBehCheckCitizenTasks), "execute")]
+Code/Professions/WorkSystem.cs-        internal static class OfferJobsPatch
+--
+Code/Castles/CastleSystem.cs-        /// <summary>Only this system upgrades castles.</summary>
+Code/Castles/CastleSystem.cs:        [HarmonyPatch(typeof(CityBehBuild), "upgradeBuilding")]
+Code/Castles/CastleSystem.cs-        internal static class CastleUpgradeGate
+--
+Code/Buildings/GuildHallSystem.cs-        /// <summary>Only this system upgrades guild halls.</summary>
+Code/Buildings/GuildHallSystem.cs:        [HarmonyPatch(typeof(CityBehBuild), "upgradeBuilding")]
+Code/Buildings/GuildHallSystem.cs-        internal static class HallUpgradeGate
+--
+Code/Buildings/TownLifeSystem.cs-        /// <summary>Duels are not to the death: a duellist's hit never takes the other below a fifth of their health.</summary>
+Code/Buildings/TownLifeSystem.cs:        [HarmonyPatch(typeof(Actor), "getHit")]
+Code/Buildings/TownLifeSystem.cs-        internal static class DuelNonLethal
+--
+Code/Buildings/FantasyBuildings.cs-        /// </summary>
+Code/Buildings/FantasyBuildings.cs:        [HarmonyPatch(typeof(CityBehBuild), "canUseBuildAsset")]
+Code/Buildings/FantasyBuildings.cs-        internal static class CanUseBuildAssetPatch

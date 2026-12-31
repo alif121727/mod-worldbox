@@ -1,0 +1,133 @@
+{
+ "Default": {
+  "PivotX": 0.5,
+  "PivotY": 0.0,
+  "PixelsPerUnit": 1.0,
+  "RectX": 0,
+  "RectY": 0,
+  "RectW": -1,
+  "RectH": -1
+ },
+ "Specific": [
+  {
+   "PivotX": 0.5,
+   "PivotY": 0.0,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "walk_0.png"
+  },
+  {
+   "PivotX": 0.4772727272727273,
+   "PivotY": 0.19230769230769232,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "walk_0_item.png"
+  },
+  {
+   "PivotX": 0.5,
+   "PivotY": 0.0,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "walk_1.png"
+  },
+  {
+   "PivotX": 0.38636363636363635,
+   "PivotY": 0.23076923076923078,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "walk_1_item.png"
+  },
+  {
+   "PivotX": 0.5,
+   "PivotY": 0.0,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "walk_2.png"
+  },
+  {
+   "PivotX": 0.29545454545454547,
+   "PivotY": 0.19230769230769232,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "walk_2_item.png"
+  },
+  {
+   "PivotX": 0.5,
+   "PivotY": 0.0,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "walk_3.png"
+  },
+  {
+   "PivotX": 0.38636363636363635,
+   "PivotY": 0.23076923076923078,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "walk_3_item.png"
+  },
+  {
+   "PivotX": 0.5,
+   "PivotY": 0.0,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "swim_0.png"
+  },
+  {
+   "PivotX": 0.5,
+   "PivotY": 0.0,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "swim_1.png"
+  },
+  {
+   "PivotX": 0.5,
+   "PivotY": 0.0,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "swim_2.png"
+  },
+  {
+   "PivotX": 0.5,
+   "PivotY": 0.0,
+   "PixelsPerUnit": 1.0,
+   "RectX": 0,
+   "RectY": 0,
+   "RectW": -1,
+   "RectH": -1,
+   "Path": "swim_3.png"
+  }
+ ]
+}
