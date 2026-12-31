@@ -19,7 +19,7 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
 
 ## Fitur
 
-- **75 dewa, 20 sistem mitologi**: Greek, Norse, Egyptian, Japanese, Chinese,
+- **75 dewa, 19 kelompok mitologi**: Greek, Norse, Egyptian, Japanese, Chinese,
   Hindu, Cthulhu/Lovecraft, Middle-earth, Warhammer Fantasy, Roman, Slavic,
   Aztec, Mesopotamian, Chinese Fiction, Vodou, Star Wars, Warhammer 40k,
   Celtic, Persian.
@@ -188,7 +188,7 @@ python3 tools/validate.py
 ```
 
 Hasil terakhir: **0 error** pada compile-check dan **OK** pada validasi data
-(75 dewa, 20 sistem, 41 good + 34 evil, 400 key locale, 75 ikon). Harness memakai stub API, jadi
+(75 dewa, 19 kelompok mitologi, 41 good + 34 evil, 398 key locale, 75 ikon). Harness memakai stub API, jadi
 ia memeriksa sintaks dan konsistensi tipe, bukan validitas akhir terhadap
 assembly game.
 

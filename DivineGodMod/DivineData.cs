@@ -218,13 +218,13 @@ namespace DivineGodMod
                 7000.0f, 95.0f, 2.6f, 25.0f, 4.0f, 7.0f,
                 "Pemeliharaan; cakra berputar dan aura pemulihan.", "immortal"),
             new DeityDef(
-                "azathoth_outer", "Azathoth", "Cthulhu", "human", 2.0f, "male", "evil", "azathoth_madness_pulse", "azathoth_outer_summon",
+                "azathoth_outer", "Azathoth", "Cthulhu/Lovecraft", "human", 2.0f, "male", "evil", "azathoth_madness_pulse", "azathoth_outer_summon",
                 DivineAttackEffect.Status, DivineSummonEffect.Explosion, "madness", "madness_ball",
                 "", "divine_azathoth_form", false,
                 14000.0f, 120.0f, 3.0f, 30.0f, 1.0f, 8.0f,
                 "Dewa buta dan bodoh; madness menyebar dari pusat kiamat.", "immortal"),
             new DeityDef(
-                "nyarlathotep_outer", "Nyarlathotep", "Cthulhu", "human", 1.0f, "male", "evil", "nyarlathotep_void_tendril", "nyarlathotep_outer_summon",
+                "nyarlathotep_outer", "Nyarlathotep", "Cthulhu/Lovecraft", "human", 1.0f, "male", "evil", "nyarlathotep_void_tendril", "nyarlathotep_outer_summon",
                 DivineAttackEffect.Status, DivineSummonEffect.None, "madness", "madness_ball",
                 "", "", false,
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
@@ -284,7 +284,7 @@ namespace DivineGodMod
                 13000.0f, 140.0f, 3.2f, 35.0f, 3.0f, 8.0f,
                 "Penguasa Kegelapan; fear dan ledakan korupsi.", "immortal"),
             new DeityDef(
-                "cthulhu_lovecraft", "Cthulhu", "Lovecraft", "human", 2.0f, "male", "evil", "cthulhu_tentacle_slam", "cthulhu_lovecraft_summon",
+                "cthulhu_lovecraft", "Cthulhu", "Cthulhu/Lovecraft", "human", 2.0f, "male", "evil", "cthulhu_tentacle_slam", "cthulhu_lovecraft_summon",
                 DivineAttackEffect.Status, DivineSummonEffect.Explosion, "madness", "madness_ball",
                 "", "divine_cthulhu_form", false,
                 14000.0f, 135.0f, 3.1f, 32.0f, 2.0f, 8.0f,

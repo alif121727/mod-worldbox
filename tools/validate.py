@@ -17,7 +17,7 @@ ICONS = ROOT / "DivineGodMod" / "GameResources" / "icons"
 TRAITS = ROOT / "DivineGodMod" / "DivineTraits.cs"
 
 EXPECTED_DEITIES = 75
-MIN_MYTHOS = 20
+MIN_MYTHOS = 19
 DEITY_RE = re.compile(
     r'"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*([0-9.]+)f\s*,\s*"([^"]+)"\s*,'
     r'\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*DivineAttackEffect\.(\w+)\s*,\s*DivineSummonEffect\.(\w+)',
