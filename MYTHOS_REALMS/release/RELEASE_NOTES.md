@@ -24,7 +24,7 @@ Delete `worldbox_Data/StreamingAssets/mods/NML/CompiledMods` after replacing the
 
 ## Verification
 
-- Static checks: 164 C# files, 85 deities, 6,018 assets, 0 errors, 0 warnings.
+- Static checks: 164 C# files, 85 deities, 6,018 assets, 0 errors, 1 tooling warning (tree-sitter not installed).
 - Real-assembly compilation: merged 164-file source tree and standalone mod, 0 errors (15 harmless warnings).
 - Runtime behavior still needs a live WorldBox launch; the compile step now uses the real publicized assembly and NML.
 - Generated forms depend on the game accepting `ActorAsset` sprite overrides for cloned species; if it does not, the original species and the 3.5.1 look remain.
