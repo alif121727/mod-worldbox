@@ -115,25 +115,14 @@ namespace DivineGodMod
                 return false;
             }
 
-            if (actor.asset != null && actor.asset.id == species && actor.hasTrait(formTrait))
+            if (actor.asset != null && actor.asset.id == DragonkinManager.FormId(species))
             {
                 return false;
             }
 
-            ActorAsset asset = AssetManager.actor_library.get(species);
-            if (asset == null)
+            if (!DragonkinManager.ShiftTo(actor, species))
             {
-                Main.LogWarning("Tiamat form species missing: " + species);
-                return false;
-            }
-
-            try
-            {
-                actor.setAsset(asset);
-            }
-            catch (Exception e)
-            {
-                Main.LogWarning("Tiamat setAsset failed for " + species + ": " + e.Message);
+                Main.LogWarning("Tiamat dragonkin shift failed for " + species);
                 return false;
             }
 
@@ -168,7 +157,7 @@ namespace DivineGodMod
 
         private static bool IsHumanForm(Actor actor)
         {
-            return actor.asset != null && actor.asset.id == "human";
+            return DragonkinManager.IsHumanForm(actor);
         }
 
         private static bool TryFoundKingdom(Actor actor, WorldTile tile, double now)
@@ -194,7 +183,7 @@ namespace DivineGodMod
             {
                 Kingdom kingdom = World.world.kingdoms.makeNewCivKingdom(actor);
                 int followers = 6;
-                DivineEffects.SpawnMinions(tile, "human", followers, true);
+                DivineEffects.SpawnMinions(tile, DragonkinManager.FormId("human"), followers, true);
 
                 string name = "Tiamat's Domain";
                 if (kingdom != null)
@@ -217,7 +206,7 @@ namespace DivineGodMod
                 Main.LogWarning("Tiamat kingdom creation failed: " + e.Message);
             }
 
-            DivineEffects.SpawnMinions(tile, "human", 6, true);
+            DivineEffects.SpawnMinions(tile, DragonkinManager.FormId("human"), 6, true);
             Main.LogWarning("Tiamat kingdom API unavailable; followers spawned for vanilla AI");
             return false;
         }

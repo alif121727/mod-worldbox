@@ -1,6 +1,6 @@
 # mod-worldbox — Divine God Mod
 
-**Download:** [DivineGodMod-2.8.2.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.8.2/DivineGodMod-2.8.2.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.8.2)
+**Download:** [DivineGodMod-2.9.0.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.9.0/DivineGodMod-2.9.0.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.9.0)
 
 Mod **NeoModLoader (NML)** untuk WorldBox yang menambahkan **75 dewa** dari
 mitologi dunia dan fiksi: **46 dewa baik** dan **29 dewa jahat** yang
@@ -14,8 +14,8 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
 - Bahasa: C#
 - Entry point: `NeoModLoader.api.BasicMod<Main>`
 - Nama folder mod: `DivineGodMod`
-- Versi: `2.8.2`
-- GUID: `divine_god_mod_v282_openhand_20261231`
+- Versi: `2.9.0`
+- GUID: `divine_god_mod_v29_openhand_20261231`
 
 ## Fitur
 
@@ -34,7 +34,7 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
   ikon prosedural dari hash nama dewa.
 - **Bentuk tubuh sesuai mythos**: Thor = `dwarf`, Loki/Freya/Artemis/Eris =
   `elf`, Sun Wukong = `monkey`, Khorne/Angra Mainyu/Surtr/Ravana/Demon Bull
-  King/Chernobog/Shuten-douji = `demon`, Tiamat = `dragon` skala 2.5, dan
+  King/Chernobog/Shuten-douji = `demon`, Tiamat = `dragonkin` skala 2.5, dan
   dewa raksasa memakai `human` dengan `Scale` 1.2–3.0. Fallback ke `human`
   dengan skala yang sama bila spesies tidak tersedia.
 - **Gender sesuai mythos**: 14 dewi perempuan muncul sebagai `female` melalui
@@ -65,7 +65,7 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
   ilahi. Keduanya mendapat trait sementara `divine_duelist`; pemenang
   mendapat `divine_champion`. Efek visual dan pulse duel ditangani sendiri.
 - **Combat Gods 1.0.7 opsional**: folder `CombatGods/` tetap ada di repo
-  sebagai bonus, tetapi tidak disertakan di ZIP utama v2.8.2. Jika dipasang,
+  sebagai bonus, tetapi tidak disertakan di ZIP utama v2.9.0. Jika dipasang,
   `CombatGodsBridge` menambahkan tier dan school Combat Gods di atas sistem
   Divine God. Jika tidak dipasang, seluruh fitur Divine God tetap berjalan.
 - **32 kerajaan mitologis**: setiap dewa otomatis bergabung dengan kerajaan
@@ -73,9 +73,18 @@ stat yang jauh di atas unit normal, efek serangan visual, dan efek summon.
   Thor, Freya, Tyr, dan Hel ke **Asgard**; Typhon, Kronos, dan Eris ke
   **Tartarus**; Surtr, Jörmungandr, dan Loki ke **Jotunheim**. Kerajaan good
   dan evil otomatis dinyatakan berperang.
-- **Tiamat khusus**: berubah bentuk otomatis antara dragon, human, elf, orc,
-  dan snake berdasarkan terrain; dapat mendirikan kingdom **Tiamat's Domain**
-  dan memanggil pengikut.
+- **Ras Dragonkin**: semua unit ber-race Dragon otomatis menjadi Dragonkin.
+  Dragonkin hidup sangat panjang, sangat cerdas (`warfare`, `diplomacy`,
+  `stewardship`, `intelligence` tinggi), sangat kuat, dan dapat berubah
+  bentuk menjadi spesies WorldBox lain sesuai terrain dan kebutuhan.
+  Perubahan bentuk tetap mempertahankan `race = dragon` dan trait
+  `dragonkin_core`, jadi mereka tidak berhenti menjadi Dragonkin.
+- **Bentuk hybrid manusia-naga**: Dragonkin dapat mengambil bentuk
+  `dragonkin_hybrid`, tubuh humanoid dengan kekuatan, armor, dan umur naga.
+- **Tiamat sebagai Dragonkin**: Tiamat sekarang spawn sebagai ras Dragonkin.
+  Ia tetap berubah otomatis antara dragon, human, elf, orc, dan snake
+  berdasarkan terrain, tetapi semua bentuknya adalah bentuk Dragonkin.
+  Ia juga dapat mendirikan kingdom **Tiamat's Domain** dan memanggil pengikut.
 - Semua subsistem dibungkus `try/catch`; kegagalan satu dewa tidak
   menghentikan registrasi dewa lain.
 
@@ -138,6 +147,7 @@ pasangan baiknya.
    ├── DivineAnimations.cs
    ├── DivineTabs.cs
    ├── TiamatManager.cs
+   ├── DragonkinManager.cs
    ├── Locales/en.json
    ├── icon.png
    └── GameResources/
@@ -205,6 +215,7 @@ dari hash nama animasi (kilat, api, slash, spark, atau explosion wave).
 │   ├── DivineKingdomData.cs      # 32 kerajaan mitologis
 │   ├── DivineKingdomManager.cs   # pendirian, keanggotaan, perang
 │   ├── TiamatManager.cs          # transformasi + kingdom Tiamat
+│   ├── DragonkinManager.cs       # ras Dragonkin + shapeshift + hybrid
 │   ├── DivineCombat.cs           # rank, authority, aura, favor, wrath, duel
 │   ├── CombatGodsBridge.cs       # integrasi opsional Combat Gods
 │   ├── Locales/en.json           # nama tombol, tooltip, trait
@@ -232,8 +243,8 @@ python3 tools/validate.py
 ```
 
 Hasil validasi data terakhir: **OK** (75 dewa: 46 good + 29 evil; 19
-kelompok mitologi; 32 kerajaan; 409 key locale; 75 ikon). Compile-check
-DivineGodMod v2.8.2, termasuk `DivineCombat.cs`, lulus **0 error**.
+kelompok mitologi; 32 kerajaan; 415 key locale; 75 ikon). Compile-check
+DivineGodMod v2.9.0, termasuk `DivineCombat.cs`, lulus **0 error**.
 Companion Combat Gods tidak dikompilasi oleh harness ini. Harness memakai
 stub API, jadi hasil compile-check bukan validasi akhir terhadap assembly
 game.
@@ -244,7 +255,7 @@ Yang belum diuji:
 - Pemunculan tab dan tombol di UI game.
 - Efek visual/audio summon dan animasi di runtime.
 - Keseimbangan stat terhadap unit vanilla pada save yang sudah lama.
-- Perubahan bentuk Tiamat dan pendirian kingdom di runtime.
+- Perubahan bentuk Dragonkin/Tiamat dan pendirian kingdom di runtime.
 - Kompilasi dan pemuatan `CombatGods` serta bridge tier/school di runtime.
 - Aura, Divine Wrath, dan Divine Duel di dalam game; keseimbangannya perlu
   diuji pada save baru dan save lama.
@@ -298,9 +309,14 @@ Yang belum diuji:
    terjadi bila pembuatan/join kerajaan gagal.
 12. **Trait `immortal`.** Sebagian dewa mendapat trait vanilla `immortal`.
     Trait ini mencegah kematian karena usia, bukan kebal dari damage.
-13. **Tiamat.** Transformasi memakai `Actor.setAsset` dan membutuhkan aset
-    spesies vanilla. `makeNewCivKingdom` dan akses `Kingdom.data.name` sudah
-    dicocokkan dengan source decompile, tetapi belum diuji runtime.
+13. **Dragonkin dan Tiamat.** Ras Dragonkin dibuat dengan
+    `AssetManager.actor_library.clone` dari `dragon`/`human` dan memakai
+    `Actor.setAsset` untuk berpindah bentuk. Clone tetap diberi
+    `race = "dragon"` dan trait `dragonkin_core`. API clone, `race`,
+    `name_locale`, `traits`, dan `setAsset` sudah dicocokkan dengan source
+    decompile 0.51.x, tetapi belum diuji runtime. Jika clone gagal, dragon
+    vanilla tetap mendapat trait Dragonkin dan Tiamat jatuh ke fallback spawn
+    biasa.
 14. **Ikon.** Ikon PNG disediakan per dewa; jika NML tidak memuatnya, ikon
     prosedural dibuat saat runtime.
 15. **Lokalisasi.** Hanya `Locales/en.json` yang disediakan. Nama dewa dan

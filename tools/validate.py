@@ -173,6 +173,12 @@ def main():
         "divine_evil_tab_desc",
         "divine_holy_war",
         "divine_holy_war_description",
+        "dragonkin",
+        "dragonkin_hybrid",
+        "trait_dragonkin_core",
+        "trait_dragonkin_core_info",
+        "trait_dragonkin_hybrid",
+        "trait_dragonkin_hybrid_info",
     ):
         if key not in locale:
             return fail("missing core locale key: " + key)
@@ -199,6 +205,22 @@ def main():
         return fail("divine_core does not run DivineCombat.Tick")
     if "DivineCombat.OnSummon" not in (ROOT / "DivineGodMod" / "DivineSummoner.cs").read_text(encoding="utf-8"):
         return fail("DivineSummoner does not call DivineCombat.OnSummon")
+
+    dragonkin = ROOT / "DivineGodMod" / "DragonkinManager.cs"
+    if not dragonkin.exists():
+        return fail("missing DragonkinManager.cs")
+    dragonkin_source = dragonkin.read_text(encoding="utf-8")
+    for marker in ("TraitId = \"dragonkin_core\"", "race = \"dragon\"", "ShiftTo", "FormId"):
+        if marker not in dragonkin_source:
+            return fail("Dragonkin manager missing marker: " + marker)
+    tiamat_source = (ROOT / "DivineGodMod" / "TiamatManager.cs").read_text(encoding="utf-8")
+    if "DragonkinManager.ShiftTo" not in tiamat_source:
+        return fail("TiamatManager does not use DragonkinManager.ShiftTo")
+    main_source = (ROOT / "DivineGodMod" / "Main.cs").read_text(encoding="utf-8")
+    if "DragonkinManager.Initialize" not in main_source:
+        return fail("Main does not initialize DragonkinManager")
+    if "DragonkinManager.Tick" not in core_source:
+        return fail("dragonkin_core does not run DragonkinManager.Tick")
 
     bridge = ROOT / "DivineGodMod" / "CombatGodsBridge.cs"
     if not bridge.exists():

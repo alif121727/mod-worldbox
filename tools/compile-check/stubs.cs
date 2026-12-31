@@ -376,6 +376,8 @@ public class GodPower : Asset
 
 public class AssetLibrary<T>
 {
+    public List<T> list = new List<T>();
+
     public T add(T pAsset)
     {
         return pAsset;
@@ -397,10 +399,17 @@ public class PowerLibrary : AssetLibrary<GodPower>
 
 public class ActorAsset : Asset
 {
+    public string race;
+    public string name_locale;
+    public List<string> traits = new List<string>();
 }
 
 public class ActorAssetLibrary : AssetLibrary<ActorAsset>
 {
+    public ActorAsset clone(string pNew, string pFrom)
+    {
+        return new ActorAsset { id = pNew };
+    }
 }
 
 public static class AssetManager
@@ -548,8 +557,13 @@ public class MapBox
     }
 }
 
-public class ActorManager
+public class ActorManager : System.Collections.IEnumerable
 {
+    public System.Collections.IEnumerator GetEnumerator()
+    {
+        yield break;
+    }
+
     public Actor spawnNewUnit(string pSpeciesId, WorldTile pTile, bool pSpawnSound = false,
         bool pMiracleSpawn = false, float pSpawnHeight = 6f, object pSubspecies = null,
         bool pGiveOwnerlessItems = false, bool pAdultAge = false)

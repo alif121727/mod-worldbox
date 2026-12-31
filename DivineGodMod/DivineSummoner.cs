@@ -55,12 +55,13 @@ namespace DivineGodMod
 
             if (actor == null || !traitsOk)
             {
-                if (actor == null || deity.SpeciesId != "human")
+                string fallbackSpecies = deity.DeityId == DivineData.TiamatId ? "dragon" : "human";
+                if (actor == null || deity.SpeciesId != fallbackSpecies)
                 {
-                    Main.LogWarning("Species " + deity.SpeciesId + " unsupported, fallback to human with scale " + deity.Scale);
+                    Main.LogWarning("Species " + deity.SpeciesId + " unsupported, fallback to " + fallbackSpecies + " with scale " + deity.Scale);
                 }
 
-                actor = TrySpawn("human", spawnTile);
+                actor = TrySpawn(fallbackSpecies, spawnTile);
                 usedFallback = true;
                 traitsOk = actor != null && AddTrait(actor, DivineData.CoreTraitId, deityId);
             }

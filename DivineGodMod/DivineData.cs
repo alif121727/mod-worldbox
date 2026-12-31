@@ -267,7 +267,7 @@ namespace DivineGodMod
                 4800.0f, 60.0f, 2.0f, 18.0f, 4.0f, 6.0f,
                 "Ular berbulu; angin, proyektil, dan vegetasi."),
             new DeityDef(
-                "tiamat_mesopotamian", "Tiamat", "Mesopotamian", "dragon", 2.5f, "female", "evil", "tiamat_dragon_breath", "tiamat_mesopotamian_summon",
+                "tiamat_mesopotamian", "Tiamat", "Mesopotamian", "dragonkin", 2.5f, "female", "evil", "tiamat_dragon_breath", "tiamat_mesopotamian_summon",
                 DivineAttackEffect.DragonBreath, DivineSummonEffect.DragonRoar, "", "fireball",
                 "human", "divine_tiamat_dragon_form", true,
                 10000.0f, 120.0f, 3.0f, 35.0f, 2.0f, 8.0f,

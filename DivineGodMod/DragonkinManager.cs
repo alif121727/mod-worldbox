@@ -1,0 +1,363 @@
+using System;
+using System.Collections.Generic;
+
+namespace DivineGodMod
+{
+    /// <summary>
+    /// Dragonkin are the dragon race's own people. Every dragon-race unit gets
+    /// the Dragonkin core trait, and the trait lets the unit change its body
+    /// into another WorldBox species while its logical race stays dragon.
+    /// </summary>
+    public static class DragonkinManager
+    {
+        public const string TraitId = "dragonkin_core";
+        public const string HybridTraitId = "dragonkin_hybrid";
+        public const string BaseSpeciesId = "dragonkin";
+        public const string HybridSpeciesId = "dragonkin_hybrid";
+
+        private const double ShiftCooldown = 45.0;
+        private static readonly Dictionary<long, double> LastShift = new Dictionary<long, double>();
+
+        public static void Initialize()
+        {
+            try
+            {
+                if (AssetManager.actor_library == null)
+                {
+                    Main.LogWarning("Dragonkin initialization skipped: actor library unavailable");
+                    return;
+                }
+
+                ActorAsset dragon = AssetManager.actor_library.get("dragon");
+                if (dragon != null)
+                {
+                    AddTrait(dragon, TraitId);
+                }
+                AdoptDragonAssets();
+
+                EnsureSpecies(BaseSpeciesId, "dragon");
+                EnsureSpecies(HybridSpeciesId, "human");
+                EnsureSpecies(FormId("human"), "human");
+                EnsureSpecies(FormId("elf"), "elf");
+                EnsureSpecies(FormId("orc"), "orc");
+                EnsureSpecies(FormId("dwarf"), "dwarf");
+                EnsureSpecies(FormId("snake"), "snake");
+                AdoptExistingDragons();
+
+                Main.LogInfo("Dragonkin race ready: dragons are immortal, highly intelligent shapeshifters");
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Dragonkin initialization skipped: " + e.Message);
+            }
+        }
+
+        public static bool Tick(BaseSimObject target, WorldTile tile)
+        {
+            try
+            {
+                Actor actor = target as Actor;
+                if (actor == null || !actor.isAlive() || !actor.hasTrait(TraitId))
+                {
+                    return false;
+                }
+
+                // Tiamat has her own terrain-driven transformation cycle.
+                if (actor.hasTrait(DivineData.TiamatId))
+                {
+                    return false;
+                }
+
+                WorldTile current = actor.current_tile != null ? actor.current_tile : tile;
+                if (current == null || World.world == null)
+                {
+                    return false;
+                }
+
+                double now = World.world.getCurWorldTime();
+                double last;
+                if (LastShift.TryGetValue(actor.id, out last) && now - last < ShiftCooldown)
+                {
+                    return false;
+                }
+                LastShift[actor.id] = now;
+
+                string source = ChooseForm(actor, current);
+                if (string.IsNullOrEmpty(source))
+                {
+                    return false;
+                }
+
+                string formId = FormId(source);
+                if (actor.asset != null && actor.asset.id == formId)
+                {
+                    return false;
+                }
+
+                return ShiftTo(actor, source);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Dragonkin shift skipped: " + e.Message);
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Changes the actor's body to a Dragonkin form cloned from sourceId.
+        /// The clone always keeps race = dragon, so the unit remains Dragonkin.
+        /// </summary>
+        public static bool ShiftTo(Actor actor, string sourceId)
+        {
+            if (actor == null || string.IsNullOrEmpty(sourceId))
+            {
+                return false;
+            }
+
+            try
+            {
+                string formId = FormId(sourceId);
+                ActorAsset form = EnsureSpecies(formId, sourceId);
+                if (form == null)
+                {
+                    return false;
+                }
+
+                actor.setAsset(form);
+                actor.addTrait(TraitId);
+                Main.LogInfo("Dragonkin shifted: " + actor.getName() + " -> " + formId
+                    + " (source=" + sourceId + ", race=dragon)");
+                return true;
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Dragonkin shift to " + sourceId + " failed: " + e.Message);
+                return false;
+            }
+        }
+
+        public static string FormId(string sourceId)
+        {
+            if (string.IsNullOrEmpty(sourceId) || sourceId == "dragon")
+            {
+                return BaseSpeciesId;
+            }
+            if (sourceId == BaseSpeciesId || sourceId == HybridSpeciesId)
+            {
+                return sourceId;
+            }
+
+            if (sourceId.StartsWith("unit_", StringComparison.Ordinal))
+            {
+                sourceId = sourceId.Substring(5);
+            }
+            if (sourceId == "human")
+            {
+                return "dragonkin_human";
+            }
+
+            string clean = sourceId.Replace(".", "_").Replace("/", "_").Replace(" ", "_");
+            return "dragonkin_" + clean;
+        }
+
+        public static bool IsHumanForm(Actor actor)
+        {
+            if (actor == null || actor.asset == null)
+            {
+                return false;
+            }
+            return actor.asset.id == FormId("human")
+                || actor.asset.id == HybridSpeciesId;
+        }
+
+        private static void AdoptDragonAssets()
+        {
+            if (AssetManager.actor_library == null || AssetManager.actor_library.list == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < AssetManager.actor_library.list.Count; i++)
+            {
+                ActorAsset asset = AssetManager.actor_library.list[i];
+                if (asset == null)
+                {
+                    continue;
+                }
+                if (asset.id == "dragon" || asset.race == "dragon")
+                {
+                    AddTrait(asset, TraitId);
+                }
+            }
+        }
+
+        private static void AdoptExistingDragons()
+        {
+            if (World.world == null || World.world.units == null)
+            {
+                return;
+            }
+
+            foreach (Actor actor in World.world.units)
+            {
+                if (actor == null || !actor.isAlive() || actor.asset == null)
+                {
+                    continue;
+                }
+                if (actor.asset.id == "dragon" || actor.asset.race == "dragon")
+                {
+                    actor.addTrait(TraitId);
+                }
+            }
+        }
+
+        private static string ChooseForm(Actor actor, WorldTile tile)
+        {
+            float max = actor.getMaxHealth();
+            if (max > 0f && actor.getHealth() / max <= 0.35f)
+            {
+                return "dragon";
+            }
+            if (max > 0f && actor.getHealth() / max <= 0.70f)
+            {
+                return HybridSpeciesId;
+            }
+
+            if (tile.Type == null)
+            {
+                return "dragon";
+            }
+
+            if (tile.Type.liquid)
+            {
+                return "snake";
+            }
+
+            if (tile.Type.mountains || tile.Type.rocks)
+            {
+                return "dwarf";
+            }
+
+            if (tile.zone != null && tile.zone.city != null)
+            {
+                if (Randy.randomChance(0.35f))
+                {
+                    return HybridSpeciesId;
+                }
+                return Pick("human", "elf", "orc", "dwarf");
+            }
+
+            if (tile.Type.grass)
+            {
+                return Randy.randomChance(0.25f) ? HybridSpeciesId : Pick("human", "elf");
+            }
+
+            return "dragon";
+        }
+
+        private static string Pick(params string[] ids)
+        {
+            if (ids == null || ids.Length == 0)
+            {
+                return "human";
+            }
+            int index = Randy.randomInt(0, ids.Length);
+            if (index < 0 || index >= ids.Length)
+            {
+                index = 0;
+            }
+            return ids[index];
+        }
+
+        private static ActorAsset EnsureSpecies(string formId, string sourceId)
+        {
+            if (string.IsNullOrEmpty(formId) || string.IsNullOrEmpty(sourceId))
+            {
+                return null;
+            }
+
+            ActorAsset existing = AssetManager.actor_library.get(formId);
+            if (existing != null)
+            {
+                Configure(existing, formId);
+                return existing;
+            }
+
+            string resolvedSource = ResolveSpeciesId(sourceId);
+            ActorAsset source = AssetManager.actor_library.get(resolvedSource);
+            if (source == null)
+            {
+                Main.LogWarning("Dragonkin source species missing: " + sourceId);
+                return null;
+            }
+
+            ActorAsset form;
+            try
+            {
+                form = AssetManager.actor_library.clone(formId, resolvedSource);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Dragonkin clone failed for " + sourceId + ": " + e.Message);
+                return null;
+            }
+            if (form == null)
+            {
+                Main.LogWarning("Dragonkin clone returned null: " + sourceId + " -> " + formId);
+                return null;
+            }
+
+            form.id = formId;
+            Configure(form, formId);
+            if (AssetManager.actor_library.get(formId) == null)
+            {
+                AssetManager.actor_library.add(form);
+            }
+            return form;
+        }
+
+        private static string ResolveSpeciesId(string speciesId)
+        {
+            if (string.IsNullOrEmpty(speciesId))
+            {
+                return speciesId;
+            }
+            if (AssetManager.actor_library.get(speciesId) != null)
+            {
+                return speciesId;
+            }
+
+            string prefixed = speciesId.StartsWith("unit_", StringComparison.Ordinal)
+                ? speciesId.Substring(5)
+                : "unit_" + speciesId;
+            if (AssetManager.actor_library.get(prefixed) != null)
+            {
+                return prefixed;
+            }
+            return speciesId;
+        }
+
+        private static void Configure(ActorAsset form, string formId)
+        {
+            form.race = "dragon";
+            form.name_locale = formId == HybridSpeciesId ? HybridSpeciesId : BaseSpeciesId;
+            AddTrait(form, TraitId);
+            if (formId == HybridSpeciesId)
+            {
+                AddTrait(form, HybridTraitId);
+            }
+        }
+
+        private static void AddTrait(ActorAsset asset, string traitId)
+        {
+            if (asset.traits == null)
+            {
+                asset.traits = new List<string>();
+            }
+            if (!asset.traits.Contains(traitId))
+            {
+                asset.traits.Add(traitId);
+            }
+        }
+    }
+}

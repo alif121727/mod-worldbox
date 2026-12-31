@@ -28,6 +28,7 @@ namespace DivineGodMod
                 }
             }
 
+            RegisterDragonkinTraits();
             RegisterTiamatForms();
             RegisterVisualForms();
             RegisterCombatTraits();
@@ -83,6 +84,51 @@ namespace DivineGodMod
             }
 
             return trait;
+        }
+
+        private static void RegisterDragonkinTraits()
+        {
+            try
+            {
+                ActorTrait core = NewTrait(DragonkinManager.TraitId);
+                core.base_stats["health"] = 6000f;
+                core.base_stats["damage"] = 120f;
+                core.base_stats["multiplier_damage"] = 3f;
+                core.base_stats["armor"] = 30f;
+                core.base_stats["speed"] = 4f;
+                core.base_stats["lifespan"] = 100000f;
+                core.base_stats["multiplier_lifespan"] = 1000f;
+                core.base_stats["warfare"] = 40f;
+                core.base_stats["diplomacy"] = 40f;
+                core.base_stats["stewardship"] = 40f;
+                core.base_stats["intelligence"] = 60f;
+                core.action_special_effect = DragonkinManager.Tick;
+                core.special_effect_interval = 20f;
+                AssetManager.traits.add(core);
+                Main.LogInfo("Registered trait: " + DragonkinManager.TraitId);
+            }
+            catch (Exception e)
+            {
+                Main.LogError("Failed to register trait " + DragonkinManager.TraitId + ": " + e.Message);
+            }
+
+            try
+            {
+                ActorTrait hybrid = NewTrait(DragonkinManager.HybridTraitId);
+                hybrid.base_stats["health"] = 3000f;
+                hybrid.base_stats["damage"] = 70f;
+                hybrid.base_stats["multiplier_damage"] = 1.5f;
+                hybrid.base_stats["armor"] = 20f;
+                hybrid.base_stats["speed"] = 2f;
+                hybrid.base_stats["scale"] = 0.2f;
+                hybrid.base_stats["intelligence"] = 25f;
+                AssetManager.traits.add(hybrid);
+                Main.LogInfo("Registered trait: " + DragonkinManager.HybridTraitId);
+            }
+            catch (Exception e)
+            {
+                Main.LogError("Failed to register trait " + DragonkinManager.HybridTraitId + ": " + e.Message);
+            }
         }
 
         private static void RegisterTiamatForms()

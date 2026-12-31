@@ -1,8 +1,8 @@
 {
   "name": "Divine God Mod",
   "author": "OpenHand",
-  "version": "2.8.2",
-  "description": "Summon 75 deities from world mythologies and fiction. Good gods protect the world; evil gods threaten it. Each deity has divine traits, unique icons, god-level stats, visual combat effects, mythos-matched species and gender, and joins a mythos kingdom. Good and evil kingdoms are hostile. Now includes its own divine combat layer: ranks, authorities, favor, wrath, and divine duels. Combat Gods remains optional.",
-  "GUID": "divine_god_mod_v282_openhand_20261231",
+  "version": "2.9.0",
+  "description": "Summon 75 deities from world mythologies and fiction. Good gods protect the world; evil gods threaten it. Each deity has divine traits, unique icons, god-level stats, visual combat effects, mythos-matched species and gender, and joins a mythos kingdom. Good and evil kingdoms are hostile. Divine God has its own divine combat layer: ranks, authorities, favor, wrath, and divine duels. All dragon-race units become Dragonkin: immortal, super-intelligent shapeshifters with a human-dragon hybrid form. Combat Gods remains optional.",
+  "GUID": "divine_god_mod_v29_openhand_20261231",
   "RepoUrl": ""
 }
