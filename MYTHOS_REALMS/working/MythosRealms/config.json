@@ -3,6 +3,7 @@
   "enable_dragonkin_names": true,
   "enable_visuals": true,
   "enable_persistence": true,
+  "debug_mode": true,
   "performance_budget_ms": 50,
   "visual_lod_distance": 30,
   "visual_level": "medium"

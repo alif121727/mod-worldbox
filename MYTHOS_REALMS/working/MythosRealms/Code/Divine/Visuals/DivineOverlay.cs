@@ -58,6 +58,9 @@ namespace DivineGodMod
                 }
                 Update(actor, set);
                 Main.LogInfo("Divine overlay attached: " + deity.DisplayName + " id=" + actor.id);
+                Main.LogDebug("Overlay detail: rank=" + deity.GodRank + " crown=" + (set.Crown != null)
+                    + " halo=" + (set.Halo != null) + " robe=" + (set.Robe != null)
+                    + " weapon=" + (set.Weapon != null));
             }
             catch (Exception e)
             {

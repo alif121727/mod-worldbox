@@ -44,6 +44,8 @@ namespace DivineGodMod
             if (self == null || target == null || target.current_tile == null) return;
             try
             {
+                Main.LogDebug("Dragon God attack: self=" + self.id + " target=" + target.id
+                    + " element=" + elementId);
                 // Skill 1 always replaces the ordinary breath.
                 CataclysmBreath(self, target, elementId);
                 if (Randy.randomChance(0.35f))

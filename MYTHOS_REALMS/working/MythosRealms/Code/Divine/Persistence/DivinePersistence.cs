@@ -82,6 +82,7 @@ namespace DivineGodMod
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 File.WriteAllText(path, JsonUtility.ToJson(data, true));
                 LastPath = path;
+                Main.LogDebug("Persistence saved: " + path);
             }
             catch (Exception e)
             {
@@ -105,6 +106,7 @@ namespace DivineGodMod
                 }
                 Apply(data);
                 LastPath = path;
+                Main.LogDebug("Persistence loaded from: " + path);
                 Main.LogInfo("Persistence loaded: worship=" + data.worship.Count
                     + ", events=" + data.events.Count
                     + ", evolution=" + data.evolution_kills.Count

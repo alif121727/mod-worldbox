@@ -12,7 +12,9 @@ royal citadels as they grow.
 - Six unlimited Dragon God skills with dedicated power buttons: Cataclysm Breath, Divine Roar, Dragon God Wrath,
   Creation Roar, Oblivion Domain, and Dragon God Judgment.
 - Persistent brood manager, Tiamat dragon-form manager, and matriarch succession.
-- `config.json` toggles evolution, Dragonkin names, visuals, persistence, performance budget, and visual LOD.
+- `config.json` toggles evolution, Dragonkin names, visuals, persistence, performance budget, visual LOD, and
+  verbose `debug_mode` logging.
+- `show_mod_guide` opens a compact in-game summary and writes `[DivineGodMod] Guide displayed: ...` to `Player.log`.
 - Worship points, triggered events, active prophecies, and dropped artifacts can be captured and restored.
 - Artifact drops are looted by the nearest living unit.
 - Procedural crowns, halos, robes, and weapons mark deities; no 3D geometry or new ActorAsset race is created.

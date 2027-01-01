@@ -4,7 +4,8 @@
 > The top-level `DivineGodMod/` folder is the legacy 2.9.1 standalone build and is kept for reference.
 > Version 3.7.2 adds Dragon God stats and six unlimited skills, persistent brood and Tiamat dragon form,
 > config.json, worship/event state APIs, artifact loot, procedural divine overlays, performance budgets,
-> and save/load persistence on top of the 119-deity 3.7.1 roster.
+> save/load persistence, a `show_mod_guide` summary power, and verbose `debug_mode` logging on top of the
+> 119-deity 3.7.1 roster.
 
 **Legacy download:** [DivineGodMod-2.9.1.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.9.1/DivineGodMod-2.9.1.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.9.1)
 

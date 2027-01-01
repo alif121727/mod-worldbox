@@ -2,6 +2,9 @@
 
 ## 3.7.2 — Dragon God, persistence, config, and state APIs
 
+- Added `show_mod_guide` to Other Powers; it logs the roster summary and shows the same text through `WorldTip`.
+- Added `debug_mode` to `config.json`; when true, spawns, Dragon God attacks, overlay attachments, and save/load calls
+  write `[DivineGodMod][DEBUG]` lines to `Player.log`.
 - Dragon God target stats are now 38,000 health, 450 damage, and 16x damage multiplier, with a balance trait that offsets the shared core/race/wing traits.
 - Added six unlimited Dragon God skills with dedicated power buttons: Cataclysm Breath, Divine Roar, Dragon God Wrath, Creation Roar, Oblivion Domain, and Dragon God Judgment.
 - Added `BroodManager` for superior brood and matriarch spawning plus live matriarch checks.

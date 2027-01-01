@@ -11,6 +11,7 @@ namespace DivineGodMod
         public bool enable_dragonkin_names = true;
         public bool enable_visuals = true;
         public bool enable_persistence = true;
+        public bool debug_mode = false;
         public int performance_budget_ms = 50;
         public int visual_lod_distance = 30;
         public string visual_level = "medium";
@@ -66,6 +67,7 @@ namespace DivineGodMod
             DragonkinEvolution.Enabled = Data.enable_evolution;
             DragonkinNames.Enabled = Data.enable_dragonkin_names;
             DivinePersistence.Enabled = Data.enable_persistence;
+            Main.DebugMode = Data.debug_mode;
             DivinePerformance.BudgetMs = Math.Max(5, Data.performance_budget_ms);
             DivinePerformance.LodDistance = Math.Max(8, Data.visual_lod_distance);
             DivinePerformance.VisualLevel = string.IsNullOrEmpty(Data.visual_level)
@@ -82,6 +84,7 @@ namespace DivineGodMod
             to.enable_dragonkin_names = from.enable_dragonkin_names;
             to.enable_visuals = from.enable_visuals;
             to.enable_persistence = from.enable_persistence;
+            to.debug_mode = from.debug_mode;
             to.performance_budget_ms = from.performance_budget_ms;
             to.visual_lod_distance = from.visual_lod_distance;
             to.visual_level = from.visual_level;

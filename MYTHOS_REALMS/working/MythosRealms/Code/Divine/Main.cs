@@ -11,6 +11,8 @@ namespace DivineGodMod
         private static bool _buttonsRegistered;
         private static bool _loaded;
 
+        public static bool DebugMode { get; set; }
+
         public static void Load()
         {
             if (_loaded)
@@ -118,6 +120,11 @@ namespace DivineGodMod
         public static void LogWarning(string pMessage) { Debug.LogWarning("[DivineGodMod] " + pMessage); }
         public static void LogError(string pMessage) { Debug.LogError("[DivineGodMod] " + pMessage); }
 
+        public static void LogDebug(string pMessage)
+        {
+            if (DebugMode) Debug.Log("[DivineGodMod][DEBUG] " + pMessage);
+        }
+
         private static void RegisterButtons()
         {
             if (_buttonsRegistered)
@@ -216,9 +223,10 @@ namespace DivineGodMod
                 Main.LogWarning("Zeus judgment button failed: " + e.Message);
             }
 
+            PowersTab otherTab = null;
             try
             {
-                PowersTab otherTab = PowerButtonCreator.GetTab(PowerTabNames.Other);
+                otherTab = PowerButtonCreator.GetTab(PowerTabNames.Other);
                 if (otherTab != null)
                 {
                     PowerButton holyWarButton = PowerButtonCreator.CreateGodPowerButton(
@@ -233,6 +241,33 @@ namespace DivineGodMod
             catch (Exception e)
             {
                 Main.LogWarning("Failed to attach Holy War button: " + e.Message);
+            }
+
+            try
+            {
+                if (otherTab != null && AssetManager.powers.get("show_mod_guide") != null)
+                {
+                    Sprite guideIcon = SpriteTextureLoader.getSprite("ui/Icons/iconDivineLight");
+                    if (guideIcon == null) guideIcon = fallbackIcon;
+                    PowerButton button = PowerButtonCreator.CreateGodPowerButton(
+                        "show_mod_guide", guideIcon, otherTab.transform);
+                    if (button != null)
+                    {
+                        Main.LogInfo("Button attached: show_mod_guide");
+                    }
+                    else
+                    {
+                        Main.LogWarning("Button creation returned null for show_mod_guide");
+                    }
+                }
+                else
+                {
+                    Main.LogWarning("Guide button skipped: Other Powers tab or power unavailable");
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Failed to attach Guide button: " + e.Message);
             }
 
             try

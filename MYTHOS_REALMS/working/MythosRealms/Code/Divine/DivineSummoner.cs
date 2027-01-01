@@ -194,6 +194,9 @@ namespace DivineGodMod
             Main.LogInfo("Summoned " + deity.DeityId + " as species=" + actualSpecies
                 + ", scale=" + deity.Scale + ", gender=" + deity.Gender
                 + " at (" + spawnTile.pos.x + ", " + spawnTile.pos.y + ") actor id=" + actor.id);
+            Main.LogDebug("Spawn detail: deity=" + deity.DeityId + " traits=" + deity.TraitIds.Count
+                + " healthBonus=" + deity.HealthBonus + " damageBonus=" + deity.DamageBonus
+                + " fallback=" + usedFallback);
 
             return actor;
         }

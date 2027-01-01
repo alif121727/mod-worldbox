@@ -41,6 +41,9 @@ secara aman:
    tidak menempelkan sprite rider ke punggung.
 3. **Geometri 3D.** Game memakai sprite 2D. Overlay dan efek memakai
    `SpriteRenderer`, bukan mesh 3D.
+4. **True immunity Outer God.** Belum ada API revive yang stabil di semua build
+   0.51.x, jadi Outer God yang mati dijadwalkan kembali di tile yang sama setelah
+   60 detik. Ini adalah fallback respawn, bukan kebal kematian sejati.
 
 ## API yang belum diverifikasi di dalam game
 
@@ -59,6 +62,8 @@ tetapi belum diuji dengan WorldBox yang berjalan:
   `WorldTile.zone.city` pada transformasi Tiamat.
 - `AssetManager.powers.add`, `PowerButtonCreator.CreateGodPowerButton`, dan
   `PowersTab.AddPowerButton` untuk tombol skill Dragon God.
+- `WorldTip.showNow(text, false, "center", 10f, color)` untuk panduan
+  `show_mod_guide`; jika gagal, panduan tetap masuk ke `Player.log`.
 - `World.world.getCurWorldTime()` dan `Randy.randomFloat` pada manager Tiamat.
 
 Jika salah satu API berubah pada build game lain, subsistem terkait akan
@@ -98,12 +103,17 @@ Checklist uji di game:
    tercatat di log.
 7. Simpan world, keluar, lalu muat kembali; pastikan worship points, event,
    prophecy, clan, dan mount bond kembali.
+8. Klik `Panduan Mod`; pastikan log
+   `[DivineGodMod] Guide displayed: 119 gods, 66 Dragonkin, 22 Brood, 39 kingdoms, 100 features.`
+   muncul. Jika `WorldTip` tidak tersedia, warning muncul dan log tetap ada.
+9. Set `debug_mode` ke `true`, lalu cek log `[DivineGodMod][DEBUG]` pada spawn,
+   attack Dragon God, overlay attach, dan save/load.
 
 ## Catatan tombol
 
 Kode v3.7.2 mendaftarkan tombol untuk seluruh dewa yang ada (119), satu tombol
-Zeus judgment, satu tombol holy war, 66 Dragonkin, 22 Brood, dua utility, dan
-enam skill Dragon God. Jumlah ini lebih besar dari baseline 176 karena 34 dewa
-baru dan enam skill baru memang menambah tombol. Jika tampilan tab perlu
-dikembalikan persis ke 176, kurangi jumlah tombol lewat filter tampilan, bukan
-dengan menghapus power atau trait.
+Zeus judgment, satu tombol holy war, satu tombol panduan, 66 Dragonkin, 22 Brood,
+dua utility, dan enam skill Dragon God. Jumlah ini lebih besar dari baseline 176
+karena 34 dewa baru, panduan, dan enam skill baru memang menambah tombol. Jika
+tampilan tab perlu dikembalikan persis ke 176, kurangi jumlah tombol lewat filter
+tampilan, bukan dengan menghapus power atau trait.
