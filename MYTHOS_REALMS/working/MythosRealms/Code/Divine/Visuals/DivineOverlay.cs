@@ -106,6 +106,19 @@ namespace DivineGodMod
                 UnityEngine.Object.Destroy(_root);
                 _root = null;
             }
+            DestroySprite(ref _crown);
+            DestroySprite(ref _halo);
+            DestroySprite(ref _robe);
+            DestroySprite(ref _weapon);
+        }
+
+        private static void DestroySprite(ref Sprite sprite)
+        {
+            if (sprite == null) return;
+            Texture2D texture = sprite.texture;
+            UnityEngine.Object.Destroy(sprite);
+            if (texture != null) UnityEngine.Object.Destroy(texture);
+            sprite = null;
         }
 
         private static void Update(Actor actor, OverlaySet set)
