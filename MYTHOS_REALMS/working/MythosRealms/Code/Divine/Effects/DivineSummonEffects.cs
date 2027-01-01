@@ -35,7 +35,8 @@ namespace DivineGodMod
         public static void PlayDeity(DeityDef deity, Vector2 at)
         {
             if (deity == null) return;
-            Play(at, deity.Mythos, deity.Alignment == "evil" ? "shadow" : "light", 4);
+            string element = DivineAttributeData.PrimaryElement(deity);
+            Play(at, deity.Mythos, element, 4);
             try
             {
                 if (deity.DeityId == "zeus_olympian")

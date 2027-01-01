@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace DivineGodMod
 {
@@ -49,6 +50,11 @@ namespace DivineGodMod
         public float SpeedBonus;
         public float LifespanBonus;
         public string SpecialNote;
+        public string RaceId = "race_god";
+        public Color AffinityColor = Color.white;
+        public Dictionary<string, float> Elements = new Dictionary<string, float>();
+        public string DeathAnimationId;
+        public string[] OverlayIds = new string[0];
 
         public string TraitId { get { return "divine_" + DeityId; } }
         public string PowerId { get { return "summon_" + DeityId; } }
@@ -88,6 +94,7 @@ namespace DivineGodMod
             LifespanBonus = lifespanBonus;
             SpecialNote = specialNote;
             IconPath = "GameResources/icons/" + deityId + ".png";
+            DeathAnimationId = deityId + "_death";
 
             TraitIds = new List<string>();
             TraitIds.Add("divine_" + deityId);
@@ -626,8 +633,422 @@ namespace DivineGodMod
                 "Kaisar Sith; kilat gelap dan manipulasi."),
         };
 
+        private static readonly List<DeityDef> NewDeities = new List<DeityDef>
+        {
+            new DeityDef(
+                "poseidon_olympian", "Poseidon", "Greek", "human", 1.20f, "male", "good", "poseidon_olympian_attack", "poseidon_olympian_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "slow", "water_ball",
+                "", "", false,
+                12000.0f, 150.0f, 3.5f, 35.0f, 5.0f, 9.0f,
+                "Earthshaker, Lord of the Sea, pemilik Poseidon's Trident")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"water", 95f}, {"earth", 60f} },
+                AffinityColor = new Color(0.000f, 0.470f, 0.750f),
+                OverlayIds = new[] { "crown_silver", "halo_silver", "robe_blue_white", "weapon_trident" }
+            },
+            new DeityDef(
+                "hera_olympian", "Hera", "Greek", "human", 1.10f, "female", "good", "hera_olympian_attack", "hera_olympian_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.Explosion, "charm", "light_orb",
+                "", "", false,
+                12000.0f, 150.0f, 3.5f, 35.0f, 5.0f, 9.0f,
+                "Queen of Olympus, Marriage Goddess")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"divine", 85f}, {"arcane", 60f} },
+                AffinityColor = new Color(1.000f, 0.840f, 0.000f),
+                OverlayIds = new[] { "crown_gold", "halo_gold", "robe_white_gold", "weapon_staff" }
+            },
+            new DeityDef(
+                "demeter_olympian", "Demeter", "Greek", "human", 1.10f, "female", "good", "demeter_olympian_attack", "demeter_olympian_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.SpawnTerrain, "slow", "green_orb",
+                "", "", false,
+                12000.0f, 150.0f, 3.5f, 35.0f, 5.0f, 9.0f,
+                "Harvest Mother, Bringer of Seasons")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"nature", 90f}, {"earth", 70f} },
+                AffinityColor = new Color(0.400f, 0.750f, 0.250f),
+                OverlayIds = new[] { "crown_gold", "halo_gold", "robe_green", "weapon_sickle" }
+            },
+            new DeityDef(
+                "apollo_olympian", "Apollo", "Greek", "human", 1.15f, "male", "good", "apollo_olympian_attack", "apollo_olympian_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.Explosion, "burning", "fireball",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "God of Sun, Music, Prophecy")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"fire", 85f}, {"light", 90f} },
+                AffinityColor = new Color(1.000f, 0.650f, 0.150f),
+                OverlayIds = new[] { "crown_gold", "robe_white_gold", "weapon_bow" }
+            },
+            new DeityDef(
+                "aphrodite_olympian", "Aphrodite", "Greek", "human", 1.15f, "female", "good", "aphrodite_olympian_attack", "aphrodite_olympian_summon",
+                DivineAttackEffect.Status, DivineSummonEffect.Explosion, "charm", "light_orb",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "Goddess of Love and Beauty")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"light", 70f}, {"divine", 90f} },
+                AffinityColor = new Color(1.000f, 0.550f, 0.750f),
+                OverlayIds = new[] { "crown_gold", "robe_pink", "weapon_staff" }
+            },
+            new DeityDef(
+                "hephaestus_olympian", "Hephaestus", "Greek", "human", 1.15f, "male", "good", "hephaestus_olympian_attack", "hephaestus_olympian_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "burning", "fireball",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "Divine Blacksmith, Forge of Olympus")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"fire", 90f}, {"earth", 70f} },
+                AffinityColor = new Color(0.900f, 0.350f, 0.100f),
+                OverlayIds = new[] { "crown_bronze", "robe_brown", "weapon_hammer" }
+            },
+            new DeityDef(
+                "dionysus_olympian", "Dionysus", "Greek", "human", 1.10f, "male", "good", "dionysus_olympian_attack", "dionysus_olympian_summon",
+                DivineAttackEffect.Status, DivineSummonEffect.Explosion, "madness", "madness_ball",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "God of Wine and Madness")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"nature", 70f}, {"chaos", 80f} },
+                AffinityColor = new Color(0.650f, 0.250f, 0.650f),
+                OverlayIds = new[] { "crown_ivy", "robe_purple", "weapon_staff" }
+            },
+            new DeityDef(
+                "hestia_olympian", "Hestia", "Greek", "human", 1.05f, "female", "good", "hestia_olympian_attack", "hestia_olympian_summon",
+                DivineAttackEffect.None, DivineSummonEffect.HealArea, "burning", "light_orb",
+                "", "", false,
+                3500.0f, 40.0f, 1.5f, 20.0f, 3.0f, 6.0f,
+                "Keeper of Hearth, Guardian of Home")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"fire", 60f}, {"divine", 70f} },
+                AffinityColor = new Color(1.000f, 0.550f, 0.200f),
+                OverlayIds = new[] { "halo_gold", "robe_white", "weapon_torch" }
+            },
+            new DeityDef(
+                "echidna_greek", "Echidna", "Greek", "human", 1.20f, "female", "evil", "echidna_greek_attack", "echidna_greek_summon",
+                DivineAttackEffect.PoisonMist, DivineSummonEffect.SpawnMinions, "poisoned", "green_orb",
+                "snake", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "Mother of All Monsters")
+            {
+                RaceId = "race_monster",
+                Elements = new Dictionary<string, float> { {"poison", 85f}, {"shadow", 70f} },
+                AffinityColor = new Color(0.450f, 0.550f, 0.200f),
+                OverlayIds = new[] { "crown_bone", "robe_dark_green", "weapon_claw" }
+            },
+            new DeityDef(
+                "frigg_norse", "Frigg", "Norse", "human", 1.10f, "female", "good", "frigg_norse_attack", "frigg_norse_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.Explosion, "slow", "light_orb",
+                "", "", false,
+                12000.0f, 150.0f, 3.5f, 35.0f, 5.0f, 9.0f,
+                "Queen of Asgard, Goddess of Foresight")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"light", 70f}, {"arcane", 70f} },
+                AffinityColor = new Color(0.950f, 0.900f, 1.000f),
+                OverlayIds = new[] { "crown_silver", "halo_silver", "robe_white", "weapon_staff" }
+            },
+            new DeityDef(
+                "baldur_norse", "Baldur", "Norse", "human", 1.15f, "male", "good", "baldur_norse_attack", "baldur_norse_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "burning", "light_orb",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "The Bright One, God of Light")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"light", 90f}, {"divine", 70f} },
+                AffinityColor = new Color(1.000f, 1.000f, 0.750f),
+                OverlayIds = new[] { "crown_gold", "halo_gold", "robe_white_gold", "weapon_sword" }
+            },
+            new DeityDef(
+                "njord_norse", "Njord", "Norse", "human", 1.15f, "male", "good", "njord_norse_attack", "njord_norse_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "slow", "water_ball",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "God of Sea and Winds")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"water", 90f}, {"wind", 60f} },
+                AffinityColor = new Color(0.100f, 0.550f, 0.650f),
+                OverlayIds = new[] { "crown_silver", "robe_blue", "weapon_trident" }
+            },
+            new DeityDef(
+                "heimdall_norse", "Heimdall", "Norse", "human", 1.10f, "male", "good", "heimdall_norse_attack", "heimdall_norse_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.None, "slow", "light_orb",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "Watchman of the Gods, Guardian of Bifrost")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"light", 80f}, {"divine", 70f} },
+                AffinityColor = new Color(0.900f, 0.950f, 1.000f),
+                OverlayIds = new[] { "helmet_gold", "robe_gold", "weapon_horn" }
+            },
+            new DeityDef(
+                "skadi_norse", "Skadi", "Norse", "elf", 1.10f, "female", "good", "skadi_norse_attack", "skadi_norse_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.Explosion, "slow", "arrow",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "Goddess of Winter and Mountains")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"ice", 90f}, {"wind", 60f} },
+                AffinityColor = new Color(0.650f, 0.850f, 1.000f),
+                OverlayIds = new[] { "crown_ice", "robe_white_blue", "weapon_bow" }
+            },
+            new DeityDef(
+                "fenrir_norse", "Fenrir", "Norse", "demon", 1.50f, "male", "evil", "fenrir_norse_attack", "fenrir_norse_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "fear", "bone",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "The Devouring Wolf")
+            {
+                RaceId = "race_monster",
+                Elements = new Dictionary<string, float> { {"chaos", 80f}, {"shadow", 70f} },
+                AffinityColor = new Color(0.250f, 0.150f, 0.250f),
+                OverlayIds = new[] { "crown_bone", "robe_dark", "weapon_claw" }
+            },
+            new DeityDef(
+                "nidhogg_norse", "Nidhogg", "Norse", "demon", 1.80f, "male", "evil", "nidhogg_norse_attack", "nidhogg_norse_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.SpawnMinions, "poisoned", "green_orb",
+                "skeleton", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "The Corpse-Gnawer, Dragon of the Roots")
+            {
+                RaceId = "race_monster",
+                Elements = new Dictionary<string, float> { {"poison", 85f}, {"shadow", 70f} },
+                AffinityColor = new Color(0.300f, 0.450f, 0.200f),
+                OverlayIds = new[] { "crown_bone", "robe_dark_green", "weapon_claw" }
+            },
+            new DeityDef(
+                "horus_egyptian", "Horus", "Egyptian", "human", 1.15f, "male", "good", "horus_egyptian_attack", "horus_egyptian_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.Explosion, "burning", "light_orb",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "The Avenger, Falcon-headed God of Sky")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"light", 90f}, {"divine", 70f} },
+                AffinityColor = new Color(1.000f, 0.800f, 0.200f),
+                OverlayIds = new[] { "crown_gold", "halo_gold", "robe_white_gold", "weapon_spear" }
+            },
+            new DeityDef(
+                "thoth_egyptian", "Thoth", "Egyptian", "human", 1.15f, "male", "good", "thoth_egyptian_attack", "thoth_egyptian_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.Explosion, "slow", "arcane_ball",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "God of Wisdom and Writing")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"arcane", 90f}, {"light", 60f} },
+                AffinityColor = new Color(0.550f, 0.700f, 1.000f),
+                OverlayIds = new[] { "crown_silver", "halo_silver", "robe_blue_white", "weapon_staff" }
+            },
+            new DeityDef(
+                "hathor_egyptian", "Hathor", "Egyptian", "human", 1.10f, "female", "good", "hathor_egyptian_attack", "hathor_egyptian_summon",
+                DivineAttackEffect.Status, DivineSummonEffect.HealArea, "charm", "light_orb",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "Goddess of Love, Music, and Joy")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"light", 80f}, {"nature", 60f} },
+                AffinityColor = new Color(1.000f, 0.650f, 0.750f),
+                OverlayIds = new[] { "crown_gold", "robe_turquoise", "weapon_sistrum" }
+            },
+            new DeityDef(
+                "sekhmet_egyptian", "Sekhmet", "Egyptian", "human", 1.10f, "female", "good", "sekhmet_egyptian_attack", "sekhmet_egyptian_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "burning", "fireball",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "Warrior Goddess, Lady of Slaughter")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"fire", 80f}, {"light", 70f} },
+                AffinityColor = new Color(0.900f, 0.150f, 0.100f),
+                OverlayIds = new[] { "crown_gold", "robe_red", "weapon_claw" }
+            },
+            new DeityDef(
+                "tsukuyomi_shinto", "Tsukuyomi", "Japanese", "human", 1.15f, "male", "good", "tsukuyomi_shinto_attack", "tsukuyomi_shinto_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.Explosion, "slow", "light_orb",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "God of the Moon")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"light", 90f}, {"arcane", 60f} },
+                AffinityColor = new Color(0.750f, 0.800f, 1.000f),
+                OverlayIds = new[] { "crown_silver", "halo_silver", "robe_white_blue", "weapon_sword" }
+            },
+            new DeityDef(
+                "raijin_shinto", "Raijin", "Japanese", "human", 1.10f, "male", "good", "raijin_shinto_attack", "raijin_shinto_summon",
+                DivineAttackEffect.Lightning, DivineSummonEffect.LightningStorm, "slow", "lightning_ball",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "God of Thunder and Drums")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"lightning", 90f}, {"wind", 60f} },
+                AffinityColor = new Color(0.700f, 0.600f, 1.000f),
+                OverlayIds = new[] { "crown_gold", "robe_blue", "weapon_drum" }
+            },
+            new DeityDef(
+                "fujin_shinto", "Fujin", "Japanese", "human", 1.10f, "male", "good", "fujin_shinto_attack", "fujin_shinto_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "slow", "wind_ball",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "God of Wind")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"wind", 90f}, {"lightning", 50f} },
+                AffinityColor = new Color(0.700f, 0.900f, 0.800f),
+                OverlayIds = new[] { "crown_green", "robe_green", "weapon_bag" }
+            },
+            new DeityDef(
+                "ebisu_shinto", "Ebisu", "Japanese", "human", 1.05f, "male", "good", "ebisu_shinto_attack", "ebisu_shinto_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.None, "slow", "water_ball",
+                "", "", false,
+                3500.0f, 40.0f, 1.5f, 20.0f, 3.0f, 6.0f,
+                "God of Fishermen and Fortune")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"water", 80f}, {"light", 50f} },
+                AffinityColor = new Color(0.300f, 0.600f, 0.850f),
+                OverlayIds = new[] { "crown_fisher", "robe_blue", "weapon_fishing_rod" }
+            },
+            new DeityDef(
+                "ganesha_hindu", "Ganesha", "Hindu", "human", 1.15f, "male", "good", "ganesha_hindu_attack", "ganesha_hindu_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "slow", "earth_ball",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "Remover of Obstacles, God of Wisdom")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"earth", 70f}, {"divine", 70f} },
+                AffinityColor = new Color(0.900f, 0.550f, 0.200f),
+                OverlayIds = new[] { "crown_gold", "halo_gold", "robe_orange", "weapon_axe" }
+            },
+            new DeityDef(
+                "durga_hindu", "Durga", "Hindu", "human", 1.15f, "female", "good", "durga_hindu_attack", "durga_hindu_summon",
+                DivineAttackEffect.Multi, DivineSummonEffect.Explosion, "burning", "arrow",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "Warrior Goddess, Slayer of Evil")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"divine", 80f}, {"fire", 70f} },
+                AffinityColor = new Color(0.950f, 0.200f, 0.200f),
+                OverlayIds = new[] { "crown_gold", "halo_gold", "robe_red_gold", "weapon_trident" }
+            },
+            new DeityDef(
+                "hanuman_hindu", "Hanuman", "Hindu", "monkey", 1.10f, "male", "good", "hanuman_hindu_attack", "hanuman_hindu_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.Explosion, "slow", "mace",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "The Devoted Monkey God")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"wind", 70f}, {"divine", 60f} },
+                AffinityColor = new Color(0.900f, 0.550f, 0.200f),
+                OverlayIds = new[] { "crown_gold", "robe_orange", "weapon_mace" }
+            },
+            new DeityDef(
+                "lakshmi_hindu", "Lakshmi", "Hindu", "human", 1.10f, "female", "good", "lakshmi_hindu_attack", "lakshmi_hindu_summon",
+                DivineAttackEffect.Status, DivineSummonEffect.HealArea, "charm", "light_orb",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "Goddess of Fortune and Prosperity")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"light", 80f}, {"divine", 70f} },
+                AffinityColor = new Color(1.000f, 0.750f, 0.350f),
+                OverlayIds = new[] { "crown_gold", "halo_gold", "robe_pink_gold", "weapon_lotus" }
+            },
+            new DeityDef(
+                "saraswati_hindu", "Saraswati", "Hindu", "human", 1.10f, "female", "good", "saraswati_hindu_attack", "saraswati_hindu_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.Explosion, "slow", "arcane_ball",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "Goddess of Knowledge, Music, and Art")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"arcane", 80f}, {"light", 70f} },
+                AffinityColor = new Color(0.900f, 0.900f, 1.000f),
+                OverlayIds = new[] { "crown_silver", "halo_silver", "robe_white_blue", "weapon_veena" }
+            },
+            new DeityDef(
+                "enlil_mesopotamian", "Enlil", "Mesopotamian", "human", 1.10f, "male", "good", "enlil_mesopotamian_attack", "enlil_mesopotamian_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.LightningStorm, "slow", "wind_ball",
+                "", "", false,
+                12000.0f, 150.0f, 3.5f, 35.0f, 5.0f, 9.0f,
+                "Lord of the Storm, King of the Gods")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"wind", 90f}, {"light", 70f} },
+                AffinityColor = new Color(0.600f, 0.800f, 1.000f),
+                OverlayIds = new[] { "crown_gold", "halo_gold", "robe_blue_white", "weapon_staff" }
+            },
+            new DeityDef(
+                "enki_mesopotamian", "Enki", "Mesopotamian", "human", 1.15f, "male", "good", "enki_mesopotamian_attack", "enki_mesopotamian_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.Explosion, "slow", "water_ball",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "God of Wisdom and Fresh Water")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"water", 90f}, {"arcane", 70f} },
+                AffinityColor = new Color(0.100f, 0.500f, 0.700f),
+                OverlayIds = new[] { "crown_silver", "robe_blue", "weapon_staff" }
+            },
+            new DeityDef(
+                "ninhursag_mesopotamian", "Ninhursag", "Mesopotamian", "human", 1.10f, "female", "good", "ninhursag_mesopotamian_attack", "ninhursag_mesopotamian_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.SpawnTerrain, "slow", "earth_ball",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "Mother of the Mountain, Earth Goddess")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"earth", 90f}, {"nature", 80f} },
+                AffinityColor = new Color(0.550f, 0.400f, 0.250f),
+                OverlayIds = new[] { "crown_gold", "robe_brown_green", "weapon_staff" }
+            },
+            new DeityDef(
+                "cernunnos_celtic", "Cernunnos", "Celtic", "human", 1.15f, "male", "good", "cernunnos_celtic_attack", "cernunnos_celtic_summon",
+                DivineAttackEffect.AreaBlast, DivineSummonEffect.SpawnTerrain, "slow", "green_orb",
+                "", "", false,
+                8000.0f, 100.0f, 2.5f, 30.0f, 4.0f, 8.0f,
+                "The Horned God, Lord of the Wild")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"nature", 90f}, {"earth", 70f} },
+                AffinityColor = new Color(0.300f, 0.650f, 0.200f),
+                OverlayIds = new[] { "crown_antler", "robe_green_brown", "weapon_staff" }
+            },
+            new DeityDef(
+                "brigid_celtic", "Brigid", "Celtic", "human", 1.10f, "female", "good", "brigid_celtic_attack", "brigid_celtic_summon",
+                DivineAttackEffect.Projectile, DivineSummonEffect.Explosion, "burning", "fireball",
+                "", "", false,
+                5000.0f, 70.0f, 2.0f, 25.0f, 4.0f, 7.0f,
+                "Goddess of Fire, Poetry, and Healing")
+            {
+                RaceId = "race_god",
+                Elements = new Dictionary<string, float> { {"fire", 80f}, {"light", 70f} },
+                AffinityColor = new Color(1.000f, 0.500f, 0.150f),
+                OverlayIds = new[] { "crown_gold", "halo_gold", "robe_white_red", "weapon_staff" }
+            },
+
+        };
+
         static DivineData()
         {
+            All.AddRange(NewDeities);
             for (int i = 0; i < All.Count; i++)
             {
                 All[i].KingdomId = DivineKingdomData.Resolve(All[i].Alignment, All[i].Mythos);

@@ -732,7 +732,12 @@ namespace DivineGodMod
                 }
                 float hue = (hash % 360u) / 360f;
                 Color shifted = Color.HSVToRGB(hue, 0.55f, 1f);
-                return Color.Lerp(baseColor, shifted, 0.22f);
+                Color result = Color.Lerp(baseColor, shifted, 0.22f);
+                if (deity != null && deity.AffinityColor != Color.white)
+                {
+                    result = Color.Lerp(result, deity.AffinityColor, 0.55f);
+                }
+                return result;
             }
         }
 

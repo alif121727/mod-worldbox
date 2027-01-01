@@ -159,6 +159,10 @@ namespace DivineGodMod
                 {
                     DragonkinSuzerain.OnZeusSummoned();
                 }
+                if (deity.DeityId == "poseidon_olympian")
+                {
+                    DivineArtifacts.Grant(actor, "poseidon_trident");
+                }
             }
             catch (Exception e)
             {

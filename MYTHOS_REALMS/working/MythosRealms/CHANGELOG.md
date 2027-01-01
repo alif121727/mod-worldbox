@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.7.1 — 34 new deities, gap clarification, self-audit
+
+- Added 34 deities: Poseidon, Hera, Demeter, Apollo, Aphrodite, Hephaestus, Dionysus, Hestia, Echidna, Frigg, Baldur, Njord, Heimdall, Skadi, Fenrir, Nidhogg, Horus, Thoth, Hathor, Sekhmet, Tsukuyomi, Raijin, Fujin, Ebisu, Ganesha, Durga, Hanuman, Lakshmi, Saraswati, Enlil, Enki, Ninhursag, Cernunnos, and Brigid.
+- Roster is now 119 deities (77 good + 42 evil) with 119 summon powers, 119 deity traits, and 119 icons.
+- Added rank mappings for all 34 deities, element overrides, affinity colors, race metadata, death animation ids, and at least three overlay ids each.
+- Poseidon owns Poseidon's Trident, receives it on summon, and drops it with a 20% chance instead of the normal 15%.
+- Female deities use the explicit female gender path; Skadi uses the elf body, Hanuman the monkey body, and Fenrir/Nidhogg the demon body with race_monster.
+- Added all new deities to their existing kingdom rosters; no new kingdom was created.
+- Updated README to the full 119-deity roster and the static checker to expect 119.
+- Self-audit: mcs compile 0 errors; static check 0 errors; tree-sitter syntax check unavailable.
+
 ## 3.7.0 — Attribute scaling and native deity animation
 
 - Added `DivineAttributeData` and `DivineAttributes`: STR, AGI, VIT, INT, WIS, CHA plus fourteen elemental affinities for every deity and Dragonkin rank.

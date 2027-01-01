@@ -6,7 +6,7 @@ quests and rise to Legendary Hero, dungeons appear in the wilds, and kingdoms ra
 royal citadels as they grow.
 
 
-## Attribute and animation system (v3.7.0)
+## Attribute and animation system (v3.7.1)
 - Every deity and every Dragonkin rank now stores STR, AGI, VIT, INT, WIS, CHA and fourteen elemental affinities.
 - Skill damage follows `base x (1 + element/100) x rankFactor x (1 + INT/100) x critical x ultimate`.
 - Critical chance comes from AGI, status duration from WIS, and physical skills use STR instead of INT.
@@ -27,6 +27,49 @@ royal citadels as they grow.
   subtle scale tint on top of the affinity colour.
 - Evolution keeps the affinity and rank scale, then pulses the rank aura and logs the Half-Dragon to Adult wing-growth beat.
 - Corebox is detected as a soft dependency; its presence only changes the log message, never the load path.
+
+## Divine roster (v3.7.1)
+
+119 deities: 77 good and 42 evil across 20 mythos groups. Deities marked with an asterisk are new in 3.7.1.
+
+### Good deities (77)
+
+- **Aztec** (2): Quetzalcoatl, Mictlantecuhtli
+- **Celtic** (5): Morrigan, Lugh, Dagda, **Cernunnos***, **Brigid***
+- **Chinese** (3): Pangu, Nuwa, Jade Emperor
+- **Chinese Fiction** (4): Sun Wukong, Guan Yu, Nezha, Erlang Shen
+- **Egyptian** (9): Ra, Anubis, Isis, Osiris, Ammit, **Horus***, **Thoth***, **Hathor***, **Sekhmet***
+- **Greek** (15): Zeus, Hades, Athena, Helios, Artemis, Ares, Hermes, **Poseidon***, **Hera***, **Demeter***, **Apollo***, **Aphrodite***, **Hephaestus***, **Dionysus***, **Hestia***
+- **Hindu** (8): Brahma, Shiva, Vishnu, **Ganesha***, **Durga***, **Hanuman***, **Lakshmi***, **Saraswati***
+- **Japanese** (9): Amaterasu, Susanoo, Izanagi, Hachiman, Inari, **Tsukuyomi***, **Raijin***, **Fujin***, **Ebisu***
+- **Mesopotamian** (5): Marduk, Ishtar, **Enlil***, **Enki***, **Ninhursag***
+- **Norse** (10): Odin, Thor, Freya, Tyr, Hel, **Frigg***, **Baldur***, **Njord***, **Heimdall***, **Skadi***
+- **Persian** (1): Ahura Mazda
+- **Roman** (1): Jupiter
+- **Slavic** (3): Perun, Dazbog, Veles
+- **Vodou** (1): Baron Samedi
+- **Warhammer 40k** (1): Emperor of Mankind
+
+### Evil deities (42)
+
+- **African** (1): Nkai
+- **Aztec** (1): Tezcatlipoca
+- **Celtic** (1): Balor
+- **Chinese** (1): Gonggong
+- **Chinese Fiction** (2): Demon Bull King, Lü Bu
+- **Cthulhu/Lovecraft** (3): Azathoth, Nyarlathotep, Cthulhu
+- **Egyptian** (2): Set, Apophis
+- **Greek** (4): Typhon, Kronos, Eris, **Echidna***
+- **Hindu** (2): Ravana, Kali
+- **Japanese** (3): Yamata no Orochi, Izanami, Shuten-douji
+- **Mesopotamian** (3): Tiamat, Lilith, Pazuzu
+- **Middle-earth** (3): Melkor, Sauron, Morgoth
+- **Norse** (5): Loki, Surtr, Jörmungandr, **Fenrir***, **Nidhogg***
+- **Persian** (2): Angra Mainyu, Ahriman
+- **Slavic** (1): Chernobog
+- **Star Wars** (2): Darth Sidious, Palpatine
+- **Warhammer** (5): Khorne, Tzeentch, Nurgle, Slaanesh, The Great Horned Rat
+- **Warhammer 40k** (1): Horus Lupercal
 
 ## Install
 1. Install NeoModLoader (NML) for WorldBox.
@@ -535,7 +578,7 @@ This build unites Divine God 2.9.1 and Fantasy Realms 2.5.0 in one NML mod.
 
 - One NML entry point: `MedievalFantasy.Main`.
 - Divine content loads as a module from `DivineGodMod.Main.Load()`.
-- 85 deities, 39 divine kingdoms, 85 summon powers, 66 Dragonkin, 22 Brood, Tiamat forms, and the Divine combat layer remain available.
+- 119 deities, 39 divine kingdoms, 119 summon powers, 66 Dragonkin, 22 Brood, Tiamat forms, and the Divine combat layer remain available.
 - Every deity (except Tiamat, who keeps her dragon body) is summoned as a generated 32x32 character with a distinct silhouette, palette, headgear, and weapon.
 - All 6 Dragonkin ranks × 11 elements get generated 32x32 bodies: rank controls size, wings, horns, and tail; element controls scale colour, glow, and breath. Elemental aura, icon, and attack colours remain.
 - CoreBox is not bundled; it can stay installed separately. Mythos Realms uses the same `ActorAsset` sprite-override approach.

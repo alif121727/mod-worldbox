@@ -34,12 +34,23 @@ namespace DivineGodMod
             string secondary = DivineAttributeData.SecondaryElement(deity, primary);
             float rank = RankFactor(deity.GodRank);
             float damage = 100f * (1f + baseline.Primary / 100f) * rank * (1f + baseline.Int / 100f);
-            return deity.DisplayName + " - " + deity.Mythos + "\n"
+            string line = deity.DisplayName + " - " + deity.Mythos + "\n"
                 + "STR " + (int)baseline.Str + " | AGI " + (int)baseline.Agi + " | VIT " + (int)baseline.Vit
-                + " | INT " + (int)baseline.Int + " | WIS " + (int)baseline.Wis + " | CHA " + (int)baseline.Cha + "\n"
-                + Capital(primary) + " " + (int)baseline.Primary
-                + (string.IsNullOrEmpty(secondary) ? "" : " | " + Capital(secondary) + " " + (int)baseline.Secondary)
-                + "\nSkill lightning strike example: base 100 -> " + damage.ToString("F0")
+                + " | INT " + (int)baseline.Int + " | WIS " + (int)baseline.Wis + " | CHA " + (int)baseline.Cha + "\n";
+            if (deity.Elements != null && deity.Elements.Count > 0)
+            {
+                foreach (System.Collections.Generic.KeyValuePair<string, float> pair in deity.Elements)
+                {
+                    line += Capital(pair.Key) + " " + (int)pair.Value + " | ";
+                }
+                line = line.TrimEnd(' ', '|') + "\n";
+            }
+            else
+            {
+                line += Capital(primary) + " " + (int)baseline.Primary
+                    + (string.IsNullOrEmpty(secondary) ? "" : " | " + Capital(secondary) + " " + (int)baseline.Secondary) + "\n";
+            }
+            return line + "Skill lightning strike example: base 100 -> " + damage.ToString("F0")
                 + " damage (element x rank x INT)";
         }
 

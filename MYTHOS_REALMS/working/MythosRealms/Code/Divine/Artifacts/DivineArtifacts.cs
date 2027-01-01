@@ -34,7 +34,7 @@ namespace DivineGodMod
             new ArtifactDef("sudarshana_chakra", "Sudarshana Chakra", "vishnu_hindu", 0f, 90f, 10f),
             new ArtifactDef("aegis", "Aegis", "athena_olympian", 1000f, 0f, 80f),
             new ArtifactDef("hades_helm", "Hades' Helm", "hades_olympian", 500f, 20f, 30f),
-            new ArtifactDef("poseidon_trident", "Poseidon's Trident", null, 0f, 70f, 10f),
+            new ArtifactDef("poseidon_trident", "Poseidon's Trident", "poseidon_olympian", 0f, 70f, 10f),
             new ArtifactDef("dragon_god_heart", "Dragon God's Heart", "dragon_god", 5000f, 150f, 50f),
             new ArtifactDef("tiamat_scale", "Tiamat's Scale", "tiamat_mesopotamian", 2000f, 50f, 60f),
             new ArtifactDef("black_dragon_void", "Black Dragon's Void", "dragon_king", 0f, 120f, -20f),
@@ -65,7 +65,8 @@ namespace DivineGodMod
             for (int i = 0; i < All.Count; i++)
             {
                 if (All[i].OwnerDeityId != ownerId) continue;
-                if (UnityEngine.Random.value > 0.15f) continue;
+                float dropChance = All[i].Id == "poseidon_trident" ? 0.20f : 0.15f;
+                if (UnityEngine.Random.value > dropChance) continue;
                 Grant(owner, All[i].Id);
                 Main.LogInfo("Artifact dropped: " + All[i].DisplayName + " from " + owner.getName());
                 return;

@@ -28,8 +28,8 @@ def check_manifest():
     for key in ("name", "GUID", "author", "version", "description", "iconPath"):
         if not data.get(key):
             fail("mod.json missing " + key)
-    if data.get("version") != "3.7.0":
-        fail("mod.json version is not 3.7.0")
+    if data.get("version") != "3.7.1":
+        fail("mod.json version is not 3.7.1")
     if not (ROOT / data.get("iconPath", "")).is_file():
         fail("mod.json iconPath does not exist")
 
@@ -61,10 +61,23 @@ def check_entry_points(sources):
 def check_deities(sources):
     data = sources[ROOT / "Code" / "Divine" / "DivineData.cs"]
     ids = re.findall(r'new DeityDef\(\s*\n\s*"([^"]+)"', data)
-    if len(ids) != 85:
-        fail("expected 85 deities, found %d" % len(ids))
+    if len(ids) != 119:
+        fail("expected 119 deities, found %d" % len(ids))
     if len(set(ids)) != len(ids):
         fail("duplicate deity ids found")
+    rows = re.findall(r'new DeityDef\(\s*\n\s*"([^"]+)",\s*"[^"]+",\s*"[^"]+",\s*"[^"]+",\s*[\d.]+f,\s*"([^"]+)",\s*"([^"]+)"', data)
+    aligns = [row[2] for row in rows]
+    if aligns.count("good") != 77 or aligns.count("evil") != 42:
+        fail("expected 77 good + 42 evil deities, found %d good + %d evil" % (aligns.count("good"), aligns.count("evil")))
+    required_new = {"poseidon_olympian", "hera_olympian", "demeter_olympian", "apollo_olympian", "aphrodite_olympian",
+        "hephaestus_olympian", "dionysus_olympian", "hestia_olympian", "echidna_greek", "frigg_norse", "baldur_norse",
+        "njord_norse", "heimdall_norse", "skadi_norse", "fenrir_norse", "nidhogg_norse", "horus_egyptian",
+        "thoth_egyptian", "hathor_egyptian", "sekhmet_egyptian", "tsukuyomi_shinto", "raijin_shinto", "fujin_shinto",
+        "ebisu_shinto", "ganesha_hindu", "durga_hindu", "hanuman_hindu", "lakshmi_hindu", "saraswati_hindu",
+        "enlil_mesopotamian", "enki_mesopotamian", "ninhursag_mesopotamian", "cernunnos_celtic", "brigid_celtic"}
+    missing_new = sorted(required_new - set(ids))
+    if missing_new:
+        fail("missing new v3.7.1 deities: " + ", ".join(missing_new))
     icons = ROOT / "GameResources" / "icons"
     missing = [i for i in ids if not (icons / (i + ".png")).is_file()]
     if missing:

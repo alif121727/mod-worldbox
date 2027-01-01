@@ -54,7 +54,7 @@ namespace DivineGodMod
         };
 
         // The lookup is deliberately name-based so every deity already present in
-        // DivineData receives a themed affinity without adding 85 constructor fields.
+        // DivineData receives a themed affinity without adding one constructor field per deity.
         private static readonly Dictionary<string, string> DeityElement = BuildDeityElements();
 
         private static Dictionary<string, string> BuildDeityElements()
@@ -72,7 +72,7 @@ namespace DivineGodMod
             Add(result, "tiamat", "water"); Add(result, "hades", "shadow");
             Add(result, "pluto", "shadow"); Add(result, "hel", "shadow");
             Add(result, "anubis", "shadow"); Add(result, "izanami", "shadow");
-            Add(result, "tsukuyomi", "shadow"); Add(result, "tezcatlipoca", "shadow");
+            Add(result, "tsukuyomi", "light"); Add(result, "tezcatlipoca", "shadow");
             Add(result, "ereshkigal", "shadow"); Add(result, "morrigan", "shadow");
             Add(result, "chernobog", "shadow"); Add(result, "angra_mainyu", "shadow");
             Add(result, "baron_samedi", "shadow"); Add(result, "vader", "shadow");
@@ -83,15 +83,15 @@ namespace DivineGodMod
             Add(result, "tyr", "divine"); Add(result, "guan_yu", "divine");
             Add(result, "durga", "divine"); Add(result, "ahura_mazda", "divine");
             Add(result, "emperor_mankind", "divine"); Add(result, "apollo", "light");
-            Add(result, "amaterasu", "light"); Add(result, "baldr", "light");
+            Add(result, "amaterasu", "light"); Add(result, "baldr", "light"); Add(result, "baldur", "light");
             Add(result, "isis", "light"); Add(result, "osiris", "light");
-            Add(result, "brigid", "light"); Add(result, "lugh", "light");
+            Add(result, "brigid", "fire"); Add(result, "lugh", "light");
             Add(result, "mithra", "light"); Add(result, "erzulie", "light");
             Add(result, "luke", "light"); Add(result, "yoda", "light");
             Add(result, "galadriel", "light"); Add(result, "vishnu", "light");
             Add(result, "huitzilopochtli", "fire"); Add(result, "ares", "fire");
             Add(result, "hephaestus", "fire"); Add(result, "surtur", "fire");
-            Add(result, "agni", "fire"); Add(result, "sekhemet", "fire");
+            Add(result, "agni", "fire"); Add(result, "sekhemet", "fire"); Add(result, "sekhmet", "fire");
             Add(result, "shiva", "fire"); Add(result, "khorne", "fire");
             Add(result, "smaug", "fire"); Add(result, "ogun", "fire");
             Add(result, "vulcan", "fire"); Add(result, "svarog", "fire");
@@ -120,9 +120,23 @@ namespace DivineGodMod
             Add(result, "dionysus", "nature"); Add(result, "aphrodite", "light");
             Add(result, "hera", "divine"); Add(result, "chandra", "light");
             Add(result, "vayu", "wind"); Add(result, "yama", "shadow");
-            Add(result, "kali", "shadow"); Add(result, "ganesha", "nature");
+            Add(result, "kali", "shadow"); Add(result, "ganesha", "earth");
             Add(result, "mitra", "light"); Add(result, "surya", "fire");
             Add(result, "the_morrigan", "shadow"); Add(result, "ceridwen", "arcane");
+            Add(result, "frigg", "light"); Add(result, "heimdall", "light");
+            Add(result, "hathor", "light"); Add(result, "lakshmi", "light");
+            Add(result, "saraswati", "arcane"); Add(result, "ninhursag", "earth");
+            Add(result, "nidhogg", "poison"); Add(result, "fenrir", "chaos");
+            Add(result, "echidna", "poison"); Add(result, "enlil", "wind");
+            Add(result, "njord", "water"); Add(result, "skadi", "ice");
+            Add(result, "fujin", "wind"); Add(result, "raijin", "lightning");
+            Add(result, "hanuman", "wind"); Add(result, "durga", "divine");
+            Add(result, "dionysus", "nature"); Add(result, "aphrodite", "light");
+            Add(result, "hera", "divine"); Add(result, "hephaestus", "fire");
+            Add(result, "apollo", "light"); Add(result, "hestia", "fire");
+            Add(result, "demeter", "nature"); Add(result, "poseidon", "water");
+            Add(result, "cernunnos", "nature"); Add(result, "enki", "water");
+            Add(result, "horus", "light"); Add(result, "thoth", "arcane");
             Add(result, "mabon", "nature");
             return result;
         }

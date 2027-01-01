@@ -81,6 +81,13 @@ namespace DivineGodMod
                 {
                     set.Element[secondary] = Math.Max(set.GetElement(secondary), baseline.Secondary);
                 }
+                if (deity.Elements != null)
+                {
+                    foreach (KeyValuePair<string, float> pair in deity.Elements)
+                    {
+                        set.Element[pair.Key.ToLowerInvariant()] = pair.Value;
+                    }
+                }
                 if (deity.GodRank == "father_of_gods")
                 {
                     set.Element["divine"] = Math.Max(set.GetElement("divine"), 100f);
