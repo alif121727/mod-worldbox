@@ -11,6 +11,17 @@ This release was prepared by an AI agent (OpenHands) on behalf of the repository
 - Evolved Dragonkin receive `dragonkin_wings`, `dragonkin_shapeshift`, and the full Dragon God trait set when they reach that rank.
 - Null frames are treated as empty and temporary readback textures are destroyed in `finally`.
 
+## 3.7.1 deity expansion
+
+- Roster grows from 85 to 119 deities (77 good + 42 evil) with 34 new summonable gods.
+- New Greek: Poseidon, Hera, Demeter, Apollo, Aphrodite, Hephaestus, Dionysus, Hestia.
+- New Norse: Frigg, Baldur, Njord, Heimdall, Skadi, Fenrir, Nidhogg.
+- New Egyptian: Horus, Thoth, Hathor, Sekhmet. New Japanese: Tsukuyomi, Raijin, Fujin, Ebisu.
+- New Hindu: Ganesha, Durga, Hanuman, Lakshmi, Saraswati. New Mesopotamian: Enlil, Enki, Ninhursag.
+- New Celtic: Cernunnos, Brigid.
+- Each new deity has a rank, kingdom, elemental profile, affinity colour, overlay list, icon, summon power, and death animation id.
+- Poseidon owns Poseidon's Trident, receives it on summon, and drops it with a 20% chance.
+
 ## Highlights
 
 - **Dragonkin no longer use the small procedural 32×32 sheets.** Adult through Dragon God ranks now animate with the
@@ -41,7 +52,7 @@ Delete `worldbox_Data/StreamingAssets/mods/NML/CompiledMods` after replacing the
 
 ## Verification
 
-- Real-assembly compilation: 168 merged C# files, 0 errors against `Assembly-CSharp-Publicized.dll`, `NeoModLoader.dll`,
+- Real-assembly compilation: 173 merged C# files, 0 errors against `Assembly-CSharp-Publicized.dll`, `NeoModLoader.dll`,
   and Unity 2022.3 references (15 harmless warnings).
 - Static checks: 168 C# files, 85 deities, 6,129 assets, 0 errors, 1 tooling warning (tree-sitter not installed).
 - The Game Of Dragons frames are bundled at `GameResources/actors_special/divine_fallback/`; the archive contained no
