@@ -115,7 +115,9 @@ namespace DivineGodMod
                 actor.addTrait(DragonkinTraits.DragonGodServantTraitId);
                 actor.addTrait(DragonkinTraits.DragonGodImmunityTraitId);
             }
-            actor.setActorScale(nextRank.Scale);
+            actor.setActorScale(DragonkinManager.ScaleForCurrentForm(actor, next));
+            DivineAttributes.SetDragonkin(actor, next, element);
+            DragonkinAnimations.TriggerEvolve(actor);
             if (actor.current_tile != null)
             {
                 Vector2 at = new Vector2(actor.current_tile.pos.x, actor.current_tile.pos.y);

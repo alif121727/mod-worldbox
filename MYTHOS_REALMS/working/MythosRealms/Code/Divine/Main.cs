@@ -20,7 +20,17 @@ namespace DivineGodMod
             }
             _loaded = true;
 
-            LogInfo("Divine God Mod 3.2.0 module loading inside Mythos Realms 3.6.4");
+            LogInfo("Divine God Mod 3.7.0 module loading inside Mythos Realms 3.7.0");
+            try
+            {
+                DivineAttributes.Initialize();
+                DragonkinAnimations.Initialize();
+                DragonkinSkills.Initialize();
+            }
+            catch (Exception e)
+            {
+                LogWarning("Attribute/animation initialization skipped: " + e.Message);
+            }
             try
             {
                 DivineLooks.Register();
@@ -88,6 +98,15 @@ namespace DivineGodMod
             catch (Exception e)
             {
                 LogError("Dragonkin power registration failed: " + e.Message);
+            }
+
+            try
+            {
+                DivineAttributeUI.Register();
+            }
+            catch (Exception e)
+            {
+                LogWarning("Attribute tooltip registration skipped: " + e.Message);
             }
 
             RegisterButtons();

@@ -38,7 +38,7 @@ namespace DivineGodMod
                 }
             }
 
-            string[] dragonkinForms = { "dragonkin", "human", "elf", "orc", "dwarf" };
+            string[] dragonkinForms = { "dragonkin", "dragonkin_hybrid", "dragon", "human", "elf", "orc", "dwarf" };
             for (int i = 0; i < DragonkinRanks.All.Count; i++)
             {
                 DragonkinRankDef rank = DragonkinRanks.All[i];
@@ -64,7 +64,8 @@ namespace DivineGodMod
             }
             try
             {
-                UnitLooks.AssignLook(actor, DeityLookId(deity, actor.asset.id));
+                string species = DivineForms.IsForm(actor.asset.id) ? deity.SpeciesId : actor.asset.id;
+                UnitLooks.AssignLook(actor, DeityLookId(deity, species));
             }
             catch (Exception e)
             {
@@ -182,7 +183,8 @@ namespace DivineGodMod
 
         private static string DragonkinLookId(string rankId, string species)
         {
-            return "dragonkin_rank_" + rankId + (species == "dragonkin" ? string.Empty : "_" + species);
+            return "dragonkin_rank_" + rankId + (species == "dragonkin" ? string.Empty : "_" + species)
+                + "|" + species;
         }
 
         private static Color32[] Ramp(Color32 baseColor)

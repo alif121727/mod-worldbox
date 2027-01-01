@@ -73,7 +73,7 @@ namespace DivineGodMod
                 return null;
             }
 
-            ApplyScale(actor, deity.Scale, deityId);
+            ApplyScale(actor, deity.Scale * DivineVisuals.RankScale(deity.GodRank), deityId);
 
             for (int i = 0; i < deity.TraitIds.Count; i++)
             {
@@ -83,6 +83,15 @@ namespace DivineGodMod
             if (!string.IsNullOrEmpty(deity.VisualFormTrait) && (!deity.VisualFormOnlyOnFallback || usedFallback))
             {
                 AddTrait(actor, deity.VisualFormTrait, deityId);
+            }
+
+            try
+            {
+                DivineAttributes.SetAttributes(actor, deity);
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Attribute setup skipped for " + deityId + ": " + e.Message);
             }
 
             CombatGodsBridge.Apply(actor, deity);
@@ -132,6 +141,8 @@ namespace DivineGodMod
             try
             {
                 actor.setName(deity.DisplayName, false);
+                Main.LogInfo("Summoned " + deityId + " at (" + spawnTile.pos.x + ", " + spawnTile.pos.y
+                    + ") actor id=" + actor.id);
             }
             catch (Exception e)
             {

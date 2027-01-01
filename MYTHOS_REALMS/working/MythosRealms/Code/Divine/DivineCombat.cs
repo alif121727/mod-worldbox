@@ -148,6 +148,14 @@ namespace DivineGodMod
                 state.LastAura = now;
 
                 int enemies = ApplyAura(actor, deity, center);
+                try
+                {
+                    string element = DivineAttributes.PrimaryElement(actor);
+                    DivineVisuals.Aura(actor, DragonkinVisual.GetAuraColor(element), (int)RankOf(deity));
+                }
+                catch (Exception)
+                {
+                }
                 if (enemies > 0)
                 {
                     state.Favor = Math.Min(5, state.Favor + 1);

@@ -108,6 +108,7 @@ namespace DivineGodMod
                         Actor attacker = self != null ? self.a : null;
                         Actor victim = target != null ? target.a : null;
                         DragonkinVisual.ApplyAttackVisual(attacker, victim, elementId);
+                        DragonkinSkills.OnAttack(attacker, victim, elementId);
                         if (capturedRank.Id == DragonkinRanks.God)
                         {
                             DragonGodVisual.ApplyAttack(attacker, victim, elementId);

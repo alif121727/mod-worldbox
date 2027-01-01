@@ -6,6 +6,13 @@ quests and rise to Legendary Hero, dungeons appear in the wilds, and kingdoms ra
 royal citadels as they grow.
 
 
+## Attribute and animation system (v3.7.0)
+- Every deity and every Dragonkin rank now stores STR, AGI, VIT, INT, WIS, CHA and fourteen elemental affinities.
+- Skill damage follows `base x (1 + element/100) x rankFactor x (1 + INT/100) x critical x ultimate`.
+- Critical chance comes from AGI, status duration from WIS, and physical skills use STR instead of INT.
+- Deity forms keep their native WorldBox animation container. The old static one-frame sprite override was removed, so idle, walk, attack, cast, and death animations play normally.
+- Deities are differentiated by native body tint, mythos colors, hats, capes, rank scale, and a visible element-colored aura pulse.
+
 ## Dragonkin bodies and mounts (v3.7.1)
 - Dragonkin ranks use the hand-drawn Game Of Dragons red-dragon frames (idle, walk, fly, bite attack, death) bundled under
   `GameResources/actors_special/divine_fallback/`. If those frames cannot be loaded, the mod falls back to the native

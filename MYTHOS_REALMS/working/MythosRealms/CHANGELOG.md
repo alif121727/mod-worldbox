@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.7.0 — Attribute scaling and native deity animation
+
+- Added `DivineAttributeData` and `DivineAttributes`: STR, AGI, VIT, INT, WIS, CHA plus fourteen elemental affinities for every deity and Dragonkin rank.
+- Skill damage now scales from element affinity, INT or STR, rank factor, critical chance from AGI, and ultimate multiplier. Zeus lightning now resolves to the documented 1,170 damage before critical.
+- Added AGI critical chance, WIS status duration, and physical/magical stat selection.
+- Added `DivineAttributeUI` tooltips on summon powers.
+- Removed the one-frame `get_override_sprite` deity forms; deity bodies now use their cloned native animation container and `DivineLooks` palette/hat/cape data.
+- Added `DragonkinAnimations`, an eight-state frame selector for idle, walk, fly, attack, cast, roar, hurt, death, and evolve.
+- Added `DragonkinSkills`, three attribute-scaled attacks per affinity plus an ultimate, with area, chain, heal, status, and terrain effects.
+- Dragonkin evolution refreshes attributes and plays the evolve animation; shapeshifting refreshes the body scale and plays a transform burst.
+- Deity auras now draw a visible element-colored ring and motes; attack effects log the scaled damage used.
+- Verified with the offline `mcs` harness against the publicized WorldBox assembly: 0 compile errors.
+
 ## 3.7.1 — Dragonkin runtime fixes
 
 - Mount bonds now tick even before the first visual effect creates the visual root, so riders can bond from world start.

@@ -91,8 +91,7 @@ namespace DivineGodMod
                         continue;
                     }
 
-                    Sprite sprite = DeitySprite(deity, i);
-                    Configure(form, formId, sprite);
+                    Configure(form, formId);
                     AssetManager.actor_library.add(form);
                     InvalidateLibrary();
                     LM.AddToCurrentLocale(formId, deity.DisplayName);
@@ -154,14 +153,17 @@ namespace DivineGodMod
             return Prefix + deityId;
         }
 
-        private static void Configure(ActorAsset form, string formId, Sprite sprite)
+        private static void Configure(ActorAsset form, string formId)
         {
             form.id = formId;
             form.name_locale = formId;
-            form.has_override_sprite = true;
-            form.get_override_sprite = actor => sprite;
-            form.has_override_avatar_frames = true;
-            form.get_override_avatar_frames = actor => new[] { sprite };
+            // Keep the cloned species' native animation container. A static
+            // one-frame override made every deity look like a human reskin and
+            // removed idle, walk, attack, and death animation entirely.
+            form.has_override_sprite = false;
+            form.get_override_sprite = null;
+            form.has_override_avatar_frames = false;
+            form.get_override_avatar_frames = null;
             form.animation_walk_speed = 8f;
             form.need_colored_sprite = false;
             form.use_phenotypes = false;
@@ -172,8 +174,6 @@ namespace DivineGodMod
             form.can_evolve_into_new_species = false;
             form.evolution_id = "";
             form.needs_to_be_explored = false;
-            form.has_override_avatar_frames = true;
-            form.has_override_sprite = true;
         }
 
         private static void InvalidateLibrary()

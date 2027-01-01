@@ -94,6 +94,8 @@ namespace DivineGodMod
                 Main.LogWarning("Dragonkin look skipped: " + e.Message);
             }
             DragonkinClan.Assign(actor);
+            DivineAttributes.SetDragonkin(actor, rank.Id, element.Id);
+            DragonkinAnimations.TriggerRoar(actor);
             DragonkinEvolution.Register(actor);
             DragonkinSuzerain.RegisterVassalKingdom(rank.KingdomId);
             if (rank.Id == DragonkinRanks.God || rank.Id == DragonkinRanks.King)
@@ -130,7 +132,8 @@ namespace DivineGodMod
             {
                 AddTrait(actor, DragonkinTraits.RaceTraitId);
                 AddTrait(actor, DragonkinTraits.ShapeshiftTraitId);
-                Main.LogInfo("Dragonkin " + actor.id + " shapeshifted to " + form);
+                Main.LogInfo("Dragonkin " + actor.id + " shapeshifted to " + form
+                    + " (scale=" + DragonkinManager.ScaleForForm(form, DragonkinVisual.RankOf(actor)) + ")");
             }
             return ok;
         }

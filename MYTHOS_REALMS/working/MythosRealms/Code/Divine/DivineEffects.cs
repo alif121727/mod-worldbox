@@ -28,6 +28,10 @@ namespace DivineGodMod
                     ZeusFatherOfGods.OnAttack(attacker, victim);
                 }
 
+                string element = DivineAttributes.PrimaryElement(attacker);
+                float scaled = DivineAttributes.CalculateSkillDamage(attacker, element, 100f, 1f, true);
+                Main.LogInfo("Skill scaling: " + deity.DeityId + " " + element + " damage="
+                    + scaled.ToString("F0") + " (base 100)");
                 switch (deity.AttackEffect)
                 {
                     case DivineAttackEffect.Lightning:
@@ -37,7 +41,7 @@ namespace DivineGodMod
                         SpawnProjectile(attacker, victim, deity.ProjectileId);
                         return true;
                     case DivineAttackEffect.AreaBlast:
-                        AreaBlast(center, 3f, deity.DamageBonus, attacker);
+                        AreaBlast(center, 3f, scaled, attacker);
                         return true;
                     case DivineAttackEffect.Status:
                         ApplyStatus(victim, deity.StatusId);
@@ -45,7 +49,7 @@ namespace DivineGodMod
                     case DivineAttackEffect.Multi:
                         LightningStrike(center, 1, attacker);
                         SpawnProjectile(attacker, victim, deity.ProjectileId);
-                        AreaBlast(center, 2f, deity.DamageBonus, attacker);
+                        AreaBlast(center, 2f, scaled, attacker);
                         return true;
                     case DivineAttackEffect.DragonBreath:
                         DragonBreath(attacker, center);
@@ -212,6 +216,23 @@ namespace DivineGodMod
                 }
 
                 MapBox.spawnLightningBig(center, scale, source);
+                if (damage > 0f)
+                {
+                    foreach (Actor other in Finder.getUnitsFromChunk(center, 1, radius))
+                    {
+                        if (other == null || other == source || !other.isAlive())
+                        {
+                            continue;
+                        }
+                        if (source != null && other.kingdom != null && source.kingdom == other.kingdom)
+                        {
+                            continue;
+                        }
+                        other.getHit(damage, true, AttackType.Divine, source, false, false, true);
+                        DivineScreenEffects.DamageNumber(other, damage, DragonkinVisual.GetAuraColor(
+                            DragonkinVisual.ElementOf(source)));
+                    }
+                }
             }
             catch (Exception e)
             {

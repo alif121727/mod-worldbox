@@ -28,6 +28,9 @@ namespace DivineGodMod
         public static void Reset()
         {
             try { DragonkinEvolution.Reset(); } catch (Exception) { }
+            try { DragonkinAnimations.Reset(); } catch (Exception) { }
+            try { DragonkinSkills.Reset(); } catch (Exception) { }
+            try { DivineAttributes.Reset(); } catch (Exception) { }
             try { DivineWorship.Reset(); } catch (Exception) { }
             try { DivineBlessing.Reset(); } catch (Exception) { }
             try { TempleSystem.Reset(); } catch (Exception) { }

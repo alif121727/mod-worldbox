@@ -162,6 +162,15 @@ namespace DivineGodMod
                 actor.setAsset(form);
                 actor.addTrait(TraitId);
                 actor.addTrait(LineageTraitId);
+                float formScale = ScaleForForm(sourceId, DragonkinVisual.RankOf(actor));
+                try
+                {
+                    actor.setActorScale(formScale);
+                }
+                catch (Exception scaleError)
+                {
+                    Main.LogWarning("Dragonkin form scale skipped: " + scaleError.Message);
+                }
                 try
                 {
                     string rankId = DragonkinVisual.RankOf(actor);
@@ -174,8 +183,9 @@ namespace DivineGodMod
                 {
                     Main.LogWarning("Dragonkin shifted look skipped: " + e.Message);
                 }
+                TransformFx(actor);
                 Main.LogInfo("Dragonkin shifted: " + actor.getName() + " -> " + formId
-                    + " (source=" + sourceId + ", race=dragon)");
+                    + " (scale=" + formScale + ", source=" + sourceId + ", race=dragon)");
                 return true;
             }
             catch (Exception e)
@@ -207,7 +217,29 @@ namespace DivineGodMod
                 actor.setAsset(dragon);
                 actor.addTrait(TraitId);
                 actor.addTrait(LineageTraitId);
-                Main.LogInfo("Dragonkin shifted: " + actor.getName() + " -> dragon (native body)");
+                float dragonScale = ScaleForForm("dragon", DragonkinVisual.RankOf(actor));
+                try
+                {
+                    actor.setActorScale(dragonScale);
+                }
+                catch (Exception scaleError)
+                {
+                    Main.LogWarning("Dragonkin dragon scale skipped: " + scaleError.Message);
+                }
+                try
+                {
+                    string rankId = DragonkinVisual.RankOf(actor);
+                    if (!string.IsNullOrEmpty(rankId))
+                    {
+                        DivineLooks.ApplyDragonkin(actor, rankId);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Main.LogWarning("Dragon shift look skipped: " + e.Message);
+                }
+                TransformFx(actor);
+                Main.LogInfo("Dragonkin shifted: " + actor.getName() + " -> dragon (scale=" + dragonScale + ", native body)");
                 return true;
             }
             catch (Exception e)
@@ -215,6 +247,56 @@ namespace DivineGodMod
                 Main.LogWarning("Dragonkin shift to native dragon failed: " + e.Message);
                 return false;
             }
+        }
+
+        private static void TransformFx(Actor actor)
+        {
+            try
+            {
+                DragonkinAnimations.TriggerEvolve(actor);
+                if (actor != null && actor.current_tile != null)
+                {
+                    string element = DragonkinVisual.ElementOf(actor);
+                    DivineVisuals.DragonkinHit(new Vector2(actor.current_tile.pos.x, actor.current_tile.pos.y),
+                        DragonkinVisual.GetBreathColor(element));
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Dragon transform visual skipped: " + e.Message);
+            }
+        }
+
+        public static float ScaleForForm(string sourceId, string rankId)
+        {
+            string form = (sourceId ?? string.Empty).ToLowerInvariant();
+            if (form == "human" || form == "elf" || form == "dwarf" || form == "orc"
+                || form == "snake" || form == HybridSpeciesId || form == "dragonkin_hybrid")
+            {
+                return 1f;
+            }
+            if (form == "demon")
+            {
+                return 1.2f;
+            }
+            DragonkinRankDef rank = DragonkinRanks.Get(rankId);
+            return rank != null ? rank.Scale : 1f;
+        }
+
+        public static float ScaleForCurrentForm(Actor actor, string rankId)
+        {
+            if (actor == null || actor.asset == null)
+            {
+                return ScaleForForm("dragon", rankId);
+            }
+            string id = actor.asset.id;
+            if (id == FormId("human") || id == FormId("elf") || id == FormId("orc")
+                || id == FormId("dwarf") || id == FormId("snake") || id == HybridSpeciesId)
+            {
+                return 1f;
+            }
+            DragonkinRankDef rank = DragonkinRanks.Get(rankId);
+            return rank != null ? rank.Scale : 1f;
         }
 
         public static string FormId(string sourceId)

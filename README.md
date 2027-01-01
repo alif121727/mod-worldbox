@@ -1,6 +1,11 @@
 # mod-worldbox — Divine God Mod
 
-**Download:** [DivineGodMod-2.9.1.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.9.1/DivineGodMod-2.9.1.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.9.1)
+> The active 3.7.0 source tree is in `MYTHOS_REALMS/working/MythosRealms/`.
+> The top-level `DivineGodMod/` folder is the legacy 2.9.1 standalone build and is kept for reference.
+> Version 3.7.0 adds attribute-scaled divine and Dragonkin skills, native deity animation containers,
+> Dragonkin state-machine animation, and shapeshift/evolution visuals.
+
+**Legacy download:** [DivineGodMod-2.9.1.zip](https://github.com/alif121727/mod-worldbox/releases/download/v2.9.1/DivineGodMod-2.9.1.zip) · [halaman rilis](https://github.com/alif121727/mod-worldbox/releases/tag/v2.9.1)
 
 Mod **NeoModLoader (NML)** untuk WorldBox yang menambahkan **75 dewa** dari
 mitologi dunia dan fiksi: **46 dewa baik** dan **29 dewa jahat** yang

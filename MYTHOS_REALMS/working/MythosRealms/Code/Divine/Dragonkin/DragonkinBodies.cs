@@ -18,13 +18,35 @@ namespace DivineGodMod
         private const string SnakeSource = "snake";
         private const string FallbackPath = "actors_special/divine_fallback";
 
-        private sealed class FrameSet
+        internal sealed class FrameSet
         {
             public Sprite[] Walk;
             public Sprite[] Idle;
             public Sprite[] Fly;
             public Sprite[] Attack;
             public Sprite[] Death;
+            public Sprite[] Cast;
+            public Sprite[] Breath;
+            public Sprite[] BreathFly;
+            public Sprite[] Roar;
+            public Sprite[] TakeOff;
+            public Sprite[] Land;
+            public Sprite[] Sleep;
+            public Sprite[] Hurt;
+            public Sprite[] Evolve;
+        }
+
+        public static void Reset()
+        {
+            FrameCache.Clear();
+            TintCache.Clear();
+            LoggedTints.Clear();
+            BaseCache.Clear();
+            _gameFrames = null;
+            _gameLoaded = false;
+            _fallbackLogged = false;
+            _gameFallbackLogged = false;
+            _tintUnavailableLogged = false;
         }
 
         private static FrameSet _gameFrames;
@@ -124,37 +146,7 @@ namespace DivineGodMod
             {
                 return null;
             }
-
-            Sprite[] frames = set.Idle;
-            float speed = 3f;
-            if (actor != null)
-            {
-                if (!actor.isAlive() && !IsEmpty(set.Death))
-                {
-                    frames = set.Death;
-                    speed = 6f;
-                }
-                else if (actor.has_attack_target && !IsEmpty(set.Attack))
-                {
-                    frames = set.Attack;
-                    speed = 12f;
-                }
-                else if ((actor.isFlying() || IsHighRank(actor)) && !IsEmpty(set.Fly))
-                {
-                    frames = set.Fly;
-                    speed = 8f;
-                }
-                else if (actor.is_moving)
-                {
-                    frames = set.Walk;
-                    speed = 8f;
-                }
-            }
-            if (IsEmpty(frames))
-            {
-                frames = set.Walk;
-            }
-            return AnimationHelper.getSpriteFromList(actor != null ? actor.GetHashCode() : 0, frames, speed);
+            return DragonkinAnimations.Frame(actor, set);
         }
 
         private static bool IsHighRank(Actor actor)
@@ -233,7 +225,16 @@ namespace DivineGodMod
                 Idle = TintFrames(idle, element, source, "idle", tint, variant),
                 Fly = TintFrames(frames.Fly, element, source, "fly", tint, variant),
                 Attack = TintFrames(frames.Attack, element, source, "attack", tint, variant),
-                Death = TintFrames(frames.Death, element, source, "death", tint, variant)
+                Death = TintFrames(frames.Death, element, source, "death", tint, variant),
+                Cast = TintFrames(frames.Cast, element, source, "cast", tint, variant),
+                Breath = TintFrames(frames.Breath, element, source, "breath", tint, variant),
+                BreathFly = TintFrames(frames.BreathFly, element, source, "breath_fly", tint, variant),
+                Roar = TintFrames(frames.Roar, element, source, "roar", tint, variant),
+                TakeOff = TintFrames(frames.TakeOff, element, source, "take_off", tint, variant),
+                Land = TintFrames(frames.Land, element, source, "land", tint, variant),
+                Sleep = TintFrames(frames.Sleep, element, source, "sleep", tint, variant),
+                Hurt = TintFrames(frames.Hurt, element, source, "hurt", tint, variant),
+                Evolve = TintFrames(frames.Evolve, element, source, "evolve", tint, variant)
             };
             FrameCache[key] = tinted;
             return tinted;
@@ -321,23 +322,42 @@ namespace DivineGodMod
                 AnimationContainerUnit container = ActorAnimationLoader.getAnimationContainer(path, source);
                 Sprite[] walk = ReadFrames(ReadMember(container, "walking"));
                 Sprite[] idle = ReadFrames(ReadMember(container, "idle"));
-                if (IsEmpty(walk))
-                {
-                    walk = idle;
-                }
-                if (IsEmpty(idle))
-                {
-                    idle = walk;
-                }
-                if (!IsEmpty(walk))
-                {
-                    return new FrameSet { Walk = walk, Idle = idle };
-                }
+                Sprite[] swimming = ReadFrames(ReadMember(container, "swimming"));
+                FrameSet set = new FrameSet { Walk = walk, Idle = idle, Fly = swimming };
 
                 Sprite[] all = SpriteTextureLoader.getSpriteList(path);
                 if (!IsEmpty(all))
                 {
-                    return new FrameSet { Walk = all, Idle = all };
+                    FrameSet named = GroupByName(all);
+                    if (named != null)
+                    {
+                        if (IsEmpty(set.Walk)) set.Walk = named.Walk;
+                        if (IsEmpty(set.Idle)) set.Idle = named.Idle;
+                        if (IsEmpty(set.Fly)) set.Fly = named.Fly;
+                        if (IsEmpty(set.Attack)) set.Attack = named.Attack;
+                        if (IsEmpty(set.Death)) set.Death = named.Death;
+                        if (IsEmpty(set.Cast)) set.Cast = named.Cast;
+                        if (IsEmpty(set.Breath)) set.Breath = named.Breath;
+                        if (IsEmpty(set.BreathFly)) set.BreathFly = named.BreathFly;
+                        if (IsEmpty(set.Roar)) set.Roar = named.Roar;
+                        if (IsEmpty(set.TakeOff)) set.TakeOff = named.TakeOff;
+                        if (IsEmpty(set.Land)) set.Land = named.Land;
+                        if (IsEmpty(set.Sleep)) set.Sleep = named.Sleep;
+                        if (IsEmpty(set.Hurt)) set.Hurt = named.Hurt;
+                        if (IsEmpty(set.Evolve)) set.Evolve = named.Evolve;
+                    }
+                    if (IsEmpty(set.Walk))
+                    {
+                        set.Walk = all;
+                    }
+                    if (IsEmpty(set.Idle))
+                    {
+                        set.Idle = set.Walk;
+                    }
+                }
+                if (!IsEmpty(set.Walk))
+                {
+                    return set;
                 }
             }
             catch (Exception e)
@@ -345,6 +365,84 @@ namespace DivineGodMod
                 Main.LogWarning("Dragonkin frame load failed for " + speciesId + ": " + e.Message);
             }
             return null;
+        }
+
+        private static FrameSet GroupByName(Sprite[] all)
+        {
+            if (all == null || all.Length == 0)
+            {
+                return null;
+            }
+            List<Sprite> idle = new List<Sprite>();
+            List<Sprite> walk = new List<Sprite>();
+            List<Sprite> fly = new List<Sprite>();
+            List<Sprite> attack = new List<Sprite>();
+            List<Sprite> death = new List<Sprite>();
+            List<Sprite> cast = new List<Sprite>();
+            List<Sprite> breath = new List<Sprite>();
+            List<Sprite> breathFly = new List<Sprite>();
+            List<Sprite> roar = new List<Sprite>();
+            List<Sprite> takeOff = new List<Sprite>();
+            List<Sprite> land = new List<Sprite>();
+            List<Sprite> sleep = new List<Sprite>();
+            for (int i = 0; i < all.Length; i++)
+            {
+                Sprite sprite = all[i];
+                if (sprite == null)
+                {
+                    continue;
+                }
+                string n = sprite.name.ToLowerInvariant();
+                if (n.Contains("take_off") || n.Contains("takeoff")) takeOff.Add(sprite);
+                else if (n.Contains("breath_fly")) breathFly.Add(sprite);
+                else if (n.Contains("breath")) breath.Add(sprite);
+                else if (n.Contains("land_attack") || n.Contains("attack") || n.Contains("bite")) attack.Add(sprite);
+                else if (n.Contains("death")) death.Add(sprite);
+                else if (n.Contains("landing") || n.Contains("land")) land.Add(sprite);
+                else if (n.Contains("sleep")) sleep.Add(sprite);
+                else if (n.Contains("roar")) roar.Add(sprite);
+                else if (n.Contains("cast")) cast.Add(sprite);
+                else if (n.Contains("fly")) fly.Add(sprite);
+                else if (n.Contains("slide") || n.Contains("walk") || n.Contains("move")) walk.Add(sprite);
+                else if (n.Contains("idle")) idle.Add(sprite);
+            }
+            FrameSet set = new FrameSet
+            {
+                Idle = Sort(idle),
+                Walk = Sort(walk),
+                Fly = Sort(fly),
+                Attack = Sort(attack),
+                Death = Sort(death),
+                Cast = Sort(cast),
+                Breath = Sort(breath),
+                BreathFly = Sort(breathFly),
+                Roar = Sort(roar),
+                TakeOff = Sort(takeOff),
+                Land = Sort(land),
+                Sleep = Sort(sleep)
+            };
+            if (IsEmpty(set.Walk) && !IsEmpty(set.Idle)) set.Walk = set.Idle;
+            if (IsEmpty(set.Idle) && !IsEmpty(set.Walk)) set.Idle = set.Walk;
+            if (IsEmpty(set.Attack)) set.Attack = set.Breath;
+            if (IsEmpty(set.Cast)) set.Cast = set.Roar;
+            if (IsEmpty(set.Breath)) set.Breath = set.Attack;
+            if (IsEmpty(set.BreathFly)) set.BreathFly = set.Breath;
+            if (IsEmpty(set.Hurt)) set.Hurt = set.Roar;
+            if (IsEmpty(set.Evolve)) set.Evolve = set.Roar;
+            return set;
+        }
+
+        private static Sprite[] Sort(List<Sprite> frames)
+        {
+            if (frames == null || frames.Count == 0)
+            {
+                return null;
+            }
+            frames.Sort(delegate(Sprite a, Sprite b)
+            {
+                return string.CompareOrdinal(a != null ? a.name : string.Empty, b != null ? b.name : string.Empty);
+            });
+            return frames.ToArray();
         }
 
         private static FrameSet GameFrames()
@@ -361,6 +459,15 @@ namespace DivineGodMod
                 Sprite[] fly = LoadSprites(FallbackPath + "/fly");
                 Sprite[] attack = LoadSprites(FallbackPath + "/bite_attack");
                 Sprite[] death = LoadSprites(FallbackPath + "/death");
+                Sprite[] breath = LoadSprites(FallbackPath + "/fire_breath_land");
+                Sprite[] breathFly = LoadSprites(FallbackPath + "/fire_breath_fly");
+                Sprite[] roar = LoadSprites(FallbackPath + "/roar");
+                Sprite[] takeOff = LoadSprites(FallbackPath + "/take_off");
+                Sprite[] land = LoadSprites(FallbackPath + "/land");
+                Sprite[] sleep = LoadSprites(FallbackPath + "/sleep");
+                Sprite[] cast = LoadSprites(FallbackPath + "/roar");
+                Sprite[] hurt = LoadSprites(FallbackPath + "/roar");
+                Sprite[] evolve = LoadSprites(FallbackPath + "/roar");
                 if (IsEmpty(walk) && IsEmpty(idle))
                 {
                     if (!_gameFallbackLogged)
@@ -383,9 +490,21 @@ namespace DivineGodMod
                     Walk = walk,
                     Idle = idle,
                     Fly = fly,
-                    Attack = attack,
-                    Death = death
+                    Attack = IsEmpty(attack) ? breath : attack,
+                    Death = death,
+                    Cast = IsEmpty(cast) ? attack : cast,
+                    Breath = IsEmpty(breath) ? attack : breath,
+                    BreathFly = IsEmpty(breathFly) ? breath : breathFly,
+                    Roar = roar,
+                    TakeOff = takeOff,
+                    Land = land,
+                    Sleep = sleep,
+                    Hurt = hurt,
+                    Evolve = evolve
                 };
+                Main.LogInfo("Dragonkin animation frames: idle=" + Count(idle) + " walk=" + Count(walk)
+                    + " fly=" + Count(fly) + " attack=" + Count(attack) + " breath=" + Count(breath)
+                    + " roar=" + Count(roar) + " death=" + Count(death));
                 Main.LogInfo("Dragonkin animation initialized with Game Of Dragons sprites.");
                 return _gameFrames;
             }
@@ -393,6 +512,20 @@ namespace DivineGodMod
             {
                 return null;
             }
+        }
+
+        private static int Count(Sprite[] frames)
+        {
+            if (frames == null)
+            {
+                return 0;
+            }
+            int n = 0;
+            for (int i = 0; i < frames.Length; i++)
+            {
+                if (frames[i] != null) n++;
+            }
+            return n;
         }
 
         private static Sprite[] LoadSprites(string path)

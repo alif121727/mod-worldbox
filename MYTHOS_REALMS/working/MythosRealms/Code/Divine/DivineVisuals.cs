@@ -40,6 +40,21 @@ namespace DivineGodMod
             }
         }
 
+        public static float RankScale(string rankId)
+        {
+            switch (rankId)
+            {
+                case "father_of_gods": return 1.65f;
+                case "outer_god": return 1.85f;
+                case "primordial": return 1.75f;
+                case "sovereign": return 1.55f;
+                case "major": return 1.40f;
+                case "strong": return 1.25f;
+                case "lesser": return 1.12f;
+                default: return 1f;
+            }
+        }
+
         public static void Clear()
         {
             for (int i = 0; i < Live.Count; i++)
@@ -419,6 +434,38 @@ namespace DivineGodMod
                 p.VZ = UnityEngine.Random.Range(0.4f, 1.5f);
                 p.Gravity = 1.2f;
                 p.Color(breath, aura, new Color(aura.r, aura.g, aura.b, 0f));
+            }
+        }
+
+        /// <summary>Small persistent-looking pulse drawn every aura tick.</summary>
+        public static void Aura(Actor actor, Color color, int rank)
+        {
+            if (actor == null || actor.current_tile == null)
+            {
+                return;
+            }
+            try
+            {
+                EnsureArt();
+                Vector2 at = ToWorld(actor.current_tile, actor);
+                SpawnRing(at, color, 1.4f + rank * 0.12f, 0.5f, 1.2f, 0f, -0.05f, "EffectsBack");
+                for (int i = 0; i < 4 + rank; i++)
+                {
+                    float angle = UnityEngine.Random.Range(0f, 360f);
+                    Vector2 dir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
+                    Particle p = Spawn(_mote, at + dir * UnityEngine.Random.Range(0.2f, 0.9f),
+                        UnityEngine.Random.Range(0.5f, 0.9f), 1.0f, "EffectsTop");
+                    if (p == null)
+                    {
+                        continue;
+                    }
+                    p.Vel = dir * UnityEngine.Random.Range(0.3f, 0.8f);
+                    p.VZ = UnityEngine.Random.Range(0.4f, 1.2f);
+                    p.Color(Color.Lerp(color, Color.white, 0.35f), new Color(color.r, color.g, color.b, 0f));
+                }
+            }
+            catch (Exception)
+            {
             }
         }
 
