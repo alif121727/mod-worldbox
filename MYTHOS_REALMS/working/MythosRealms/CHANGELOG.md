@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.7.2 — Dragon God, persistence, config, and state APIs
+
+- Dragon God target stats are now 38,000 health, 450 damage, and 16x damage multiplier, with a balance trait that offsets the shared core/race/wing traits.
+- Added six unlimited Dragon God skills with dedicated power buttons: Cataclysm Breath, Divine Roar, Dragon God Wrath, Creation Roar, Oblivion Domain, and Dragon God Judgment.
+- Added `BroodManager` for superior brood and matriarch spawning plus live matriarch checks.
+- Added `TiamatManager` dragon-form cycling, brood awakening on summon, and matriarch succession on death.
+- Added `config.json` for evolution, Dragonkin names, visuals, persistence, performance budget, and visual LOD.
+- Added state getters/setters for worship points, triggered events, active prophecies, dropped artifacts, evolution counters, clans, mount bonds, and pending Outer God respawns.
+- Artifact drops now go to the nearest living unit as loot; the old dead-owner grant was removed.
+- Added procedural crowns, halos, robes, and weapons for deities, with no 3D geometry or new ActorAsset race.
+- Added particle pooling, camera-distance LOD, and subsystem timing under a configurable budget.
+- Added save/load persistence under `Application.persistentDataPath`, keyed to the current world.
+- Added `docs/RISIKO-DAN-ASUMSI-3.7.2.md` with accepted limitations and unverified APIs.
+- Verified with `mcs` against `Assembly-CSharp-Publicized.dll` and `NeoModLoader.dll`: 0 errors, 17 existing warnings.
+
 ## 3.7.1 — 34 new deities, gap clarification, self-audit
 
 - Added 34 deities: Poseidon, Hera, Demeter, Apollo, Aphrodite, Hephaestus, Dionysus, Hestia, Echidna, Frigg, Baldur, Njord, Heimdall, Skadi, Fenrir, Nidhogg, Horus, Thoth, Hathor, Sekhmet, Tsukuyomi, Raijin, Fujin, Ebisu, Ganesha, Durga, Hanuman, Lakshmi, Saraswati, Enlil, Enki, Ninhursag, Cernunnos, and Brigid.
