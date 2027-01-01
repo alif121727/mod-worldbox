@@ -108,7 +108,7 @@ namespace DivineGodMod
 
         /// <summary>
         /// Changes the actor's body to a Dragonkin form cloned from sourceId.
-        /// The clone always keeps race = dragon, so the unit remains Dragonkin.
+        /// The clone always keeps race = "dragon", so the unit remains Dragonkin.
         /// </summary>
         public static bool ShiftTo(Actor actor, string sourceId)
         {
