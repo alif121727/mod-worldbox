@@ -36,6 +36,24 @@ namespace DivineGodMod
             if (!Born.ContainsKey(actor.id)) Born[actor.id] = Time.unscaledTime;
         }
 
+        public static Dictionary<long, int> GetKills() { return new Dictionary<long, int>(Kills); }
+        public static Dictionary<long, float> GetBorn() { return new Dictionary<long, float>(Born); }
+        public static Dictionary<long, int> GetRituals() { return new Dictionary<long, int>(Rituals); }
+        public static HashSet<long> GetCreditedKills() { return new HashSet<long>(CreditedKills); }
+
+        public static void SetState(Dictionary<long, int> kills, Dictionary<long, float> born,
+            Dictionary<long, int> rituals, HashSet<long> credited)
+        {
+            Kills.Clear();
+            Born.Clear();
+            Rituals.Clear();
+            CreditedKills.Clear();
+            if (kills != null) foreach (KeyValuePair<long, int> p in kills) Kills[p.Key] = p.Value;
+            if (born != null) foreach (KeyValuePair<long, float> p in born) Born[p.Key] = p.Value;
+            if (rituals != null) foreach (KeyValuePair<long, int> p in rituals) Rituals[p.Key] = p.Value;
+            if (credited != null) foreach (long id in credited) CreditedKills.Add(id);
+        }
+
         public static void OnKill(Actor killer, Actor victim)
         {
             if (killer == null || victim == null) return;
@@ -114,8 +132,13 @@ namespace DivineGodMod
                 actor.addTrait(DragonkinTraits.DragonGodSkillsTraitId);
                 actor.addTrait(DragonkinTraits.DragonGodServantTraitId);
                 actor.addTrait(DragonkinTraits.DragonGodImmunityTraitId);
+                actor.addTrait(DragonkinTraits.DragonGodBalanceTraitId);
             }
             actor.setActorScale(DragonkinManager.ScaleForCurrentForm(actor, next));
+            if (nextRank.Id == DragonkinRanks.God)
+            {
+                DragonGodStats.Verify(actor);
+            }
             DivineAttributes.SetDragonkin(actor, next, element);
             DragonkinAnimations.TriggerEvolve(actor);
             if (actor.current_tile != null)

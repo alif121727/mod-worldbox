@@ -19,6 +19,36 @@ namespace DivineGodMod
             Y.Clear();
         }
 
+        public static Dictionary<string, float> GetPending()
+        {
+            return new Dictionary<string, float>(Pending);
+        }
+
+        public static Dictionary<string, int> GetX()
+        {
+            return new Dictionary<string, int>(X);
+        }
+
+        public static Dictionary<string, int> GetY()
+        {
+            return new Dictionary<string, int>(Y);
+        }
+
+        public static void SetPending(Dictionary<string, float> pending,
+            Dictionary<string, int> x, Dictionary<string, int> y)
+        {
+            Pending.Clear();
+            X.Clear();
+            Y.Clear();
+            if (pending == null) return;
+            foreach (KeyValuePair<string, float> pair in pending)
+            {
+                Pending[pair.Key] = pair.Value;
+                if (x != null && x.ContainsKey(pair.Key)) X[pair.Key] = x[pair.Key];
+                if (y != null && y.ContainsKey(pair.Key)) Y[pair.Key] = y[pair.Key];
+            }
+        }
+
         public static void Initialize()
         {
             Main.LogInfo("OuterGodManager initialized. Azathoth, Cthulhu, and Nyarlathotep are beyond death.");
@@ -51,7 +81,10 @@ namespace DivineGodMod
             {
                 string id = ready[i];
                 Pending.Remove(id);
-                WorldTile tile = World.world.GetTile(X[id], Y[id]);
+                int x, y;
+                X.TryGetValue(id, out x);
+                Y.TryGetValue(id, out y);
+                WorldTile tile = World.world.GetTile(x, y);
                 if (tile != null)
                 {
                     DivineSummoner.Summon(id, tile);

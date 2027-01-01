@@ -18,7 +18,7 @@ namespace DivineGodMod
 
         public static void Initialize()
         {
-            Main.LogInfo("DivineWorship initialized. 46 good deities tracked.");
+            Main.LogInfo("DivineWorship initialized. All deities are tracked.");
         }
 
         public static void Tick(float dt)
@@ -65,6 +65,21 @@ namespace DivineGodMod
             catch (Exception e)
             {
                 Main.LogWarning("Worship tick skipped: " + e.Message);
+            }
+        }
+
+        public static Dictionary<string, int> GetAllPoints()
+        {
+            return new Dictionary<string, int>(Points);
+        }
+
+        public static void SetAllPoints(Dictionary<string, int> points)
+        {
+            Points.Clear();
+            if (points == null) return;
+            foreach (KeyValuePair<string, int> pair in points)
+            {
+                if (!string.IsNullOrEmpty(pair.Key)) Points[pair.Key] = pair.Value;
             }
         }
 

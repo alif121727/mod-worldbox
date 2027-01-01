@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace DivineGodMod
 {
@@ -11,6 +12,8 @@ namespace DivineGodMod
     {
         private static readonly Dictionary<long, double> LastTransform = new Dictionary<long, double>();
         private static readonly Dictionary<long, double> LastKingdom = new Dictionary<long, double>();
+        private static Vector2 _lastSummonPosition;
+        private static bool _awakened;
         private static readonly string[] FormTraits = new string[]
         {
             "divine_tiamat_serpent",
@@ -20,10 +23,19 @@ namespace DivineGodMod
             "divine_tiamat_dragon_form"
         };
 
+        public static bool Awakened { get { return _awakened; } }
+
+        public static void SetAwakened(bool value)
+        {
+            _awakened = value;
+        }
+
         public static void Reset()
         {
             LastTransform.Clear();
             LastKingdom.Clear();
+            _awakened = false;
+            _lastSummonPosition = Vector2.zero;
         }
 
         public static void Register(Actor actor)
@@ -31,6 +43,58 @@ namespace DivineGodMod
             if (actor != null)
             {
                 Main.LogInfo("Tiamat registered: actor id=" + actor.id);
+            }
+        }
+
+        public static void OnTiamatSummoned(Vector2 position)
+        {
+            _lastSummonPosition = position;
+            try
+            {
+                string[] affinities = { "void", "shadow", "poison", "fire", "ice" };
+                int count = Randy.randomInt(5, 11);
+                for (int i = 0; i < count; i++)
+                {
+                    Vector2 at = position + new Vector2(
+                        Randy.randomFloat(-3f, 3f), Randy.randomFloat(-3f, 3f));
+                    BroodManager.SpawnBrood(BroodManager.SuperiorId,
+                        affinities[Randy.randomInt(0, affinities.Length)], at, true);
+                }
+                if (!BroodManager.HasMatriarch())
+                {
+                    BroodManager.SpawnBrood(BroodManager.MatriarchId, "void",
+                        position + new Vector2(2f, 0f), true);
+                }
+                _awakened = true;
+                Main.LogInfo("Tiamat awakened: " + count + " superior broods answer the mother's call");
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Tiamat brood awakening skipped: " + e.Message);
+            }
+        }
+
+        public static void OnTiamatKilled(Actor actor)
+        {
+            if (actor == null)
+            {
+                return;
+            }
+            Vector2 at = actor.current_tile != null
+                ? new Vector2(actor.current_tile.pos.x, actor.current_tile.pos.y)
+                : _lastSummonPosition;
+            try
+            {
+                if (BroodManager.HasMatriarch())
+                {
+                    BroodManager.SpawnBrood(BroodManager.MatriarchId, "void",
+                        at + new Vector2(1f, 0f), true);
+                    Main.LogInfo("Tiamat has fallen. The Brood Matriarch rises in her place.");
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Tiamat death brood skipped: " + e.Message);
             }
         }
 

@@ -6,6 +6,19 @@ quests and rise to Legendary Hero, dungeons appear in the wilds, and kingdoms ra
 royal citadels as they grow.
 
 
+## v3.7.2 additions
+
+- Dragon God target stats: 38,000 health, 450 damage, 16x damage multiplier.
+- Six unlimited Dragon God skills with dedicated power buttons: Cataclysm Breath, Divine Roar, Dragon God Wrath,
+  Creation Roar, Oblivion Domain, and Dragon God Judgment.
+- Persistent brood manager, Tiamat dragon-form manager, and matriarch succession.
+- `config.json` toggles evolution, Dragonkin names, visuals, persistence, performance budget, and visual LOD.
+- Worship points, triggered events, active prophecies, and dropped artifacts can be captured and restored.
+- Artifact drops are looted by the nearest living unit.
+- Procedural crowns, halos, robes, and weapons mark deities; no 3D geometry or new ActorAsset race is created.
+- Save/load persistence stores mod counters under `Application.persistentDataPath`.
+- See `docs/RISIKO-DAN-ASUMSI-3.7.2.md` for unverified APIs and accepted limitations.
+
 ## Attribute and animation system (v3.7.1)
 - Every deity and every Dragonkin rank now stores STR, AGI, VIT, INT, WIS, CHA and fourteen elemental affinities.
 - Skill damage follows `base x (1 + element/100) x rankFactor x (1 + INT/100) x critical x ultimate`.

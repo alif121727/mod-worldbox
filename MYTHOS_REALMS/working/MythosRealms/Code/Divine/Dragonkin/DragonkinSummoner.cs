@@ -57,6 +57,7 @@ namespace DivineGodMod
                 AddTrait(actor, DragonkinTraits.DragonGodSkillsTraitId);
                 AddTrait(actor, DragonkinTraits.DragonGodServantTraitId);
                 AddTrait(actor, DragonkinTraits.DragonGodImmunityTraitId);
+                AddTrait(actor, DragonkinTraits.DragonGodBalanceTraitId);
             }
             if (rank.Id != DragonkinRanks.Half)
             {
@@ -64,10 +65,12 @@ namespace DivineGodMod
                 AddTrait(actor, DragonkinTraits.ShapeshiftTraitId);
             }
 
+            string uniqueName = DragonkinNames.GetUniqueName(element.Id, rank.Id, actor.id);
             try
             {
                 actor.setActorScale(rank.Scale);
-                actor.setName(rank.DisplayName + " — " + element.DisplayName, false);
+                actor.setName(uniqueName, false);
+                Main.LogInfo("Dragonkin name assigned: " + uniqueName);
             }
             catch (Exception e)
             {
@@ -105,6 +108,7 @@ namespace DivineGodMod
 
             if (rank.Id == DragonkinRanks.God)
             {
+                DragonGodStats.Verify(actor);
                 DragonGodVisual.ApplySummon(actor, element.Id);
                 DivineEventManager.OnDragonGodSummoned();
             }
@@ -112,8 +116,9 @@ namespace DivineGodMod
             {
                 DragonkinVisual.ApplySummonVisual(new Vector2(tile.pos.x, tile.pos.y), rank.Id, element.Id);
             }
-            Main.LogInfo("Dragonkin summoned: " + rank.DisplayName + " — " + element.DisplayName
-                + " at (" + tile.pos.x + "," + tile.pos.y + ") actor id=" + actor.id);
+            Main.LogInfo("Dragonkin spawned: " + uniqueName + " (rank=" + rank.Id
+                + ", affinity=" + element.Id + ") at (" + tile.pos.x + "," + tile.pos.y
+                + ") actor id=" + actor.id);
             return actor;
         }
 

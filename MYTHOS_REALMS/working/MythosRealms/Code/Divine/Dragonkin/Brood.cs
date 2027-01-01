@@ -45,6 +45,10 @@ namespace DivineGodMod
                 All.Add(new BroodDef(element.Id + "_mother", element.Id, "mother",
                     element.DisplayName + " Broodmother", 7000f, 70f, 2.0f, 1.7f));
             }
+            All.Add(new BroodDef("brood_superior", "void", "superior",
+                "Tiamat Superior Brood", 15000f, 160f, 4.0f, 2.4f));
+            All.Add(new BroodDef("brood_matriarch", "void", "matriarch",
+                "Tiamat Brood Matriarch", 26000f, 240f, 5.0f, 3.2f));
         }
 
         public static BroodDef Get(string id)

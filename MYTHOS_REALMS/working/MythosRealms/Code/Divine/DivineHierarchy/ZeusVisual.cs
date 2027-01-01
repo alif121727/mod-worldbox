@@ -8,6 +8,29 @@ namespace DivineGodMod
     /// six-winged, triple-halo Dragon God.</summary>
     public static class ZeusVisual
     {
+        private static float _next = 8f;
+
+        public static void Tick(float dt)
+        {
+            _next -= dt;
+            if (_next > 0f) return;
+            _next = 12f;
+            try
+            {
+                if (World.world == null) return;
+                foreach (Actor actor in World.world.units.getSimpleList())
+                {
+                    if (actor == null || !actor.isAlive() || actor.current_tile == null) continue;
+                    if (!actor.hasTrait("divine_zeus_olympian")) continue;
+                    DivineEffects.LightningStrike(actor.current_tile, 2, actor);
+                    return;
+                }
+            }
+            catch (Exception)
+            {
+            }
+        }
+
         public static Sprite CreateIcon()
         {
             const int n = 64;

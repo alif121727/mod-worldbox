@@ -22,7 +22,8 @@ namespace DivineGodMod
             try { DivineRealm.Initialize(); } catch (Exception e) { Main.LogWarning("Realm init failed: " + e.Message); }
             try { DivineProphecy.Initialize(); } catch (Exception e) { Main.LogWarning("Prophecy init failed: " + e.Message); }
             try { OuterGodManager.Initialize(); } catch (Exception e) { Main.LogWarning("Outer God init failed: " + e.Message); }
-            Main.LogInfo("v3.2 systems initialized: evolution, worship, events, artifacts, balance, avatar, outer god, realm, prophecy.");
+            try { DivinePersistence.Initialize(); } catch (Exception e) { Main.LogWarning("Persistence init failed: " + e.Message); }
+            Main.LogInfo("v3.2 systems initialized: evolution, worship, events, artifacts, balance, avatar, outer god, realm, prophecy, persistence.");
         }
 
         public static void Reset()
@@ -42,9 +43,15 @@ namespace DivineGodMod
             try { DragonGodSuzerain.Reset(); } catch (Exception) { }
             try { DragonkinMountManager.Reset(); } catch (Exception) { }
             try { DragonkinManager.Reset(); } catch (Exception) { }
+            try { DivinePersistence.Reset(); } catch (Exception) { }
         }
 
         public static void Tick(float dt)
+        {
+            DivinePerformance.Run("divine systems", delegate { TickSystems(dt); });
+        }
+
+        private static void TickSystems(float dt)
         {
             try { DragonkinEvolution.Tick(dt); } catch (Exception) { }
             try { DivineWorship.Tick(dt); } catch (Exception) { }
@@ -54,6 +61,7 @@ namespace DivineGodMod
             try { CosmicBalance.Tick(dt); } catch (Exception) { }
             try { DivineAvatar.Tick(dt); } catch (Exception) { }
             try { DivineProphecy.Tick(dt); } catch (Exception) { }
+            try { DivinePersistence.Tick(dt); } catch (Exception) { }
         }
     }
 }

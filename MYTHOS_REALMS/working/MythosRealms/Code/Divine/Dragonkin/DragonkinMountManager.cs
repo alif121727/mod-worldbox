@@ -31,6 +31,21 @@ namespace DivineGodMod
             _boundWorld = null;
         }
 
+        public static Dictionary<long, long> GetBonds()
+        {
+            return new Dictionary<long, long>(Bonds);
+        }
+
+        public static void SetBonds(Dictionary<long, long> bonds)
+        {
+            Bonds.Clear();
+            if (bonds == null) return;
+            foreach (KeyValuePair<long, long> pair in bonds)
+            {
+                Bonds[pair.Key] = pair.Value;
+            }
+        }
+
         public static void Tick(float dt)
         {
             _next -= dt;

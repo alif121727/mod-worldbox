@@ -69,6 +69,27 @@ namespace DivineGodMod
             return clan != null ? clan.Id : "none";
         }
 
+        private static readonly Dictionary<long, string> Assigned = new Dictionary<long, string>();
+
+        public static Dictionary<long, string> GetAllClans()
+        {
+            return new Dictionary<long, string>(Assigned);
+        }
+
+        public static void SetAllClans(Dictionary<long, string> clans)
+        {
+            Assigned.Clear();
+            if (clans == null || World.world == null) return;
+            foreach (KeyValuePair<long, string> pair in clans)
+            {
+                DragonkinClanDef clan = Get(pair.Value);
+                if (clan == null) continue;
+                Assigned[pair.Key] = clan.Id;
+                Actor actor = World.world.units.get(pair.Key);
+                if (actor != null && !actor.hasTrait(clan.TraitId)) actor.addTrait(clan.TraitId);
+            }
+        }
+
         public static void Assign(Actor actor)
         {
             if (actor == null || Of(actor) != null)
@@ -79,6 +100,7 @@ namespace DivineGodMod
             {
                 DragonkinClanDef clan = All[Randy.randomInt(0, All.Count)];
                 actor.addTrait(clan.TraitId);
+                Assigned[actor.id] = clan.Id;
                 Main.LogInfo("Dragonkin " + actor.getName() + " born into " + clan.DisplayName + " clan.");
             }
             catch (Exception e)

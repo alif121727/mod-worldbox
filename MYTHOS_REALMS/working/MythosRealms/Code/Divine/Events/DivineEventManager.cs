@@ -61,6 +61,21 @@ namespace DivineGodMod
             }
         }
 
+        public static List<string> GetTriggeredEvents()
+        {
+            return new List<string>(Triggered.Keys);
+        }
+
+        public static void SetTriggeredEvents(List<string> eventIds)
+        {
+            Triggered.Clear();
+            if (eventIds == null) return;
+            for (int i = 0; i < eventIds.Count; i++)
+            {
+                if (!string.IsNullOrEmpty(eventIds[i])) Triggered[eventIds[i]] = UnityEngine.Time.unscaledTime;
+            }
+        }
+
         public static void Trigger(string eventId)
         {
             if (string.IsNullOrEmpty(eventId)) return;

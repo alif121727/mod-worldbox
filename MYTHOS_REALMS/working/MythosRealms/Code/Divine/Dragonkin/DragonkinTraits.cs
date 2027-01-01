@@ -17,6 +17,7 @@ namespace DivineGodMod
         public const string DragonGodSkillsTraitId = "dragon_god_skills";
         public const string DragonGodServantTraitId = "dragon_god_servant_of_zeus";
         public const string DragonGodImmunityTraitId = "dragon_god_immunity";
+        public const string DragonGodBalanceTraitId = "dragon_god_balance";
         private const string Icon = "ui/Icons/actor_traits/iconDivineScar";
 
         public static void Register()
@@ -39,9 +40,10 @@ namespace DivineGodMod
             RegisterExtra(VassalTraitId, 0f, 0f, 0f, 0f);
             RegisterExtra(DragonkinMountManager.MountTraitId, 0f, 0f, 10f, 2f);
             RegisterExtra(DragonkinMountManager.RiderTraitId, 0f, 0f, 0f, 1f);
-            RegisterExtra("dragonkin_clan_bloodscale", 0f, 5f, 0f, 0f);
-            RegisterExtra("dragonkin_clan_ironscale", 0f, 0f, 10f, 0f);
-            RegisterExtra("dragonkin_clan_stonescale", 250f, 0f, 0f, 0f);
+            // Clan identity is cosmetic so the Dragon God total stays exact.
+            RegisterExtra("dragonkin_clan_bloodscale", 0f, 0f, 0f, 0f);
+            RegisterExtra("dragonkin_clan_ironscale", 0f, 0f, 0f, 0f);
+            RegisterExtra("dragonkin_clan_stonescale", 0f, 0f, 0f, 0f);
             RegisterDragonGodTraits();
             for (int i = 0; i < Broods.All.Count; i++)
             {
@@ -135,19 +137,24 @@ namespace DivineGodMod
 
         private static void RegisterDragonGodTraits()
         {
-            RegisterExtra(DragonGodDivineTraitId, 16000f, 195f, 30f, 4f);
-            RegisterExtra(DragonGodImmortalTraitId, 5000f, 50f, 25f, 3f);
-            RegisterExtra(DragonGodSkillsTraitId, 3000f, 30f, 10f, 2f);
+            // The rank trait carries the visible 38000/450/16 target. The other
+            // Dragon God traits keep only defensive/utility effects, and the
+            // balance trait offsets the shared core/race/wing bonuses exactly.
+            RegisterExtra(DragonGodDivineTraitId, 0f, 0f, 30f, 4f);
+            RegisterExtra(DragonGodImmortalTraitId, 0f, 0f, 25f, 3f);
+            RegisterExtra(DragonGodSkillsTraitId, 0f, 0f, 10f, 2f);
             RegisterExtra(DragonGodServantTraitId, 0f, 0f, 0f, 0f);
-            SetDamageMultiplier(DragonGodDivineTraitId, 6.5f);
-            SetDamageMultiplier(DragonGodImmortalTraitId, 3f);
-            SetDamageMultiplier(DragonGodSkillsTraitId, 2f);
+            SetDamageMultiplier(DragonGodDivineTraitId, 0f);
+            SetDamageMultiplier(DragonGodImmortalTraitId, 0f);
+            SetDamageMultiplier(DragonGodSkillsTraitId, 0f);
+            RegisterExtra(DragonGodBalanceTraitId, -9500f, -175f, 0f, 0f);
+            SetDamageMultiplier(DragonGodBalanceTraitId, -6.5f);
             try
             {
                 if (AssetManager.traits.get(DragonGodImmunityTraitId) == null)
                 {
                     ActorTrait immunity = NewTrait(DragonGodImmunityTraitId);
-                    immunity.base_stats["health"] = 500f;
+                    immunity.base_stats["health"] = 0f;
                     immunity.base_stats["armor"] = 20f;
                     immunity.action_special_effect = DragonGodSuzerain.Tick;
                     immunity.special_effect_interval = 1f;

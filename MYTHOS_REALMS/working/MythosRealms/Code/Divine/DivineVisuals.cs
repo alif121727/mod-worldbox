@@ -57,6 +57,7 @@ namespace DivineGodMod
 
         public static void Clear()
         {
+            try { DivineOverlay.Clear(); } catch (Exception) { }
             for (int i = 0; i < Live.Count; i++)
             {
                 Particle p = Live[i];
@@ -584,6 +585,7 @@ namespace DivineGodMod
             try
             {
                 DragonkinMountManager.Tick(dt);
+                DivineOverlay.Tick(dt);
             }
             catch (Exception)
             {
@@ -600,6 +602,7 @@ namespace DivineGodMod
                 DivineInteractionEffects.Tick(dt);
                 DivineSystemsRegistry.Tick(dt);
                 OuterGodManager.Tick(dt);
+                ZeusVisual.Tick(dt);
                 bool show = World.world != null && MapBox.isRenderGameplay();
                 if (_root.gameObject.activeSelf != show)
                 {
@@ -801,11 +804,23 @@ namespace DivineGodMod
             p.Color(color, new Color(color.r, color.g, color.b, 0f));
         }
 
+        private static Particle _hidden;
+
         private static Particle Spawn(Sprite sprite, Vector2 at, float size, float life, string layer)
         {
             if (sprite == null || life <= 0f)
             {
                 return null;
+            }
+            if (!DivinePerformance.AllowParticle(at))
+            {
+                if (_hidden == null)
+                {
+                    _hidden = Create();
+                }
+                _hidden.Renderer.enabled = false;
+                _hidden.Life = 0f;
+                return _hidden;
             }
             if (Live.Count >= MaxParticles)
             {
@@ -1090,8 +1105,13 @@ namespace DivineGodMod
                     return;
                 }
                 DeityDef deity = DivineData.FindForActor(__instance);
+                DivineOverlay.Remove(__instance.id);
                 DivineArtifacts.DropFor(__instance);
                 OuterGodManager.OnDeath(__instance, deity);
+                if (deity != null && deity.DeityId == DivineData.TiamatId)
+                {
+                    TiamatManager.OnTiamatKilled(__instance);
+                }
                 if (deity != null && deity.DeityId == "zeus_olympian")
                 {
                     ZeusVisual.ApplyDeath(__instance);

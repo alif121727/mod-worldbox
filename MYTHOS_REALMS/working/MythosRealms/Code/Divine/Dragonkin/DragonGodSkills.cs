@@ -1,10 +1,10 @@
 using System;
+using UnityEngine;
 
 namespace DivineGodMod
 {
-    /// <summary>The Dragon God's six unlimited techniques. They are triggered
-    /// by its attacks and by the manual helper, not by six extra buttons, so
-    /// the tab count remains 176.</summary>
+    /// <summary>The Dragon God's six unlimited techniques. They fire from the
+    /// Dragon God's attacks and from six dedicated power buttons.</summary>
     public static class DragonGodSkills
     {
         public static readonly string[] Ids =
@@ -12,6 +12,32 @@ namespace DivineGodMod
             "cataclysm_breath", "divine_roar", "dragon_god_wrath",
             "creation_roar", "oblivion_domain", "dragon_god_judgment"
         };
+
+        public static readonly string[] DisplayNames =
+        {
+            "Cataclysm Breath", "Divine Roar", "Dragon God Wrath",
+            "Creation Roar", "Oblivion Domain", "Dragon God Judgment"
+        };
+
+        public static bool TriggerSkill(int index, Vector2 position)
+        {
+            if (index < 1 || index > Ids.Length)
+            {
+                Main.LogWarning("Dragon God skill index out of range: " + index);
+                return false;
+            }
+            if (World.world == null)
+            {
+                return false;
+            }
+            WorldTile tile = World.world.GetTile((int)position.x, (int)position.y);
+            if (tile == null)
+            {
+                Main.LogWarning("Dragon God skill skipped: no tile at " + position.x + "," + position.y);
+                return false;
+            }
+            return TriggerAt(tile, Ids[index - 1]);
+        }
 
         public static void OnAttack(Actor self, Actor target, string elementId)
         {

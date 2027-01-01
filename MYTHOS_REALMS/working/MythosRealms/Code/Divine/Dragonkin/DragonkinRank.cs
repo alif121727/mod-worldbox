@@ -57,7 +57,7 @@ namespace DivineGodMod
 
         public static readonly List<DragonkinRankDef> All = new List<DragonkinRankDef>
         {
-            new DragonkinRankDef(God, "Dragon God", 3.0f, 10000f, 120f, 3.0f, 40f, 5f,
+            new DragonkinRankDef(God, "Dragon God", 3.0f, 38000f, 450f, 16.0f, 40f, 5f,
                 "kingdom_dragonkin_god", "Dragonkin Divine Empire", 5),
             new DragonkinRankDef(King, "Dragon King", 2.2f, 7000f, 90f, 2.4f, 34f, 4f,
                 "kingdom_dragonkin_king", "Dragonkin Kingdom", 4),
@@ -92,6 +92,7 @@ namespace DivineGodMod
             }
             result.Add("Brood");
             result.Add("Dragonkin Powers");
+            result.Add("Dragon God Skills");
             return result;
         }
     }

@@ -132,6 +132,7 @@ namespace DivineGodMod
             try
             {
                 DivineLooks.Apply(actor, deity);
+                DivineOverlay.Attach(actor, deity);
             }
             catch (Exception e)
             {
@@ -154,6 +155,7 @@ namespace DivineGodMod
                 if (deity.DeityId == DivineData.TiamatId)
                 {
                     TiamatManager.Register(actor);
+                    TiamatManager.OnTiamatSummoned(new UnityEngine.Vector2(spawnTile.pos.x, spawnTile.pos.y));
                 }
                 if (deity.DeityId == "zeus_olympian")
                 {

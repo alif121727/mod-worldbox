@@ -20,8 +20,10 @@ namespace DivineGodMod
     public static class DragonkinPowers
     {
         public static readonly List<DragonkinPowerDef> All = new List<DragonkinPowerDef>();
+        public static readonly List<string> SkillPowerIds = new List<string>();
         public const string ShapeshiftPowerId = "dragonkin_shapeshift";
         public const string BreedingPowerId = "dragonkin_breeding";
+        public const string DragonGodSkillPrefix = "dragon_god_skill_";
 
         public static void Register()
         {
@@ -47,9 +49,53 @@ namespace DivineGodMod
             {
                 return DragonkinSummoner.Breed(tile);
             });
+            RegisterDragonGodSkills();
             Main.LogInfo("Dragonkin powers ready: " + All.Count + " entries ("
                 + (DragonkinRanks.All.Count * DragonkinElements.All.Count) + " Dragonkin + "
-                + Broods.All.Count + " Brood) plus 2 utility");
+                + Broods.All.Count + " Brood) plus 2 utility and 6 Dragon God skills");
+        }
+
+        private static void RegisterDragonGodSkills()
+        {
+            SkillPowerIds.Clear();
+            for (int i = 0; i < DragonGodSkills.Ids.Length; i++)
+            {
+                int index = i + 1;
+                string skillId = DragonGodSkills.Ids[i];
+                string powerId = DragonGodSkillPrefix + index;
+                try
+                {
+                    if (AssetManager.powers.get(powerId) == null)
+                    {
+                        GodPower power = new GodPower();
+                        power.id = powerId;
+                        power.name = "Dragon God Skill " + index + ": " + DragonGodSkills.DisplayNames[i];
+                        power.path_icon = "GameResources/icons/summon_dragonkin_dragon_god_fire.png";
+                        power.click_special_action = delegate(WorldTile tile, string id)
+                        {
+                            try
+                            {
+                                if (tile == null) return false;
+                                DivineInteractionEffects.OnPowerUsed(powerId);
+                                return DragonGodSkills.TriggerSkill(index,
+                                    new Vector2(tile.pos.x, tile.pos.y));
+                            }
+                            catch (Exception e)
+                            {
+                                Main.LogError("Dragon God skill " + skillId + " failed: " + e.Message);
+                                return false;
+                            }
+                        };
+                        AssetManager.powers.add(power);
+                        Main.LogInfo("Registered power: " + powerId);
+                    }
+                    SkillPowerIds.Add(powerId);
+                }
+                catch (Exception e)
+                {
+                    Main.LogError("Failed to register Dragon God skill " + powerId + ": " + e.Message);
+                }
+            }
         }
 
         private static void RegisterOne(DragonkinRankDef rank, DragonkinElementDef element)
@@ -206,7 +252,11 @@ namespace DivineGodMod
 
             AttachUtility(tab, ShapeshiftPowerId, "Dragonkin Powers", fallbackIcon, ref attached);
             AttachUtility(tab, BreedingPowerId, "Dragonkin Powers", fallbackIcon, ref attached);
-            Main.LogInfo("Dragonkin buttons attached: " + attached + "/" + (All.Count + 2));
+            for (int i = 0; i < SkillPowerIds.Count; i++)
+            {
+                AttachUtility(tab, SkillPowerIds[i], "Dragon God Skills", fallbackIcon, ref attached);
+            }
+            Main.LogInfo("Dragonkin buttons attached: " + attached + "/" + (All.Count + 2 + SkillPowerIds.Count));
         }
 
         private static void AttachUtility(PowersTab tab, string powerId, string group, Sprite icon, ref int attached)

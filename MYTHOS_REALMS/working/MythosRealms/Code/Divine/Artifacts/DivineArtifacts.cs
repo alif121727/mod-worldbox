@@ -42,10 +42,27 @@ namespace DivineGodMod
             new ArtifactDef("excalibur", "Excalibur", null, 0f, 90f, 30f)
         };
 
+        private static readonly HashSet<string> Dropped = new HashSet<string>();
+
         public static void Initialize()
         {
             ArtifactTraits.Register();
             Main.LogInfo("DivineArtifacts initialized. 13 artifacts registered.");
+        }
+
+        public static List<string> GetDroppedArtifacts()
+        {
+            return new List<string>(Dropped);
+        }
+
+        public static void SetDroppedArtifacts(List<string> artifacts)
+        {
+            Dropped.Clear();
+            if (artifacts == null) return;
+            for (int i = 0; i < artifacts.Count; i++)
+            {
+                if (!string.IsNullOrEmpty(artifacts[i])) Dropped.Add(artifacts[i]);
+            }
         }
 
         public static ArtifactDef Get(string id)
@@ -67,10 +84,35 @@ namespace DivineGodMod
                 if (All[i].OwnerDeityId != ownerId) continue;
                 float dropChance = All[i].Id == "poseidon_trident" ? 0.20f : 0.15f;
                 if (UnityEngine.Random.value > dropChance) continue;
-                Grant(owner, All[i].Id);
-                Main.LogInfo("Artifact dropped: " + All[i].DisplayName + " from " + owner.getName());
+                if (GrantToNearby(owner, All[i]))
+                {
+                    Dropped.Add(All[i].Id);
+                    Main.LogInfo("Artifact dropped: " + All[i].DisplayName + " from " + owner.getName());
+                }
                 return;
             }
+        }
+
+        private static bool GrantToNearby(Actor owner, ArtifactDef artifact)
+        {
+            if (owner == null || owner.current_tile == null || World.world == null) return false;
+            try
+            {
+                foreach (Actor actor in Finder.getUnitsFromChunk(owner.current_tile, 1, 5f))
+                {
+                    if (actor == null || actor == owner || !actor.isAlive()) continue;
+                    if (Grant(actor, artifact.Id))
+                    {
+                        Main.LogInfo("Artifact pickup: " + artifact.DisplayName + " by " + actor.getName());
+                        return true;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Main.LogWarning("Artifact pickup search skipped: " + e.Message);
+            }
+            return false;
         }
 
         public static bool Grant(Actor actor, string artifactId)
